@@ -17,6 +17,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckRadius = 0.2f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource footstepSource;
+
     private Rigidbody2D rb;
     private Animator anim;
     private Vector2 moveInput;
@@ -28,8 +31,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
-        // This prevents the physics engine from flopping your player over,
-        // but still allows us to rotate the transform via code.
+        // Prevents physics from flopping the player, but allows manual rotation
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 
@@ -47,6 +49,9 @@ public class PlayerController : MonoBehaviour
 
         // 3. Handle Slope Rotation
         HandleRotation();
+
+        // 4. Handle Walking Sound
+        HandleFootsteps();
     }
 
     private void FixedUpdate()
@@ -63,23 +68,44 @@ public class PlayerController : MonoBehaviour
     {
         if (isGrounded)
         {
-            // Raycast down to find the angle of the floor
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, rayDistance, groundLayer);
 
             if (hit.collider != null)
             {
-                // Calculate the angle based on the surface normal
-                // The angle $\theta$ is derived from the ground normal vector
                 float targetAngle = Vector2.SignedAngle(Vector2.up, hit.normal);
-
                 Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
                 transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
             }
         }
         else
         {
-            // Reset to upright (0 degrees) while jumping/falling
             transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.identity, Time.deltaTime * rotationSpeed);
+        }
+    }
+
+    private void HandleFootsteps()
+    {
+        if (footstepSource == null) return;
+
+        // Check if player is on ground and actively moving the joystick/keys
+        bool isMoving = Mathf.Abs(moveInput.x) > 0.1f;
+
+        if (isGrounded && isMoving)
+        {
+            if (!footstepSource.isPlaying)
+            {
+                // Resume if it was paused, otherwise start fresh
+                footstepSource.UnPause();
+                if (!footstepSource.isPlaying) footstepSource.Play();
+            }
+        }
+        else
+        {
+            // Stop sound if jumping or standing still
+            if (footstepSource.isPlaying)
+            {
+                footstepSource.Pause();
+            }
         }
     }
 
@@ -92,17 +118,14 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputValue value)
     {
-        // This is triggered the moment the button is pressed
-        if (value.isPressed)
+        if (value.isPressed && isGrounded)
         {
-            if (isGrounded)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+            // Optional: Play a jump SFX via your AudioManager
+            if (AudioManager.instance != null)
             {
-                // Force a reset of vertical velocity for a consistent jump height
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            }
-            else
-            {
-                Debug.Log("Jump attempted but player is not grounded!");
+                AudioManager.instance.PlaySFX("Jump");
             }
         }
     }

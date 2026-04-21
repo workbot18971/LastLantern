@@ -3,7 +3,6 @@ using System;
 
 public class AudioManager : MonoBehaviour
 {
-    // The "Instance" allows other scripts to find this one easily
     public static AudioManager instance;
 
     [Header("Audio Sources")]
@@ -15,11 +14,10 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        // Singleton Setup: Ensures only one AudioManager exists
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject); // Keeps audio playing between levels
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -27,47 +25,49 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Call this for Background Music
     public void PlayMusic(string name)
     {
         Sound s = Array.Find(musicSounds, x => x.name == name);
         if (s == null) { Debug.LogWarning("Music Not Found: " + name); }
         else
         {
+            // Apply music-specific pitch if you want, though usually 1.0 is fine
+            musicSource.pitch = s.pitch;
             musicSource.clip = s.clip;
             musicSource.Play();
         }
     }
 
-    // Call this for Sound Effects (can play multiple at once)
     public void PlaySFX(string name)
     {
         Sound s = Array.Find(sfxSounds, x => x.name == name);
         if (s == null) { Debug.LogWarning("SFX Not Found: " + name); }
         else
         {
+            // Set the pitch of the source to the sound's custom pitch before playing
+            sfxSource.pitch = s.pitch;
             sfxSource.PlayOneShot(s.clip);
         }
     }
 
-    // Method to stop music instantly
     public void StopMusic()
     {
         musicSource.Stop();
-        musicSource.volume = 0;
     }
 
-    // Method to set volume (used by the Coroutine)
     public void SetMusicVolume(float volume)
     {
         musicSource.volume = volume;
     }
 }
 
-// A custom class to make the Inspector look nice
 [Serializable]
 public class Sound
 {
     public string name;
     public AudioClip clip;
+
+    // This adds the slider to your Inspector
+    [Range(0.1f, 3f)]
+    public float pitch = 1f;
 }
