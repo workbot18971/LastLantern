@@ -3,6 +3,7 @@ using System;
 
 public class AudioManager : MonoBehaviour
 {
+    // We keep the static instance so your MainMenu can still find it easily
     public static AudioManager instance;
 
     [Header("Audio Sources")]
@@ -14,15 +15,11 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        // We set the instance to 'this' every time a new scene starts
+        instance = this;
+
+        // REMOVED: DontDestroyOnLoad(gameObject);
+        // This ensures the manager is deleted when the scene changes.
     }
 
     public void PlayMusic(string name)
@@ -31,7 +28,6 @@ public class AudioManager : MonoBehaviour
         if (s == null) { Debug.LogWarning("Music Not Found: " + name); }
         else
         {
-            // Apply music-specific pitch if you want, though usually 1.0 is fine
             musicSource.pitch = s.pitch;
             musicSource.clip = s.clip;
             musicSource.Play();
@@ -44,7 +40,6 @@ public class AudioManager : MonoBehaviour
         if (s == null) { Debug.LogWarning("SFX Not Found: " + name); }
         else
         {
-            // Set the pitch of the source to the sound's custom pitch before playing
             sfxSource.pitch = s.pitch;
             sfxSource.PlayOneShot(s.clip);
         }
@@ -67,7 +62,6 @@ public class Sound
     public string name;
     public AudioClip clip;
 
-    // This adds the slider to your Inspector
     [Range(0.1f, 3f)]
     public float pitch = 1f;
 }

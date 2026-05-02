@@ -1226,9 +1226,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.009259259
+    width: 0.7875
+    height: 0.3333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -2629,6 +2629,9 @@ MonoBehaviour:
   - name: WISH
     clip: {fileID: 8300000, guid: 0987c27b2819ba742a722a633d037eba, type: 3}
     pitch: 1
+  - name: EASY
+    clip: {fileID: 8300000, guid: bc749437ae58b194d9c81132c8114b79, type: 3}
+    pitch: 1
   sfxSounds:
   - name: DEATH
     clip: {fileID: 8300000, guid: b30b6e8c1d3ae8d4f8ce8e374cd35d66, type: 3}
@@ -3603,7 +3606,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a8a367dcc60de43b0e7d40a0ff1a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  levelMusicName: WISH
+  levelMusicName: EASY
   musicFadeInDuration: 2
 --- !u!4 &1661007819
 Transform:
@@ -3900,11 +3903,11 @@ SceneRoots:
   - {fileID: 1451257832}
   - {fileID: 143002477}
   - {fileID: 738532434}
-  - {fileID: 1074059961}
-  - {fileID: 1661007819}
   - {fileID: 1438701735}
   - {fileID: 546307554}
   - {fileID: 1445229536}
   - {fileID: 31801498}
   - {fileID: 1047951191}
   - {fileID: 1319233755}
+  - {fileID: 1074059961}
+  - {fileID: 1661007819}
