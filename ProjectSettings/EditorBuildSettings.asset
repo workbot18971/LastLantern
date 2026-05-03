@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/CARLOS/Level1.unity
     guid: 5ca9bdb89c5400d4ab4e71a87b025784
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/JORGE/MultScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

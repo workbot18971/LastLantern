@@ -66,6 +66,8 @@ public class MainMenu : MonoBehaviour
 
     public void QuitGame() => Application.Quit();
 
+    public void OpenCredits() => SceneManager.LoadScene("MultScene");
+
 
     // --- SELECTION & HOVER LOGIC (Your Original Logic) ---
 
