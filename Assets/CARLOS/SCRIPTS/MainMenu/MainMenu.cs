@@ -4,8 +4,10 @@ using UnityEngine.EventSystems;
 
 public class MainMenu : MonoBehaviour
 {
+    [Header("Panels")]
     public GameObject mainMenuPanel;
-    public GameObject settingsPanel;
+    // Add all your panels to this array in the Inspector
+    public GameObject[] allPanels;
 
     [Header("UI References")]
     public GameObject hoverIcon;
@@ -16,12 +18,15 @@ public class MainMenu : MonoBehaviour
     public string menuMusicName = "MenuTheme";
 
     private GameObject lastSelected;
-    private bool isInitialized = false; // The Safety Switch
+    private bool isInitialized = false;
 
     void Start()
     {
         if (AudioManager.instance != null)
             AudioManager.instance.PlayMusic(menuMusicName);
+
+        // Ensure we start on the Main Menu panel
+        OpenSpecificPanel(mainMenuPanel);
 
         if (buttons.Length > 0)
         {
@@ -30,15 +35,41 @@ public class MainMenu : MonoBehaviour
             lastSelected = buttons[0];
         }
 
-        // We use a small trick to wait until the end of the frame
-        // so the first 'Select' doesn't make noise.
         Invoke("EnableAudio", 0.1f);
     }
 
-    void EnableAudio()
+    // --- PANEL MANAGEMENT SYSTEM ---
+
+    /// <summary>
+    /// This is the "Master Switch." Call this and pass in the panel you want to see.
+    /// </summary>
+    public void OpenSpecificPanel(GameObject targetPanel)
     {
-        isInitialized = true;
+        foreach (GameObject panel in allPanels)
+        {
+            if (panel != null)
+            {
+                // If the panel is the target, set active. Otherwise, set inactive.
+                panel.SetActive(panel == targetPanel);
+            }
+        }
     }
+
+    // --- BUTTON FUNCTIONS ---
+
+    public void OpenSettings() => OpenSpecificPanel(allPanels[1]); // Example index
+    // Or drag the panel directly into the Inspector event (recommended)
+
+    public void BackToMain() => OpenSpecificPanel(mainMenuPanel);
+
+    public void PlayGame() => SceneManager.LoadScene("LoadingScreen");
+
+    public void QuitGame() => Application.Quit();
+
+
+    // --- SELECTION & HOVER LOGIC (Your Original Logic) ---
+
+    void EnableAudio() => isInitialized = true;
 
     void Update()
     {
@@ -66,7 +97,6 @@ public class MainMenu : MonoBehaviour
                 hoverIcon.SetActive(true);
                 hoverIcon.transform.position = iconPositions[i].position;
 
-                // ONLY play the sound if initialization is finished
                 if (isInitialized && AudioManager.instance != null)
                 {
                     AudioManager.instance.PlaySFX("TICK");
@@ -80,22 +110,4 @@ public class MainMenu : MonoBehaviour
     {
         EventSystem.current.SetSelectedGameObject(buttons[index]);
     }
-
-    public void PlayGame() => SceneManager.LoadScene("LoadingScreen");
-    
-
-    // Call this function when the Settings button is clicked
-    public void OpenSettings()
-    {
-        mainMenuPanel.SetActive(false);
-        settingsPanel.SetActive(true);
-    }
-
-    // Call this function when the Back/Close button is clicked
-    public void CloseSettings()
-    {
-        settingsPanel.SetActive(false);
-        mainMenuPanel.SetActive(true);
-    }
-    public void QuitGame() => Application.Quit();
 }
