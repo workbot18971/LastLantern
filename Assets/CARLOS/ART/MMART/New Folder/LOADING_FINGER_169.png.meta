@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1173b33e900527b449c3585cc805c9a1
+guid: edd24cffe6ab6b545bfca24b30fc97de
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: loading_finger_0
+      name: LOADING_FINGER_169_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,20 +112,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f8f5f0e57dc748440b48689156daed05
-      internalID: -1950963903
+      spriteID: 5745d6321cf85ce40a3069fe69e12047
+      internalID: -219235450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: loading_finger_1
+      name: LOADING_FINGER_169_1
       rect:
         serializedVersion: 2
         x: 160
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,20 +134,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 475d97b31bb5f0d4e8b02fa8a8a1307b
-      internalID: -860334375
+      spriteID: baae0cd84c1f5a04c80e1ab151ab7ee4
+      internalID: 127835154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: loading_finger_2
+      name: LOADING_FINGER_169_2
       rect:
         serializedVersion: 2
         x: 320
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,20 +156,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34073e810e36c0c4483a9ac4c21860ab
-      internalID: 359824767
+      spriteID: dbf232fef3f40d345b2354f791335509
+      internalID: -61637882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: loading_finger_3
+      name: LOADING_FINGER_169_3
       rect:
         serializedVersion: 2
         x: 480
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,20 +178,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15b726ce07aad0745bc5b494009e6878
-      internalID: 1056445196
+      spriteID: 0472dfff86d63a74e801d5be311ba7d2
+      internalID: -1055727139
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: loading_finger_4
+      name: LOADING_FINGER_169_4
       rect:
         serializedVersion: 2
         x: 640
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,20 +200,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f291d247aee6344faff31221af264fb
-      internalID: -116096491
+      spriteID: f74c089ed9a32d544a4793f9b223dba9
+      internalID: 941526945
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: loading_finger_5
+      name: LOADING_FINGER_169_5
       rect:
         serializedVersion: 2
         x: 800
         y: 0
         width: 160
-        height: 120
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,8 +222,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a1ea81bf5c363e4f97f2e018391ca9f
-      internalID: -796773631
+      spriteID: 0c00c5fec693d124d9ff256dfb6b83fe
+      internalID: -597679470
       vertices: []
       indices: 
       edges: []
@@ -242,14 +242,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":160.0,"y":120.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":160.0,"y":90.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      loading_finger_0: -1950963903
-      loading_finger_1: -860334375
-      loading_finger_2: 359824767
-      loading_finger_3: 1056445196
-      loading_finger_4: -116096491
-      loading_finger_5: -796773631
+      LOADING_FINGER_169_0: -219235450
+      LOADING_FINGER_169_1: 127835154
+      LOADING_FINGER_169_2: -61637882
+      LOADING_FINGER_169_3: -1055727139
+      LOADING_FINGER_169_4: 941526945
+      LOADING_FINGER_169_5: -597679470
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
