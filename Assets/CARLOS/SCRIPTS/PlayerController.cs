@@ -1,8 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerController : MonoBehaviour
+[RequireComponent(typeof(NetworkObject))]
+public class PlayerController : NetworkBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 8f;
@@ -30,36 +32,43 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-
-        // Prevents physics from flopping the player, but allows manual rotation
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+    }
+
+    // OnNetworkSpawn fires after the NetworkObject is spawned and ownership is assigned.
+    // Safer than Start() for networking — always prefer this over Start() in NetworkBehaviours.
+    public override void OnNetworkSpawn()
+    {
+        if (!IsOwner)
+        {
+            // Disable physics simulation on non-owners — NetworkTransform drives their position.
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
     }
 
     private void Update()
     {
-        // 1. Ground Check
+        // Non-owners do nothing here. Their transform is driven by NetworkTransform.
+        if (!IsOwner) return;
+
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
-        // 2. Animation Updates
         if (anim != null)
         {
             anim.SetFloat("Speed", Mathf.Abs(moveInput.x));
             anim.SetBool("isGrounded", isGrounded);
         }
 
-        // 3. Handle Slope Rotation
         HandleRotation();
-
-        // 4. Handle Walking Sound
         HandleFootsteps();
     }
 
     private void FixedUpdate()
     {
-        // Apply Movement
+        if (!IsOwner) return;
+
         rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
 
-        // Flip Logic
         if (moveInput.x > 0 && !isFacingRight) Flip();
         else if (moveInput.x < 0 && isFacingRight) Flip();
     }
@@ -69,7 +78,6 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, rayDistance, groundLayer);
-
             if (hit.collider != null)
             {
                 float targetAngle = Vector2.SignedAngle(Vector2.up, hit.normal);
@@ -87,46 +95,38 @@ public class PlayerController : MonoBehaviour
     {
         if (footstepSource == null) return;
 
-        // Check if player is on ground and actively moving the joystick/keys
         bool isMoving = Mathf.Abs(moveInput.x) > 0.1f;
 
         if (isGrounded && isMoving)
         {
             if (!footstepSource.isPlaying)
             {
-                // Resume if it was paused, otherwise start fresh
                 footstepSource.UnPause();
                 if (!footstepSource.isPlaying) footstepSource.Play();
             }
         }
         else
         {
-            // Stop sound if jumping or standing still
-            if (footstepSource.isPlaying)
-            {
-                footstepSource.Pause();
-            }
+            if (footstepSource.isPlaying) footstepSource.Pause();
         }
     }
 
-    // --- Input System Callbacks ---
-
+    // Input System callbacks only fire for the local player's PlayerInput component,
+    // but the IsOwner guard is a safety net in case of shared prefab edge cases.
     public void OnMove(InputValue value)
     {
+        if (!IsOwner) return;
         moveInput = value.Get<Vector2>();
     }
 
     public void OnJump(InputValue value)
     {
+        if (!IsOwner) return;
         if (value.isPressed && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-
-            // Optional: Play a jump SFX via your AudioManager
             if (AudioManager.instance != null)
-            {
                 AudioManager.instance.PlaySFX("Jump");
-            }
         }
     }
 

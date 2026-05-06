@@ -1,79 +1,127 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Unity.Netcode;
 using Unity.Cinemachine;
-using UnityEngine.SceneManagement; // Added for reloading the level
 
-public class PlayerHealth : MonoBehaviour
+[RequireComponent(typeof(NetworkObject))]
+public class PlayerHealth : NetworkBehaviour
 {
     [Header("Settings")]
     public int maxHealth = 100;
     [SerializeField] private float reloadDelay = 20.0f;
 
-    private int currentHealth;
+    // NetworkVariable syncs health to all clients automatically.
+    // Only the server can write to it (default permission).
+    private NetworkVariable<int> currentHealth = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
     private Animator anim;
     private Rigidbody2D rb;
-    private SpriteRenderer spriteRenderer; // Reference to hide the player
-    private bool isDead = false;
+    private SpriteRenderer spriteRenderer;
     private CinemachineImpulseSource impulseSource;
+    private bool isDead = false;
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
-        currentHealth = maxHealth;
+        if (IsServer)
+        {
+            // Only the server sets the initial health value
+            currentHealth.Value = maxHealth;
+        }
+
+        // All clients (including host) subscribe to health changes for UI updates
+        currentHealth.OnValueChanged += OnHealthChanged;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        currentHealth.OnValueChanged -= OnHealthChanged;
+    }
+
+    private void Awake()
+    {
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         impulseSource = GetComponent<CinemachineImpulseSource>();
     }
 
-    public void TakeDamage(int damage)
+    // Hook for UI — called on every client when health changes.
+    // Wire up your health bar here.
+    private void OnHealthChanged(int previous, int next)
     {
-        if (isDead) return;
-        currentHealth -= damage;
-        if (currentHealth <= 0) Die();
+        Debug.Log($"Health changed: {previous} -> {next}");
+        // e.g. healthBarUI.SetValue(next, maxHealth);
     }
 
-    private void Die()
+    // ServerRpc: any client can call this, but it runs on the server.
+    // RequireOwnership = false lets enemies or traps deal damage too.
+    [Rpc(SendTo.Server)]
+    public void TakeDamageRpc(int damage)
+    {
+        if (isDead) return;
+
+        currentHealth.Value -= damage;
+
+        if (currentHealth.Value <= 0)
+        {
+            DieClientRpc(); // Tell all clients to run death effects
+        }
+    }
+
+    // Kept as a public wrapper so existing code (e.g. enemy scripts) can call it
+    // without needing to know about RPCs directly.
+    public void TakeDamage(int damage)
+    {
+        TakeDamageRpc(damage);
+    }
+
+    // ClientRpc: runs on every client simultaneously.
+    // Used to trigger visual/audio effects that everyone should see.
+    [ClientRpc]
+    private void DieClientRpc()
     {
         if (isDead) return;
         isDead = true;
 
         if (LevelManager.instance != null)
-        {
             LevelManager.instance.OnPlayerDeath();
-        }
 
         if (AudioManager.instance != null)
-        {
             AudioManager.instance.PlaySFX("DEATH");
-        }
 
-        // 1. Shake the screen
-        if (impulseSource != null) impulseSource.GenerateImpulse();
+        if (impulseSource != null)
+            impulseSource.GenerateImpulse();
 
-        // 2. Play death animation
         anim.SetTrigger("Die");
 
-        // 3. Freeze Physics
         rb.linearVelocity = Vector2.zero;
         rb.bodyType = RigidbodyType2D.Static;
 
-        // 4. Disable logic and collision
         GetComponent<PlayerController>().enabled = false;
         GetComponent<Collider2D>().enabled = false;
 
-        // 5. Use an "Invoke" to hide the player and reload the scene
-        Invoke("FinishDeath", 1.0f); // Hide player after 1 second (animation time)
-        Invoke("RestartLevel", reloadDelay); // Restart level after total delay
+        Invoke(nameof(FinishDeath), 1.0f);
+
+        // Only the server/host actually reloads the scene for everyone
+        if (IsServer)
+            Invoke(nameof(RestartLevel), reloadDelay);
     }
 
     private void FinishDeath()
     {
-        // This makes the player disappear without "Destroying" the object yet
         spriteRenderer.enabled = false;
     }
 
     private void RestartLevel()
     {
-        // Reloads the current scene so you can try again!
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        // NGO's NetworkManager handles propagating the scene load to all clients
+        NetworkManager.Singleton.SceneManager.LoadScene(
+            SceneManager.GetActiveScene().name,
+            LoadSceneMode.Single
+        );
     }
 }
