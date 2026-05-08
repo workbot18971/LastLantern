@@ -28,6 +28,10 @@ public class PlayerController : NetworkBehaviour
     private Vector2 moveInput;
     private bool isFacingRight = true;
     private bool isGrounded;
+    private NetworkVariable<float> netSpeed = new NetworkVariable<float>(
+    0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    private NetworkVariable<bool> netIsGrounded = new NetworkVariable<bool>(
+        false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     private void Awake()
     {
@@ -62,19 +66,24 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
-        // Non-owners do nothing here. Their transform is driven by NetworkTransform.
-        if (!IsOwner) return;
-
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-
-        if (anim != null)
+        if (IsOwner)
         {
-            anim.SetFloat("Speed", Mathf.Abs(moveInput.x));
-            anim.SetBool("isGrounded", isGrounded);
+            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+            // Owner writes their state to the network variables
+            netSpeed.Value = Mathf.Abs(moveInput.x);
+            netIsGrounded.Value = isGrounded;
+
+            HandleRotation();
+            HandleFootsteps();
         }
 
-        HandleRotation();
-        HandleFootsteps();
+        // Everyone reads from network variables to update animation
+        if (anim != null)
+        {
+            anim.SetFloat("Speed", netSpeed.Value);
+            anim.SetBool("isGrounded", netIsGrounded.Value);
+        }
     }
 
     private void FixedUpdate()
