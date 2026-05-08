@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
+using Unity.Cinemachine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(NetworkObject))]
@@ -41,8 +42,21 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner)
         {
-            // Disable physics simulation on non-owners — NetworkTransform drives their position.
             rb.bodyType = RigidbodyType2D.Kinematic;
+
+            PlayerInput playerInput = GetComponent<PlayerInput>();
+            if (playerInput != null)
+                playerInput.enabled = false;
+        }
+        else
+        {
+            // Each client assigns the camera to their own player locally
+            CinemachineCamera cam = FindAnyObjectByType<CinemachineCamera>();
+            if (cam != null)
+            {
+                cam.Follow = transform;
+                cam.LookAt = transform;
+            }
         }
     }
 
