@@ -36,7 +36,34 @@ public class ClientUI : MonoBehaviour
         try
         {
             await RelayManager.Instance.JoinRelay(code);
-            statusText.text = "Connected! Waiting for host to start...";
+            statusText.text = "Connected!";
+
+            GameObject hostPanel = null;
+
+            foreach (MenuController mc in FindObjectsByType<MenuController>(FindObjectsInactive.Include))
+            {
+                foreach (GameObject panel in mc.localPanels)
+                {
+                    if (panel.name == "HostPanel") hostPanel = panel;
+                }
+            }
+
+            if (hostPanel != null)
+            {
+                // Hide all sibling panels first
+                Transform parent = hostPanel.transform.parent;
+                foreach (Transform child in parent)
+                {
+                    child.gameObject.SetActive(false);
+                }
+
+                // Then show only the host panel
+                hostPanel.SetActive(true);
+            }
+
+            LobbyUI lobbyUI = hostPanel?.GetComponent<LobbyUI>();
+            if (lobbyUI != null)
+                lobbyUI.SetupClientView();
         }
         catch (System.Exception e)
         {

@@ -43,7 +43,7 @@ public class RelayManager : MonoBehaviour
         NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(relayData);
         NetworkManager.Singleton.StartHost();
 
-        Debug.Log($"Relay created — join code: {joinCode}");
+        //Debug.Log($"Relay created — join code: {joinCode}");
         return joinCode;
     }
 
@@ -56,6 +56,6 @@ public class RelayManager : MonoBehaviour
         NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(relayData);
         NetworkManager.Singleton.StartClient();
 
-        Debug.Log($"Joined relay with code: {joinCode}");
+        //Debug.Log($"Joined relay with code: {joinCode}");
     }
 }

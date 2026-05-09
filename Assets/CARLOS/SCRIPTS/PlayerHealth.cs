@@ -8,7 +8,6 @@ public class PlayerHealth : NetworkBehaviour
 {
     [Header("Settings")]
     public int maxHealth = 100;
-    [SerializeField] private float reloadDelay = 20.0f;
 
     // NetworkVariable syncs health to all clients automatically.
     // Only the server can write to it (default permission).
@@ -68,7 +67,7 @@ public class PlayerHealth : NetworkBehaviour
 
         if (currentHealth.Value <= 0)
         {
-            DieClientRpc(); // Tell all clients to run death effects
+            DieRpc(); // Tell all clients to run death effects
         }
     }
 
@@ -81,8 +80,8 @@ public class PlayerHealth : NetworkBehaviour
 
     // ClientRpc: runs on every client simultaneously.
     // Used to trigger visual/audio effects that everyone should see.
-    [ClientRpc]
-    private void DieClientRpc()
+    [Rpc(SendTo.ClientsAndHost)]
+    private void DieRpc()
     {
         if (isDead) return;
         isDead = true;
@@ -105,23 +104,10 @@ public class PlayerHealth : NetworkBehaviour
         GetComponent<Collider2D>().enabled = false;
 
         Invoke(nameof(FinishDeath), 1.0f);
-
-        // Only the server/host actually reloads the scene for everyone
-        if (IsServer)
-            Invoke(nameof(RestartLevel), reloadDelay);
     }
 
     private void FinishDeath()
     {
         spriteRenderer.enabled = false;
-    }
-
-    private void RestartLevel()
-    {
-        // NGO's NetworkManager handles propagating the scene load to all clients
-        NetworkManager.Singleton.SceneManager.LoadScene(
-            SceneManager.GetActiveScene().name,
-            LoadSceneMode.Single
-        );
     }
 }

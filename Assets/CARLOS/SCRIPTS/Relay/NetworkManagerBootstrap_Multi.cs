@@ -8,7 +8,7 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("Bootstrap: subscribing to OnClientConnectedCallback");
+        //Debug.Log("Bootstrap: subscribing to OnClientConnectedCallback");
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
 
         // Subscribe to scene events after host starts
@@ -17,7 +17,7 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 
     private void OnServerStarted()
     {
-        Debug.Log("Bootstrap: server started, subscribing to OnLoadEventCompleted");
+        //Debug.Log("Bootstrap: server started, subscribing to OnLoadEventCompleted");
         NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnSceneLoadCompleted;
     }
 
