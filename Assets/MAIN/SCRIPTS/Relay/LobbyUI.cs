@@ -14,6 +14,9 @@ public class LobbyUI : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private string gameSceneName = "Level1";
 
+    [Header("Lobby Screens")]
+    [SerializeField] private GameObject[] lobbyScreens;
+
     private async void Start()
     {
         Debug.Log($"LobbyUI Start: IsClient={NetworkManager.Singleton.IsClient}, IsHost={NetworkManager.Singleton.IsHost}");
@@ -79,8 +82,10 @@ public class LobbyUI : MonoBehaviour
 
     private void UpdatePlayerCountText()
     {
+        int count = NetworkManager.Singleton.ConnectedClientsIds.Count;
         if (playerCountText != null)
-            playerCountText.text = $"Players: {NetworkManager.Singleton.ConnectedClientsIds.Count}";
+            playerCountText.text = $"Players: {count}";
+        UpdateLobbyScreen();
     }
 
     public void OnPlayPressed()
@@ -89,5 +94,17 @@ public class LobbyUI : MonoBehaviour
 
         NetworkManager.Singleton.SceneManager.LoadScene(gameSceneName,
             UnityEngine.SceneManagement.LoadSceneMode.Single);
+    }
+
+    private void UpdateLobbyScreen()
+    {
+        int count = NetworkManager.Singleton.ConnectedClientsIds.Count;
+        int screenIndex = Mathf.Clamp(count - 1, 0, lobbyScreens.Length - 1);
+
+        for (int i = 0; i < lobbyScreens.Length; i++)
+        {
+            if (lobbyScreens[i] != null)
+                lobbyScreens[i].SetActive(i == screenIndex);
+        }
     }
 }

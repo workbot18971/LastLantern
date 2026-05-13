@@ -445,7 +445,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 100
-  reloadDelay: 2
 --- !u!114 &7785003618626229283
 MonoBehaviour:
   m_ObjectHideFlags: 0

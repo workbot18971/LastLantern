@@ -6,6 +6,8 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
 
+    private int spawnIndex = 0;
+
     private void Start()
     {
         //Debug.Log("Bootstrap: subscribing to OnClientConnectedCallback");
@@ -18,6 +20,7 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
     private void OnServerStarted()
     {
         //Debug.Log("Bootstrap: server started, subscribing to OnLoadEventCompleted");
+        spawnIndex = 0;
         NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnSceneLoadCompleted;
     }
 
@@ -59,22 +62,25 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 
     private void SpawnPlayer(ulong clientId)
     {
-        GameObject spawnPointObj = GameObject.Find("SpawnPoint");
-        Debug.Log($"SpawnPlayer: clientId={clientId}, SpawnPoint found={spawnPointObj != null}");
+        string[] spawnNames = { "SpawnPoint1", "SpawnPoint2", "SpawnPoint3", "SpawnPoint4" };
 
-        Vector3 position = spawnPointObj != null ? spawnPointObj.transform.position : Vector3.zero;
-        GameObject player = Instantiate(playerPrefab, position, Quaternion.identity);
-        player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
-
-        if (NetworkManager.Singleton.LocalClientId == clientId)
+        Vector3 position = Vector3.zero;
+        if (spawnIndex < spawnNames.Length)
         {
-            CinemachineCamera cam = FindAnyObjectByType<CinemachineCamera>();
-            Debug.Log($"SpawnPlayer: camera found={cam != null}");
-            if (cam != null)
-            {
-                cam.Follow = player.transform;
-                cam.LookAt = player.transform;
-            }
+            GameObject spawnPointObj = GameObject.Find(spawnNames[spawnIndex]);
+            if (spawnPointObj != null)
+                position = spawnPointObj.transform.position;
         }
+
+        bool isPlayerFour = spawnIndex == 3;
+        spawnIndex++;
+
+        GameObject player = Instantiate(playerPrefab, position, Quaternion.identity);
+
+        // Add observer component before spawning so it's ready on all clients
+        if (isPlayerFour)
+            player.AddComponent<PlayerControllerObserver>();
+
+        player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
     }
 }
