@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1d9eb5ef5c96156428e75ba8614fc44f
+guid: fb19e388870845a4c8236a8d5f3fa499
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_0
+      name: AGAL LEVEL 1_RIGHT_0
       rect:
         serializedVersion: 2
         x: 0
@@ -112,14 +112,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b7d30999f2cf204e8de6ace7dcc1206
-      internalID: 925470501
+      spriteID: 126651fde0953624588302c94fa8d6ab
+      internalID: -1616486354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_1
+      name: AGAL LEVEL 1_RIGHT_1
       rect:
         serializedVersion: 2
         x: 1927
@@ -134,14 +134,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60e97a30a4dc1c14caf8521420e6b381
-      internalID: 1953652922
+      spriteID: 76a4a7b0880d63e48a0d1984fad26327
+      internalID: 1154660764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_2
+      name: AGAL LEVEL 1_RIGHT_2
       rect:
         serializedVersion: 2
         x: 3854
@@ -156,14 +156,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11117dfc821b0464e8a36e32f05e45fa
-      internalID: 2029606268
+      spriteID: 4bae0478a78b8d3419fd7130ad7b58a1
+      internalID: -126737359
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_3
+      name: AGAL LEVEL 1_RIGHT_3
       rect:
         serializedVersion: 2
         x: 5781
@@ -178,14 +178,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 529afb4526ec4cb439fcacba65a16eda
-      internalID: -618428942
+      spriteID: 660277d858f2b0242a131fdec064d525
+      internalID: 1934787493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_4
+      name: AGAL LEVEL 1_RIGHT_4
       rect:
         serializedVersion: 2
         x: 7708
@@ -200,14 +200,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cac81318279a694f938a23d36de55d2
-      internalID: 16944077
+      spriteID: f08bae7c678266c4d9546ab936b21a81
+      internalID: -596559393
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_5
+      name: AGAL LEVEL 1_RIGHT_5
       rect:
         serializedVersion: 2
         x: 9635
@@ -222,14 +222,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46abc4cb5cfc83a4dace223e0a59ff59
-      internalID: -723595440
+      spriteID: f00930982b4a4df43b076df28e459704
+      internalID: -1531673250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_6
+      name: AGAL LEVEL 1_RIGHT_6
       rect:
         serializedVersion: 2
         x: 11562
@@ -244,14 +244,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 60c9da3d016867b42af5249bb0625eae
-      internalID: -677560289
+      spriteID: 0bed3f56cb969c046b8b2c8ca340f9ac
+      internalID: -1971326888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AGAL LEVEL 1_RIGHT 1_7
+      name: AGAL LEVEL 1_RIGHT_7
       rect:
         serializedVersion: 2
         x: 13489
@@ -266,8 +266,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 548c38700f22cf543848651a8e5437e2
-      internalID: 338041806
+      spriteID: 652c5a95847f62b4fa8c72f686b727b8
+      internalID: 1429894933
       vertices: []
       indices: 
       edges: []
@@ -288,14 +288,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":1927.0,"y":2160.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      AGAL LEVEL 1_RIGHT 1_0: 925470501
-      AGAL LEVEL 1_RIGHT 1_1: 1953652922
-      AGAL LEVEL 1_RIGHT 1_2: 2029606268
-      AGAL LEVEL 1_RIGHT 1_3: -618428942
-      AGAL LEVEL 1_RIGHT 1_4: 16944077
-      AGAL LEVEL 1_RIGHT 1_5: -723595440
-      AGAL LEVEL 1_RIGHT 1_6: -677560289
-      AGAL LEVEL 1_RIGHT 1_7: 338041806
+      AGAL LEVEL 1_RIGHT_0: -1616486354
+      AGAL LEVEL 1_RIGHT_1: 1154660764
+      AGAL LEVEL 1_RIGHT_2: -126737359
+      AGAL LEVEL 1_RIGHT_3: 1934787493
+      AGAL LEVEL 1_RIGHT_4: -596559393
+      AGAL LEVEL 1_RIGHT_5: -1531673250
+      AGAL LEVEL 1_RIGHT_6: -1971326888
+      AGAL LEVEL 1_RIGHT_7: 1429894933
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

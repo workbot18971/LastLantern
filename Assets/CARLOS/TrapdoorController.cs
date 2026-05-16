@@ -1,6 +1,7 @@
 using UnityEngine;
-using UnityEngine.InputSystem; // Keeps the New Input System support for the 'E' key
+using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using System.Collections; // Required for using Coroutines (timers)
 
 [RequireComponent(typeof(BoxCollider2D))]
 public class TrapdoorController : MonoBehaviour
@@ -8,18 +9,30 @@ public class TrapdoorController : MonoBehaviour
     [Header("Trapdoor Settings")]
     [SerializeField] private LayerMask groundLayerToIgnore;
 
+    [Header("Visual Sprites")]
+    [Tooltip("Drag the first sprite GameObject here")]
+    [SerializeField] private GameObject trapSprite1;
+
+    [Tooltip("Drag the second sprite GameObject here")]
+    [SerializeField] private GameObject trapSprite2;
+
+    [Tooltip("How many seconds the sprites stay visible before going away")]
+    [SerializeField] private float visibleDuration = 2f;
+
     private bool isTrapdoorActive = false;
     private List<Collider2D> playersInTrigger = new List<Collider2D>();
 
     private void Awake()
     {
-        // Forces the BoxCollider2D to be a trigger zone
         GetComponent<BoxCollider2D>().isTrigger = true;
+
+        // Ensure the sprites are hidden when the game starts
+        if (trapSprite1 != null) trapSprite1.SetActive(false);
+        if (trapSprite2 != null) trapSprite2.SetActive(false);
     }
 
     private void Update()
     {
-        // Direct polling check via the New Input System
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             CheckPlayerInteraction();
@@ -28,10 +41,9 @@ public class TrapdoorController : MonoBehaviour
 
     private void CheckPlayerInteraction()
     {
-        // Since it's single-player, if any player collider is inside the zone, trigger it
-        if (playersInTrigger.Count > 0)
+        // Only allow activation if a player is inside and the trap isn't already running
+        if (playersInTrigger.Count > 0 && !isTrapdoorActive)
         {
-            Debug.Log("[Trapdoor] Player pressed 'E' inside trigger. Opening trapdoor.");
             ActivateTrapdoor();
         }
     }
@@ -39,7 +51,30 @@ public class TrapdoorController : MonoBehaviour
     private void ActivateTrapdoor()
     {
         isTrapdoorActive = true;
+
+        // 1. Enable the two sprites
+        if (trapSprite1 != null) trapSprite1.SetActive(true);
+        if (trapSprite2 != null) trapSprite2.SetActive(true);
+
+        // 2. Drop the player
         DropAllPlayersInside();
+
+        // 3. Start the timer to make the sprites go away
+        StartCoroutine(HideSpritesAfterDelay());
+    }
+
+    private IEnumerator HideSpritesAfterDelay()
+    {
+        // Wait for the specified amount of seconds
+        yield return new WaitForSeconds(visibleDuration);
+
+        // Make the sprites go away (disable them)
+        if (trapSprite1 != null) trapSprite1.SetActive(false);
+        if (trapSprite2 != null) trapSprite2.SetActive(false);
+
+        // OPTIONAL: Uncomment the line below if you want the trap to reset 
+        // so it can be activated again later.
+        // isTrapdoorActive = false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -51,7 +86,6 @@ public class TrapdoorController : MonoBehaviour
                 playersInTrigger.Add(collision);
             }
 
-            // If the trapdoor was already opened previously, drop the player instantly
             if (isTrapdoorActive)
             {
                 DropPlayer(collision);
@@ -80,14 +114,11 @@ public class TrapdoorController : MonoBehaviour
     {
         if (playerCol != null)
         {
-            // Tells the player's collider to stop hitting the specified Ground layer(s)
             playerCol.excludeLayers |= groundLayerToIgnore;
 
-            // Give the physics engine a slight downward nudge to immediately register the drop
             Rigidbody2D rb = playerCol.GetComponent<Rigidbody2D>();
             if (rb != null)
             {
-                // Note: If using an older Unity version, change 'linearVelocity' to 'velocity'
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, -1f);
             }
         }
@@ -97,7 +128,6 @@ public class TrapdoorController : MonoBehaviour
     {
         if (playerCol != null)
         {
-            // Clears the exclusion so the player can collide with the ground again
             playerCol.excludeLayers &= ~groundLayerToIgnore;
         }
     }
