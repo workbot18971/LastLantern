@@ -1,10 +1,10 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using System.Collections; // Required for using Coroutines (timers)
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class TrapdoorController : MonoBehaviour
+public class FloorTrapController : MonoBehaviour
 {
     [Header("Trapdoor Settings")]
     [SerializeField] private LayerMask groundLayerToIgnore;
@@ -33,6 +33,7 @@ public class TrapdoorController : MonoBehaviour
 
     private void Update()
     {
+        // Manual local activation via proximity (E key)
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             CheckPlayerInteraction();
@@ -41,9 +42,18 @@ public class TrapdoorController : MonoBehaviour
 
     private void CheckPlayerInteraction()
     {
-        // Only allow activation if a player is inside and the trap isn't already running
         if (playersInTrigger.Count > 0 && !isTrapdoorActive)
         {
+            ActivateTrapdoor();
+        }
+    }
+
+    // --- CALLED BY TV SYSTEM & TRAP DEBUGGER ---
+    public void TriggerTrapRemotely()
+    {
+        if (!isTrapdoorActive)
+        {
+            Debug.Log($"[TrapdoorController] on '{gameObject.name}': Trigger sequence initialized remotely.");
             ActivateTrapdoor();
         }
     }
@@ -52,29 +62,21 @@ public class TrapdoorController : MonoBehaviour
     {
         isTrapdoorActive = true;
 
-        // 1. Enable the two sprites
         if (trapSprite1 != null) trapSprite1.SetActive(true);
         if (trapSprite2 != null) trapSprite2.SetActive(true);
 
-        // 2. Drop the player
         DropAllPlayersInside();
-
-        // 3. Start the timer to make the sprites go away
         StartCoroutine(HideSpritesAfterDelay());
     }
 
     private IEnumerator HideSpritesAfterDelay()
     {
-        // Wait for the specified amount of seconds
         yield return new WaitForSeconds(visibleDuration);
 
-        // Make the sprites go away (disable them)
         if (trapSprite1 != null) trapSprite1.SetActive(false);
         if (trapSprite2 != null) trapSprite2.SetActive(false);
 
-        // OPTIONAL: Uncomment the line below if you want the trap to reset 
-        // so it can be activated again later.
-        // isTrapdoorActive = false;
+        isTrapdoorActive = false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

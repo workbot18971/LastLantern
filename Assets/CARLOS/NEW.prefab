@@ -1,5 +1,83 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &266133662213250604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5985544484554833494}
+  - component: {fileID: 9074875914891137532}
+  m_Layer: 7
+  m_Name: floor (15)
+  m_TagString: GROUND
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5985544484554833494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 266133662213250604}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 16.9, y: -110.46, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4199510974052573615}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!68 &9074875914891137532
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 266133662213250604}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: 39.1391, y: 79.302704}
+  - {x: 39.137383, y: 76.02705}
+  - {x: 33.662415, y: 76.01822}
+  - {x: 33.655266, y: 79.27309}
+  - {x: 39.07615, y: 79.31169}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &467112114672240795
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,7 +181,7 @@ GameObject:
   - component: {fileID: 5039050459236462764}
   m_Layer: 7
   m_Name: floor (4)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -273,7 +351,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -618428942, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: 1934787493, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -296,7 +374,7 @@ GameObject:
   - component: {fileID: 4922818924759642846}
   m_Layer: 7
   m_Name: oneway (5)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -391,7 +469,7 @@ GameObject:
   - component: {fileID: 8733853290165186123}
   m_Layer: 7
   m_Name: oneway (2)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -486,7 +564,7 @@ GameObject:
   - component: {fileID: 3200670778362413521}
   m_Layer: 7
   m_Name: oneway
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -619,7 +697,7 @@ GameObject:
   - component: {fileID: 7483888438583613685}
   m_Layer: 7
   m_Name: floor (11)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -768,7 +846,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 338041806, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: 1429894933, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -972,7 +1050,7 @@ GameObject:
   - component: {fileID: 7771728362099847508}
   m_Layer: 7
   m_Name: floor (7)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1070,7 +1148,7 @@ GameObject:
   - component: {fileID: 8119503653098282312}
   m_Layer: 7
   m_Name: floor (14)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1149,7 +1227,7 @@ GameObject:
   - component: {fileID: 4098947286624995906}
   m_Layer: 7
   m_Name: floor (2)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1319,7 +1397,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -677560289, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: -1971326888, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1341,7 +1419,7 @@ GameObject:
   - component: {fileID: 4555781887885432659}
   m_Layer: 7
   m_Name: floor (8)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1605,7 +1683,7 @@ GameObject:
   - component: {fileID: 1863451105404745100}
   m_Layer: 7
   m_Name: floor (1)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1676,7 +1754,7 @@ EdgeCollider2D:
   - {x: 35.479263, y: 11.596841}
   - {x: 35.47969, y: 9.094382}
   - {x: 34.393387, y: 9.07943}
-  - {x: 8.08725, y: -4.077117}
+  - {x: 7.629242, y: -3.223548}
   - {x: 4.734558, y: -4.065854}
   - {x: 4.7337036, y: -18.829737}
   - {x: 40.960556, y: -18.783323}
@@ -1696,9 +1774,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4199510974052573615}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FLOOR
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1731,6 +1809,7 @@ Transform:
   - {fileID: 7838460159519300321}
   - {fileID: 1423607677682680625}
   - {fileID: 9178770331670245919}
+  - {fileID: 5985544484554833494}
   m_Father: {fileID: 6681963885162702755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3825008364160926917
@@ -1745,7 +1824,7 @@ GameObject:
   - component: {fileID: 6982342736929304716}
   m_Layer: 7
   m_Name: floor (5)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1893,12 +1972,12 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2029606268, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: -126737359, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 60.21875, y: 67.50301}
+  m_Size: {x: 60.21875, y: 67.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2007,7 +2086,7 @@ GameObject:
   - component: {fileID: 2522031752298021169}
   m_Layer: 7
   m_Name: oneway (1)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2170,7 +2249,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 925470501, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: -1616486354, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2191,7 +2270,7 @@ GameObject:
   - component: {fileID: 5740165545892658182}
   m_Layer: 7
   m_Name: PLATFORMS
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2262,7 +2341,7 @@ GameObject:
   - component: {fileID: 6181863701505167125}
   m_Layer: 7
   m_Name: floor (3)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2414,11 +2493,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2136818457
-  m_SortingLayer: 2
-  m_SortingOrder: 3
+  m_SortingLayerID: 1882012453
+  m_SortingLayer: 3
+  m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -723595440, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: -1531673250, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2441,7 +2520,7 @@ GameObject:
   - component: {fileID: 2013799259967092045}
   m_Layer: 7
   m_Name: oneway (3)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2569,7 +2648,7 @@ GameObject:
   - component: {fileID: 3587732996192963498}
   m_Layer: 7
   m_Name: floor (9)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2652,7 +2731,7 @@ GameObject:
   - component: {fileID: 989911887109168761}
   m_Layer: 7
   m_Name: floor
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2760,7 +2839,7 @@ GameObject:
   - component: {fileID: 4274427367230216040}
   m_Layer: 7
   m_Name: oneway (4)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2854,7 +2933,7 @@ GameObject:
   - component: {fileID: 4119646769864713278}
   m_Layer: 7
   m_Name: floor (12)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2933,7 +3012,7 @@ GameObject:
   - component: {fileID: 1557885502255820329}
   m_Layer: 7
   m_Name: floor (13)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3081,7 +3160,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1953652922, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: 1154660764, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3168,11 +3247,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2136818457
-  m_SortingLayer: 2
+  m_SortingLayerID: 1882012453
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 16944077, guid: 1d9eb5ef5c96156428e75ba8614fc44f, type: 3}
+  m_Sprite: {fileID: -596559393, guid: fb19e388870845a4c8236a8d5f3fa499, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3376,7 +3455,7 @@ GameObject:
   - component: {fileID: 2481775030028642810}
   m_Layer: 7
   m_Name: floor (10)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3455,7 +3534,7 @@ GameObject:
   - component: {fileID: 4227513909265151580}
   m_Layer: 7
   m_Name: floor (6)
-  m_TagString: Untagged
+  m_TagString: GROUND
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
