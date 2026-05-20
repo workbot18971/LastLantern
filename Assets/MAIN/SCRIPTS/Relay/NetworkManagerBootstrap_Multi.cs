@@ -49,6 +49,16 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
             Debug.Log($"OnSceneLoadCompleted: spawning for clientId={clientId}");
             SpawnPlayer(clientId);
         }
+
+        if (LobbyPlayerCounter.Instance != null)
+        {
+            LobbyPlayerCounter.Instance.SetCount(NetworkManager.Singleton.ConnectedClientsIds.Count);
+            Debug.Log($"LobbyPlayerCounter: set count to {NetworkManager.Singleton.ConnectedClientsIds.Count}");
+        }
+        else
+        {
+            Debug.LogWarning("LobbyPlayerCounter: Instance is null!");
+        }
     }
 
     private void OnClientConnected(ulong clientId)
@@ -58,6 +68,9 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Level1") return;
 
         SpawnPlayer(clientId);
+
+        if (LobbyPlayerCounter.Instance != null)
+            LobbyPlayerCounter.Instance.SetCount(NetworkManager.Singleton.ConnectedClientsIds.Count);
     }
 
     private void SpawnPlayer(ulong clientId)

@@ -41,10 +41,10 @@ public class LobbyUI : MonoBehaviour
         playButton.interactable = true;
         playButton.gameObject.SetActive(true);
 
-        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
-        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
-
         UpdatePlayerCountText();
+
+        NetworkManager.Singleton.OnClientConnectedCallback += OnLobbyClientConnected;
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnLobbyClientDisconnected;
     }
 
     public void SetupClientView()
@@ -54,10 +54,6 @@ public class LobbyUI : MonoBehaviour
         statusText.text = "Waiting for host to start...";
         playButton.gameObject.SetActive(false);
 
-        // Subscribe to connection events so player count updates live
-        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
-        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
-
         UpdatePlayerCountText();
     }
 
@@ -65,19 +61,16 @@ public class LobbyUI : MonoBehaviour
     {
         if (NetworkManager.Singleton != null)
         {
-            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
-            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnLobbyClientConnected;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnLobbyClientDisconnected;
         }
     }
 
-    private void OnClientConnected(ulong clientId)
+    public void OnPlayerCountUpdated(int count)
     {
-        UpdatePlayerCountText();
-    }
-
-    private void OnClientDisconnected(ulong clientId)
-    {
-        UpdatePlayerCountText();
+        if (playerCountText != null)
+            playerCountText.text = $"Players: {count}";
+        UpdateLobbyScreen();
     }
 
     private void UpdatePlayerCountText()
@@ -106,5 +99,19 @@ public class LobbyUI : MonoBehaviour
             if (lobbyScreens[i] != null)
                 lobbyScreens[i].SetActive(i == screenIndex);
         }
+    }
+
+    private void OnLobbyClientConnected(ulong clientId)
+    {
+        if (!NetworkManager.Singleton.IsServer) return;
+        if (LobbyPlayerCounter.Instance != null)
+            LobbyPlayerCounter.Instance.SetCount(NetworkManager.Singleton.ConnectedClientsIds.Count);
+    }
+
+    private void OnLobbyClientDisconnected(ulong clientId)
+    {
+        if (!NetworkManager.Singleton.IsServer) return;
+        if (LobbyPlayerCounter.Instance != null)
+            LobbyPlayerCounter.Instance.SetCount(NetworkManager.Singleton.ConnectedClientsIds.Count);
     }
 }
