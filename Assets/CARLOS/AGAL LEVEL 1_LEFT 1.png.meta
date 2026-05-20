@@ -100,10 +100,10 @@ TextureImporter:
       name: AGAL LEVEL 1_LEFT 1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1913
-        height: 2160
+        x: 11102
+        y: 1996
+        width: 376
+        height: 135
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
