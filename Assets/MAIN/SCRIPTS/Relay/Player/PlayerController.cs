@@ -44,23 +44,26 @@ public class PlayerController : NetworkBehaviour
     // Safer than Start() for networking — always prefer this over Start() in NetworkBehaviours.
     public override void OnNetworkSpawn()
     {
-        if (!IsOwner)
-        {
-            rb.bodyType = RigidbodyType2D.Kinematic;
+        PlayerInput playerInput = GetComponent<PlayerInput>();
 
-            PlayerInput playerInput = GetComponent<PlayerInput>();
-            if (playerInput != null)
-                playerInput.enabled = false;
-        }
-        else
+        if (IsOwner)
         {
-            // Each client assigns the camera to their own player locally
+            // Only the owner gets input enabled
+            if (playerInput != null)
+                playerInput.enabled = true;
+
             CinemachineCamera cam = FindAnyObjectByType<CinemachineCamera>();
             if (cam != null)
             {
                 cam.Follow = transform;
                 cam.LookAt = transform;
             }
+        }
+        else
+        {
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            if (playerInput != null)
+                playerInput.enabled = false;
         }
     }
 

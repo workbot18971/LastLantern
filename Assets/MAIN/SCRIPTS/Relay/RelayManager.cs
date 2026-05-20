@@ -43,18 +43,6 @@ public class RelayManager : MonoBehaviour
         NetworkManager.Singleton.GetComponent<UnityTransport>().SetRelayServerData(relayData);
         NetworkManager.Singleton.StartHost();
 
-        // Spawn the LobbyPlayerCounter after host starts
-        LobbyPlayerCounter counter = LobbyPlayerCounter.Instance;
-        if (counter != null)
-        {
-            counter.GetComponent<NetworkObject>().Spawn();
-            Debug.Log("RelayManager: LobbyPlayerCounter spawned");
-        }
-        else
-        {
-            Debug.LogWarning("RelayManager: LobbyPlayerCounter instance is null");
-        }
-
         Debug.Log($"Relay created — join code: {joinCode}");
         return joinCode;
     }
