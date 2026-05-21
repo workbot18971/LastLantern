@@ -10,7 +10,6 @@ public class InGameMenuManager_Multi : MonoBehaviour
 
     [Header("Input Action Names")]
     [SerializeField] private string playerEscapeAction = "Escape";
-    [SerializeField] private string uiEscapeAction = "Escape";
 
     private PlayerInput playerInput;
     private bool isMenuOpen = false;
@@ -26,7 +25,7 @@ public class InGameMenuManager_Multi : MonoBehaviour
         if (playerInput != null)
         {
             playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed -= OnEscapePressed;
-            playerInput.actions.FindActionMap("UI").FindAction(uiEscapeAction).performed -= OnEscapePressed;
+            playerInput.actions.FindActionMap("UI").FindAction("Escape").performed -= OnEscapePressed;
         }
         playerInput = null;
 
@@ -65,8 +64,13 @@ public class InGameMenuManager_Multi : MonoBehaviour
     private void SubscribeToInput()
     {
         if (playerInput == null) return;
+
+        // Unsubscribe from both first to avoid duplicates
+        playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed -= OnEscapePressed;
+        playerInput.actions.FindActionMap("UI").FindAction("Escape").performed -= OnEscapePressed;
+
+        // Then subscribe only to Player map
         playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed += OnEscapePressed;
-        playerInput.actions.FindActionMap("UI").FindAction(uiEscapeAction).performed += OnEscapePressed;
     }
 
     private void OnEscapePressed(InputAction.CallbackContext context)
@@ -85,7 +89,11 @@ public class InGameMenuManager_Multi : MonoBehaviour
         isMenuOpen = true;
         if (inGameMenuPanel != null) inGameMenuPanel.SetActive(true);
         if (playerInput != null)
+        {
             playerInput.SwitchCurrentActionMap("UI");
+            // Listen for Escape in UI map to close the menu
+            playerInput.actions.FindActionMap("UI").FindAction("Escape").performed += OnEscapePressed;
+        }
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -96,7 +104,11 @@ public class InGameMenuManager_Multi : MonoBehaviour
         isMenuOpen = false;
         if (inGameMenuPanel != null) inGameMenuPanel.SetActive(false);
         if (playerInput != null)
+        {
+            // Unsubscribe from UI Escape before switching back
+            playerInput.actions.FindActionMap("UI").FindAction("Escape").performed -= OnEscapePressed;
             playerInput.SwitchCurrentActionMap("Player");
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -104,11 +116,9 @@ public class InGameMenuManager_Multi : MonoBehaviour
 
     public void LoadMainMenu(string sceneName)
     {
-        // Switch back to Player map before leaving so next session starts fresh
         if (playerInput != null)
             playerInput.SwitchCurrentActionMap("Player");
 
-        // Reset cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
@@ -125,13 +135,12 @@ public class InGameMenuManager_Multi : MonoBehaviour
 
     private void OnDisconnected(ulong clientId)
     {
-        // Only react if this client was disconnected (not someone else leaving)
         if (clientId != NetworkManager.Singleton.LocalClientId) return;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         NetworkManager.Singleton.Shutdown();
-        SceneManager.LoadScene("MainMenu"); // replace with your exact menu scene name
+        SceneManager.LoadScene("MainMenu");
     }
 }
