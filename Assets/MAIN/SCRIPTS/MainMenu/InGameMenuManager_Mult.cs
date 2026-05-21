@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
 
-public class InGameMenuManager_Mult : MonoBehaviour
+public class InGameMenuManager_Multi : MonoBehaviour
 {
     [Header("UI Elements")]
     [SerializeField] private GameObject inGameMenuPanel;
@@ -15,19 +15,29 @@ public class InGameMenuManager_Mult : MonoBehaviour
     private PlayerInput playerInput;
     private bool isMenuOpen = false;
 
-    void Start()
+    private void OnEnable()
     {
-        if (inGameMenuPanel != null)
-            inGameMenuPanel.SetActive(false);
-
-        // Find the local player's PlayerInput after they spawn
         StartCoroutine(FindLocalPlayerInput());
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnDisconnected;
+    }
+
+    private void OnDisable()
+    {
+        if (playerInput != null)
+        {
+            playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed -= OnEscapePressed;
+            playerInput.actions.FindActionMap("UI").FindAction(uiEscapeAction).performed -= OnEscapePressed;
+        }
+        playerInput = null;
+
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnDisconnected;
     }
 
     private System.Collections.IEnumerator FindLocalPlayerInput()
     {
-        // Wait until the local player is spawned
         PlayerInput found = null;
+
         while (found == null)
         {
             foreach (var pc in FindObjectsByType<PlayerController>(FindObjectsInactive.Exclude))
@@ -41,7 +51,14 @@ public class InGameMenuManager_Mult : MonoBehaviour
             yield return null;
         }
 
+        yield return null;
+        yield return null;
+
         playerInput = found;
+
+        // Force back to Player map regardless of previous state
+        playerInput.SwitchCurrentActionMap("Player");
+
         SubscribeToInput();
     }
 
@@ -50,15 +67,6 @@ public class InGameMenuManager_Mult : MonoBehaviour
         if (playerInput == null) return;
         playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed += OnEscapePressed;
         playerInput.actions.FindActionMap("UI").FindAction(uiEscapeAction).performed += OnEscapePressed;
-    }
-
-    private void OnDisable()
-    {
-        if (playerInput != null)
-        {
-            playerInput.actions.FindActionMap("Player").FindAction(playerEscapeAction).performed -= OnEscapePressed;
-            playerInput.actions.FindActionMap("UI").FindAction(uiEscapeAction).performed -= OnEscapePressed;
-        }
     }
 
     private void OnEscapePressed(InputAction.CallbackContext context)
@@ -79,7 +87,6 @@ public class InGameMenuManager_Mult : MonoBehaviour
         if (playerInput != null)
             playerInput.SwitchCurrentActionMap("UI");
 
-        // Show and unlock cursor so player can click buttons
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -91,28 +98,40 @@ public class InGameMenuManager_Mult : MonoBehaviour
         if (playerInput != null)
             playerInput.SwitchCurrentActionMap("Player");
 
-        // Hide cursor again when back in game
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     public void LoadMainMenu(string sceneName)
     {
-        // Only the server can load scenes through NGO
-        if (NetworkManager.Singleton.IsServer)
-        {
-            NetworkManager.Singleton.SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
-        }
-        else
-        {
-            // Client disconnects and loads menu locally
+        // Switch back to Player map before leaving so next session starts fresh
+        if (playerInput != null)
+            playerInput.SwitchCurrentActionMap("Player");
+
+        // Reset cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (NetworkManager.Singleton.IsHost || NetworkManager.Singleton.IsClient)
             NetworkManager.Singleton.Shutdown();
-            SceneManager.LoadScene(sceneName);
-        }
+
+        SceneManager.LoadScene(sceneName);
     }
 
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    private void OnDisconnected(ulong clientId)
+    {
+        // Only react if this client was disconnected (not someone else leaving)
+        if (clientId != NetworkManager.Singleton.LocalClientId) return;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        NetworkManager.Singleton.Shutdown();
+        SceneManager.LoadScene("MainMenu"); // replace with your exact menu scene name
     }
 }
