@@ -14,7 +14,7 @@ public class FollowMouseUI : MonoBehaviour
         rectTransform = GetComponent<RectTransform>();
 
         // Hide the default Windows/Mac cursor
-        Cursor.visible = false;
+        //Cursor.visible = false;
     }
 
     void Update()
