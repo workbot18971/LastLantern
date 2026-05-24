@@ -706,7 +706,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InGameMenuManager_Mult
   inGameMenuPanel: {fileID: 1945059671}
   playerEscapeAction: Escape
-  uiEscapeAction: Escape
 --- !u!1 &384154512
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,9 +850,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: -0.02862254
-    width: 1.416
-    height: 0.64400715
+    y: 0.015740741
+    width: 0.65520835
+    height: 0.3333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
