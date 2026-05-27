@@ -1,3 +1,4 @@
+﻿using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -51,11 +52,14 @@ public class NewMenu : MonoBehaviour
 
     public void OpenPanel(GameObject targetPanel)
     {
-        // 1. Toggle panels on/off
+        Debug.Log($"OpenPanel called. Target: {(targetPanel != null ? targetPanel.name : "NULL")}. allPanels count: {allPanels.Length}");
+        
         foreach (GameObject panel in allPanels)
         {
+            bool shouldBeActive = panel == targetPanel;
+            Debug.Log($"  Panel: {panel.name} → SetActive({shouldBeActive})");
             if (panel != null)
-                panel.SetActive(panel == targetPanel);
+                panel.SetActive(shouldBeActive);
         }
 
         // 2. Automatically find the first button/slider in the new panel and select it
@@ -117,6 +121,19 @@ public class NewMenu : MonoBehaviour
 
                 EventSystem.current.SetSelectedGameObject(hoveredButton);
             }
+        }
+    }
+
+    public void LoadNetworkScene(string sceneName)
+    {
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer)
+        {
+            NetworkManager.Singleton.SceneManager.LoadScene(sceneName,
+                UnityEngine.SceneManagement.LoadSceneMode.Single);
+        }
+        else
+        {
+            Debug.LogWarning("[Menu] LoadNetworkScene called but we are not the server.");
         }
     }
 

@@ -2074,77 +2074,17 @@ RectTransform:
   m_AnchoredPosition: {x: 254.77332, y: -143.52669}
   m_SizeDelta: {x: 286.282, y: 32.296}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &591355263
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 591355265}
-  - component: {fileID: 591355264}
-  m_Layer: 0
-  m_Name: MenuManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &591355264
+--- !u!114 &591355264 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+  m_PrefabInstance: {fileID: 6885795591654992056}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 591355263}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6c12c7b1269cf1488c0bc060cef3f11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  mainMenuPanel: {fileID: 639527936}
-  allPanels:
-  - {fileID: 639527936}
-  - {fileID: 1736463014}
-  - {fileID: 929803139}
-  - {fileID: 2049681766}
-  - {fileID: 936147894}
-  allBackgrounds:
-  - {fileID: 635552372}
-  - {fileID: 552916813}
-  - {fileID: 1856992498}
-  - {fileID: 290514074}
-  - {fileID: 24056837}
-  - {fileID: 1600618845}
-  - {fileID: 70568763}
-  - {fileID: 475128190}
-  - {fileID: 89181425}
-  - {fileID: 1073623610}
-  - {fileID: 1348969922}
-  - {fileID: 1176774512}
-  - {fileID: 819572553}
-  - {fileID: 999136306}
-  - {fileID: 1441747268}
-  - {fileID: 1239550047}
-  - {fileID: 519702798}
-  hoverSFX: TICK
-  showDebugLogs: 1
---- !u!4 &591355265
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 591355263}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 810.9317, y: 558.88574, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &635552372
 GameObject:
   m_ObjectHideFlags: 0
@@ -2883,9 +2823,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: -0.02862254
+    width: 1.416
+    height: 0.64400715
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -6464,6 +6404,155 @@ RectTransform:
   m_AnchoredPosition: {x: -59.56662, y: 56.433334}
   m_SizeDelta: {x: 286.282, y: 32.296}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &6885795591654992056
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: mainMenuPanel
+      value: 
+      objectReference: {fileID: 639527936}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allPanels.Array.data[0]'
+      value: 
+      objectReference: {fileID: 639527936}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allPanels.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1736463014}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allPanels.Array.data[2]'
+      value: 
+      objectReference: {fileID: 929803139}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allPanels.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2049681766}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allPanels.Array.data[4]'
+      value: 
+      objectReference: {fileID: 936147894}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 635552372}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 552916813}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1856992498}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[3]'
+      value: 
+      objectReference: {fileID: 290514074}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[4]'
+      value: 
+      objectReference: {fileID: 24056837}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1600618845}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[6]'
+      value: 
+      objectReference: {fileID: 70568763}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[7]'
+      value: 
+      objectReference: {fileID: 475128190}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[8]'
+      value: 
+      objectReference: {fileID: 89181425}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[9]'
+      value: 
+      objectReference: {fileID: 1073623610}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[10]'
+      value: 
+      objectReference: {fileID: 1348969922}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[11]'
+      value: 
+      objectReference: {fileID: 1176774512}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[12]'
+      value: 
+      objectReference: {fileID: 819572553}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[13]'
+      value: 
+      objectReference: {fileID: 999136306}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[14]'
+      value: 
+      objectReference: {fileID: 1441747268}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[15]'
+      value: 
+      objectReference: {fileID: 1239550047}
+    - target: {fileID: 2427100555083823006, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: 'allBackgrounds.Array.data[16]'
+      value: 
+      objectReference: {fileID: 519702798}
+    - target: {fileID: 3856389643622068443, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_Name
+      value: MenuManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 810.9317
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 558.88574
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767250593705448445, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d5923f67271f244bb53ff6d702d2856, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6471,7 +6560,7 @@ SceneRoots:
   - {fileID: 753558747}
   - {fileID: 432974954}
   - {fileID: 932716857}
-  - {fileID: 591355265}
+  - {fileID: 6885795591654992056}
   - {fileID: 1739740574}
   - {fileID: 410531693}
   - {fileID: 1030036707}

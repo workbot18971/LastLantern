@@ -17,8 +17,13 @@ public class LobbyUI : MonoBehaviour
     [Header("Lobby Screens")]
     [SerializeField] private GameObject[] lobbyScreens;
 
-    private async void Start()
+    private bool _initialized = false;
+
+    private async void OnEnable()
     {
+        if (_initialized) return;
+        _initialized = true;
+
         Debug.Log($"LobbyUI Start: IsClient={NetworkManager.Singleton.IsClient}, IsHost={NetworkManager.Singleton.IsHost}");
 
         playButton.interactable = false;

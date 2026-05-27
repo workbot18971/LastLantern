@@ -850,9 +850,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.015740741
-    width: 0.65520835
-    height: 0.3333333
+    y: 0.17710197
+    width: 1
+    height: 0.64400715
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -2650,7 +2650,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.542
+  m_Volume: 0.079
   m_Pitch: 1
   Loop: 1
   Mute: 0
