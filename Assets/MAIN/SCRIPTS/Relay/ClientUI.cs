@@ -9,6 +9,9 @@ public class ClientUI : MonoBehaviour
     [SerializeField] private Button joinButton;
     [SerializeField] private TextMeshProUGUI statusText;
 
+    [Header("Panels")]
+    [SerializeField] private GameObject hostPanel; // drag HostPanel in here in Inspector
+
     private async void Start()
     {
         await RelayManager.Instance.InitializeUGS();
@@ -38,32 +41,12 @@ public class ClientUI : MonoBehaviour
             await RelayManager.Instance.JoinRelay(code);
             statusText.text = "Connected!";
 
-            GameObject hostPanel = null;
-
-            foreach (MenuController mc in FindObjectsByType<MenuController>(FindObjectsInactive.Include))
-            {
-                foreach (GameObject panel in mc.localPanels)
-                {
-                    if (panel.name == "HostPanel") hostPanel = panel;
-                }
-            }
-
-            if (hostPanel != null)
-            {
-                // Hide all sibling panels first
-                Transform parent = hostPanel.transform.parent;
-                foreach (Transform child in parent)
-                {
-                    child.gameObject.SetActive(false);
-                }
-
-                // Then show only the host panel
-                hostPanel.SetActive(true);
-            }
-
-            LobbyUI lobbyUI = hostPanel?.GetComponent<LobbyUI>();
-            if (lobbyUI != null)
-                lobbyUI.SetupClientView();
+            // Hand off panel navigation to NewMenu_Multi
+            NewMenu_Multi menu = FindAnyObjectByType<NewMenu_Multi>();
+            if (menu != null)
+                menu.OnClientJoinSuccess(hostPanel);
+            else
+                Debug.LogWarning("ClientUI: NewMenu_Multi not found");
         }
         catch (System.Exception e)
         {

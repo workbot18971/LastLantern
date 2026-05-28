@@ -985,6 +985,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
+        m_MethodName: SetBackground
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1073623610}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &157366845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1054,10 +1066,10 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 6885795591654992058}
           m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
-          m_MethodName: SyncMouseSelection
+          m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 157366842}
+            m_ObjectArgument: {fileID: 635552372}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
@@ -1520,7 +1532,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6119720455547748762, guid: 8ff077de42dbfd44fbd69ab61b6b653d, type: 3}
+  m_Sprite: {fileID: 6370320908066753119, guid: e7bb405fc6d78ff4bbb3e0e5038a0825, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1555,54 +1567,8 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 640, y: 360}
+  m_SizeDelta: {x: 75.84, y: 75.84}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &410531691
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 410531693}
-  - component: {fileID: 410531692}
-  m_Layer: 0
-  m_Name: LevelManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &410531692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410531691}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9a8a367dcc60de43b0e7d40a0ff1a87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  levelMusicName: CANDLE
-  musicFadeInDuration: 2
---- !u!4 &410531693
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410531691}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1547, y: 907, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &432974950
 GameObject:
   m_ObjectHideFlags: 0
@@ -4245,6 +4211,7 @@ MonoBehaviour:
   codeInputField: {fileID: 814493784}
   joinButton: {fileID: 562924601}
   statusText: {fileID: 226205724}
+  hostPanel: {fileID: 0}
 --- !u!1 &965107644
 GameObject:
   m_ObjectHideFlags: 0
@@ -4750,7 +4717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7392803240768526452, guid: 8ff077de42dbfd44fbd69ab61b6b653d, type: 3}
+  m_Sprite: {fileID: -5009728069761908721, guid: e7bb405fc6d78ff4bbb3e0e5038a0825, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4785,7 +4752,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 640, y: 360}
+  m_SizeDelta: {x: 75.84, y: 75.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1086329888
 GameObject:
@@ -6335,9 +6302,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-        m_MethodName: LoadNetworkScene
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6689,7 +6656,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8035047359131625325, guid: 8ff077de42dbfd44fbd69ab61b6b653d, type: 3}
+  m_Sprite: {fileID: -3925488151419107395, guid: e7bb405fc6d78ff4bbb3e0e5038a0825, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6724,7 +6691,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 640, y: 360}
+  m_SizeDelta: {x: 75.84, y: 75.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1736463014
 GameObject:
@@ -7188,7 +7155,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 261358822810624294, guid: 8ff077de42dbfd44fbd69ab61b6b653d, type: 3}
+  m_Sprite: {fileID: 286134987248778986, guid: e7bb405fc6d78ff4bbb3e0e5038a0825, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7223,7 +7190,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 640, y: 360}
+  m_SizeDelta: {x: 75.84, y: 75.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1856992498
 GameObject:
@@ -7596,8 +7563,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
@@ -7925,11 +7892,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 753558747}
+  - {fileID: 6885795591654992056}
   - {fileID: 432974954}
   - {fileID: 932716857}
-  - {fileID: 6885795591654992056}
   - {fileID: 1739740574}
-  - {fileID: 410531693}
   - {fileID: 1030036707}
   - {fileID: 744857513}
   - {fileID: 1033586607}
