@@ -7,52 +7,52 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: ATTACK
-    second: {fileID: 7400000, guid: f0ae2f43f8b0aae40a5bcd99a23b4888, type: 2}
+    second: {fileID: 7400000, guid: 3aff007943c41c440b686fd34e04730b, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: DEATH
-    second: {fileID: 7400000, guid: ad562b83840dbbe4689566b609eb192c, type: 2}
+    second: {fileID: 7400000, guid: 3580ed039f23d594fafdbc34432c2775, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: DOORWALK
-    second: {fileID: 7400000, guid: 5cd5211e1ffc7e142ad5713b68726174, type: 2}
+    second: {fileID: 7400000, guid: bddb5902b569337419c5fded5f0d9ffc, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: FINGER
-    second: {fileID: 7400000, guid: e03431203feaea349920654b321c42fe, type: 2}
+    second: {fileID: 7400000, guid: 6a2a8af068e35e549bc117b70dbf93c9, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: GRAB
-    second: {fileID: 7400000, guid: d32fa8679ec947b428018f52916b3a66, type: 2}
+    second: {fileID: 7400000, guid: 9440dbaa79f3a8948b961919f4eb177a, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: GRABWALK
-    second: {fileID: 7400000, guid: d5ba6c753733dff4486e7967f0fe8f66, type: 2}
+    second: {fileID: 7400000, guid: df123a1058555b346adf32667c4fcfc4, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: HEAD
-    second: {fileID: 7400000, guid: 025b21fc036540f43a35ccd4f3ea3718, type: 2}
+    second: {fileID: 7400000, guid: aabc7817547f8474b9b6b089cbad2c48, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: IDLE
-    second: {fileID: 7400000, guid: 9aed44edce06ab644848d7874a7a0daf, type: 2}
+    second: {fileID: 7400000, guid: 29764c2b3dc6f5349b7ee80beba5417f, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: JUMP DUST
-    second: {fileID: 7400000, guid: 4995ffa32e0a1534284a06c0fc014a32, type: 2}
+    second: {fileID: 7400000, guid: 4febf2199d30c8647aeda7262eb0dcde, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: LOOK DOWN
-    second: {fileID: 7400000, guid: c84ca2cb14b90df43aceddaf0c46e4a6, type: 2}
+    second: {fileID: 7400000, guid: e558a51a660936544ba615b337844e4b, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
@@ -62,22 +62,22 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: PUSH
-    second: {fileID: 7400000, guid: 73ab3b21d641694428be65b9ba016cb4, type: 2}
+    second: {fileID: 7400000, guid: aeccffad3bda1a648ba2818c031b2694, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: SMOKING
-    second: {fileID: 7400000, guid: df510ac61fe0b2f4087410371babe78e, type: 2}
+    second: {fileID: 7400000, guid: 6a4b6f11ef193b049bbbef4d414cf203, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: TALK
-    second: {fileID: 7400000, guid: 12faf2a9d968f4c498a89b4eaff454ba, type: 2}
+    second: {fileID: 7400000, guid: 45b30a2fa2867e842800c87e1d7c6671, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: TOILET
-    second: {fileID: 7400000, guid: e60ab0a23608c3a4690288bd31f02f85, type: 2}
+    second: {fileID: 7400000, guid: 88a27a5c611308048aef9fdfbd791a38, type: 2}
   - first:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
@@ -87,7 +87,7 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: wALK
-    second: {fileID: 7400000, guid: 764666a57fb7a6b47a67f078a946fafe, type: 2}
+    second: {fileID: 7400000, guid: 415d1ea824e72ad4fa61ca17690d3088, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -187,7 +187,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639154225155776683
+  platformSettingsDirtyTick: 639154972175556678
   textureAssetName: 
   singleSpriteImportData:
   - name: 
