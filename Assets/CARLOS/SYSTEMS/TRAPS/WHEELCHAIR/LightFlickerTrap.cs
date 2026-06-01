@@ -17,7 +17,7 @@ public class LightFlickerTrap : MonoBehaviour
     //  INSPECTOR
     // -----------------------------------------------------------------------
 
-    [Header("Source Light — Flickers on Start")]
+    [Header("Source Light - Flickers on Start")]
     [SerializeField] private Light2D sourceLight;
     [SerializeField] private float flickerMinInterval = 0.05f;
     [SerializeField] private float flickerMaxInterval = 0.25f;
@@ -32,7 +32,6 @@ public class LightFlickerTrap : MonoBehaviour
     [SerializeField] private float blackoutHoldDuration = 3f;
     [SerializeField] private float restoreFadeDuration = 1.5f;
     [SerializeField] private bool flickerOnRestore = true;
-    [SerializeField] private bool resetAfterRestore = false;
 
     [Header("Blackout Scope")]
     [SerializeField] private bool blackoutEntireScene = true;
@@ -40,6 +39,12 @@ public class LightFlickerTrap : MonoBehaviour
     [Header("Player Swap")]
     [SerializeField] private GameObject replacementPrefab;
     [SerializeField] private bool requirePlayerStillInside = false;
+
+    [Tooltip("This GameObject is deactivated when the trap fires AND a player is caught inside it.")]
+    [SerializeField] private GameObject deactivateOnCaught;
+
+    [Tooltip("This GameObject is deactivated when the trap fires but NO player is caught inside it.")]
+    [SerializeField] private GameObject deactivateOnMissed;
 
     [Header("Spawn Offset (Prevents Floor Clipping)")]
     [SerializeField] private Vector2 spawnOffset = new Vector2(0, 0.25f);
@@ -79,7 +84,7 @@ public class LightFlickerTrap : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
 
         if (audioSource == null)
-            Debug.LogWarning($"[LightFlickerTrap] '{name}': No AudioSource found — sounds won't play.");
+            Debug.LogWarning($"[LightFlickerTrap] '{name}': No AudioSource found - sounds won't play.");
     }
 
     private void Start()
@@ -154,7 +159,17 @@ public class LightFlickerTrap : MonoBehaviour
 
         yield return StartCoroutine(FadeLights(targets, true, blackoutFadeDuration));
 
-        SwapPlayers();
+        bool caught = SwapPlayers();
+
+        // Deactivate the appropriate object depending on whether a player was caught.
+        if (caught)
+        {
+            if (deactivateOnCaught != null) deactivateOnCaught.SetActive(false);
+        }
+        else
+        {
+            if (deactivateOnMissed != null) deactivateOnMissed.SetActive(false);
+        }
 
         yield return new WaitForSeconds(blackoutHoldDuration);
 
@@ -165,22 +180,20 @@ public class LightFlickerTrap : MonoBehaviour
         else
             yield return StartCoroutine(FadeLights(targets, false, restoreFadeDuration));
 
-        if (resetAfterRestore)
-        {
-            isTrapActive = false;
-            if (sourceLight != null)
-                flickerCoroutine = StartCoroutine(FlickerRoutine());
-        }
+        // Trap is permanently spent after one use.
     }
 
     // -----------------------------------------------------------------------
     //  PLAYER SWAP
     // -----------------------------------------------------------------------
 
-    private void SwapPlayers()
+    // Returns true if at least one player was successfully swapped.
+    private bool SwapPlayers()
     {
         if (replacementPrefab == null)
-            return;
+            return false;
+
+        bool anyCaught = false;
 
         List<Collider2D> candidates = requirePlayerStillInside
             ? new List<Collider2D>(playersInTrigger)
@@ -194,22 +207,35 @@ public class LightFlickerTrap : MonoBehaviour
                 ? col.attachedRigidbody.transform
                 : col.transform.root;
 
-            // Spawn slightly above ground
+            // Disable the old PlayerInput BEFORE spawning the replacement.
+            // The Input System pairs devices greedily — if the old PlayerInput still
+            // holds the keyboard/gamepad when the new one spawns, it throws:
+            // "Cannot find matching control scheme — all control schemes already paired."
+            // Disabling it releases the device immediately so the new player can claim it.
+            PlayerInput oldInput = root.GetComponentInChildren<PlayerInput>();
+            if (oldInput != null)
+                oldInput.enabled = false;
+
+            // Spawn slightly above ground to prevent floor-clipping on arrival.
             Vector3 spawnPos = root.position + (Vector3)spawnOffset;
             GameObject spawned = Instantiate(replacementPrefab, spawnPos, root.rotation);
 
-            // Determine camera target
+            // Resolve the camera follow target — prefer a named child if one exists.
             Transform newTarget = spawned.transform;
             Transform child = spawned.transform.Find(cameraTargetChildName);
             if (child != null)
                 newTarget = child;
 
+            // Retarget Cinemachine before destroying the old player so there
+            // is never a frame where the camera's Follow reference is null.
             RetargetCinemachine(root, newTarget);
 
             Destroy(root.gameObject);
+            anyCaught = true;
         }
 
         playersSnapshotAtActivation.Clear();
+        return anyCaught;
     }
 
     // -----------------------------------------------------------------------
