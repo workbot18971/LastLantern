@@ -88,10 +88,14 @@ public class LobbyUI : MonoBehaviour
 
     public void OnPlayPressed()
     {
+        Debug.Log($"OnPlayPressed: IsServer={NetworkManager.Singleton.IsServer}");
+
         if (!NetworkManager.Singleton.IsServer) return;
 
+        Debug.Log("OnPlayPressed: loading Level1");
         NetworkManager.Singleton.SceneManager.LoadScene(gameSceneName,
             UnityEngine.SceneManagement.LoadSceneMode.Single);
+        Debug.Log("OnPlayPressed: LoadScene called");
     }
 
     private void UpdateLobbyScreen()

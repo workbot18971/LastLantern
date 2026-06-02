@@ -9,14 +9,18 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("Bootstrap: Start() called");
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
         NetworkManager.Singleton.OnServerStarted += OnServerStarted;
+        Debug.Log("Bootstrap: subscribed to OnServerStarted");
     }
 
     private void OnServerStarted()
     {
+        Debug.Log("Bootstrap: OnServerStarted fired");
         spawnIndex = 0;
         NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnSceneLoadCompleted;
+        Debug.Log("Bootstrap: subscribed to OnLoadEventCompleted");
     }
 
     private void OnDestroy()
@@ -32,10 +36,15 @@ public class NetworkManagerBootstrap_Multi : MonoBehaviour
 
     private void OnSceneLoadCompleted(string sceneName, UnityEngine.SceneManagement.LoadSceneMode loadSceneMode, System.Collections.Generic.List<ulong> clientsCompleted, System.Collections.Generic.List<ulong> clientsTimedOut)
     {
+        Debug.Log($"OnSceneLoadCompleted: scene={sceneName}, IsServer={NetworkManager.Singleton.IsServer}");
+
         if (!NetworkManager.Singleton.IsServer) return;
+
+        Debug.Log($"OnSceneLoadCompleted: connected clients={NetworkManager.Singleton.ConnectedClientsIds.Count}");
 
         foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
         {
+            Debug.Log($"OnSceneLoadCompleted: spawning for clientId={clientId}");
             SpawnPlayer(clientId);
         }
     }
