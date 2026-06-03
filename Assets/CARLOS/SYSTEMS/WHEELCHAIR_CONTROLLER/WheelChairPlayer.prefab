@@ -281,17 +281,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.2935257, y: 3.6732597}
+  m_Offset: {x: -0.2935257, y: -0.32674122}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.84210527, y: -2.4}
+    pivot: {x: 0.84210527, y: 0.8}
     oldSize: {x: 1.1875, y: 1.25}
     newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9100189, y: 1.1534805}
+  m_Size: {x: 0.9100189, y: 1.1534824}
   m_EdgeRadius: 0
 --- !u!114 &8072687518185189640
 MonoBehaviour:
@@ -555,7 +555,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: -0.021575928, y: 0.029472351}
-  m_ConnectedAnchor: {x: 0.027334213, y: 3.1598861}
+  m_ConnectedAnchor: {x: 0.027328491, y: -0.8401165}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -593,7 +593,7 @@ Transform:
   m_GameObject: {fileID: 8565939587047143852}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.6060028, y: 3.3409996, z: 0}
+  m_LocalPosition: {x: -0.6060028, y: -0.6590004, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -679,7 +679,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: -0.021575928, y: 0.029472351}
-  m_ConnectedAnchor: {x: -0.62757874, y: 3.370472}
+  m_ConnectedAnchor: {x: -0.62757874, y: -0.62952614}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
