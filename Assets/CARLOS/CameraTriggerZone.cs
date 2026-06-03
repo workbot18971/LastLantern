@@ -24,9 +24,14 @@ public class CameraTriggerZone : MonoBehaviour
         zone.isTrigger = true;
 
         if (fixedVirtualCamera == null)
-            Debug.LogWarning($"[CameraTriggerZone] No camera assigned on '{gameObject.name}'.");
+        {
+            Debug.LogError($"[CameraTriggerZone] ERROR: No camera assigned on '{gameObject.name}'!");
+        }
         else
+        {
             fixedVirtualCamera.Priority = inactivePriority;
+            Debug.Log($"[CameraTriggerZone] Setup OK. '{fixedVirtualCamera.name}' priority set to {inactivePriority}.");
+        }
     }
 
     private void Update()
@@ -36,11 +41,12 @@ public class CameraTriggerZone : MonoBehaviour
         // Failsafe 1: If the teleport script temporarily disables the player
         if (!playerTransform.gameObject.activeInHierarchy)
         {
+            Debug.LogWarning("[CameraTriggerZone] Player became inactive in hierarchy. Exiting zone.");
             ExitZone();
             return;
         }
 
-        // Failsafe 2: Pure math 2D bounds check. Ignores Z-axis and physics engine quirks entirely.
+        // Failsafe 2: Pure math 2D bounds check. Ignores physics engine quirks.
         Vector3 playerPos = playerTransform.position;
         Bounds b = zone.bounds;
 
@@ -49,14 +55,18 @@ public class CameraTriggerZone : MonoBehaviour
 
         if (!isInsideX || !isInsideY)
         {
+            Debug.Log("[CameraTriggerZone] Player mathematically left the bounds. Exiting zone.");
             ExitZone();
         }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log($"[CameraTriggerZone] Something entered the trigger: '{other.gameObject.name}' with Tag: '{other.tag}'");
+
         if (other.CompareTag(playerTag))
         {
+            Debug.Log("[CameraTriggerZone] Player detected entering! Activating fixed camera.");
             playerTransform = other.transform;
             SetCamera(true);
         }
@@ -64,9 +74,9 @@ public class CameraTriggerZone : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        // Still keep this for normal walking out of the zone
         if (other.CompareTag(playerTag))
         {
+            Debug.Log("[CameraTriggerZone] Player triggered a normal physics exit. Deactivating fixed camera.");
             ExitZone();
         }
     }
@@ -79,8 +89,13 @@ public class CameraTriggerZone : MonoBehaviour
 
     private void SetCamera(bool active)
     {
+        if (isCameraActive == active) return; // Prevent spamming the priority change
+
         isCameraActive = active;
         if (fixedVirtualCamera != null)
+        {
             fixedVirtualCamera.Priority = active ? activePriority : inactivePriority;
+            Debug.Log($"[CameraTriggerZone] Camera '{fixedVirtualCamera.name}' priority changed to: {fixedVirtualCamera.Priority}");
+        }
     }
 }
