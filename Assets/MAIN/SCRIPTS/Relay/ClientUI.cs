@@ -20,6 +20,8 @@ public class ClientUI : MonoBehaviour
 
     public void OnJoinPressed()
     {
+        Debug.Log("ClientUI: OnJoinPressed called");
+
         string code = codeInputField.text.Trim().ToUpper();
 
         if (string.IsNullOrEmpty(code))
