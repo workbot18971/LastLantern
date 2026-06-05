@@ -127,6 +127,27 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
+  - name: Layer 4
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 712
+      width: 1054
+      height: 700
+    spriteID: 70a4d8e2d874317468dec166bef68da7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 712}
   - name: Layer 7
     originalName: 
     pivot: {x: 0.5, y: 0}
@@ -139,7 +160,7 @@ ScriptedImporter:
       y: 4
       width: 1054
       height: 700
-    spriteID: 641ff1c1386663841903eb2f16a95e9a
+    spriteID: 06a655f1e8e31434b92e34e4fab6334f
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -156,11 +177,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 712
+      x: 1066
+      y: 4
       width: 1054
       height: 700
-    spriteID: 518274f552766054b914df59c0728f6e
+    spriteID: 99975458bc8287e4a8c7d42fbd620e03
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -168,7 +189,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 712}
+    uvTransform: {x: 1066, y: 4}
   - name: Layer 2
     originalName: 
     pivot: {x: 0.5, y: 0}
@@ -177,11 +198,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 1420
+      x: 2128
+      y: 4
       width: 1054
       height: 700
-    spriteID: 44ede665838ccbe47a4219b82596af5b
+    spriteID: 1f9c3efd174060d4580c1302ce89c5e3
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -189,28 +210,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 1420}
-  - name: Layer 4
-    originalName: 
-    pivot: {x: 0.5, y: 0}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 2128
-      width: 1054
-      height: 700
-    spriteID: 70a4d8e2d874317468dec166bef68da7
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 2128}
+    uvTransform: {x: 2128, y: 4}
   - name: Layer 1
     originalName: 
     pivot: {x: 0.5, y: 0}
@@ -219,11 +219,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 2836
+      x: 1066
+      y: 712
       width: 1054
       height: 700
-    spriteID: b8ee6438f9924e1478759336d96fb119
+    spriteID: 0a340d61abe67014ead4a8aa7a1ff21e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -231,7 +231,28 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 2836}
+    uvTransform: {x: 1066, y: 712}
+  - name: Layer 6
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 2128
+      y: 712
+      width: 1054
+      height: 700
+    spriteID: af73d7edfb8a52143842926884894498
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 2128, y: 712}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -255,7 +276,7 @@ ScriptedImporter:
         y: 0
         width: 1054
         height: 700
-      spriteId: 641ff1c1386663841903eb2f16a95e9a
+      spriteId: 06a655f1e8e31434b92e34e4fab6334f
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -280,7 +301,7 @@ ScriptedImporter:
         y: 0
         width: 1054
         height: 700
-      spriteId: 518274f552766054b914df59c0728f6e
+      spriteId: 99975458bc8287e4a8c7d42fbd620e03
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -305,7 +326,7 @@ ScriptedImporter:
         y: 0
         width: 1054
         height: 700
-      spriteId: 44ede665838ccbe47a4219b82596af5b
+      spriteId: 1f9c3efd174060d4580c1302ce89c5e3
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -355,7 +376,32 @@ ScriptedImporter:
         y: 0
         width: 1054
         height: 700
-      spriteId: b8ee6438f9924e1478759336d96fb119
+      spriteId: 0a340d61abe67014ead4a8aa7a1ff21e
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 5
+    uuid:
+      value0: 4287466681
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Layer 6
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Layer 6
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 1054
+        height: 700
+      spriteId: af73d7edfb8a52143842926884894498
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -390,4 +436,4 @@ ScriptedImporter:
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 1054, y: 700}
-  previousTextureSize: {x: 2048, y: 4096}
+  previousTextureSize: {x: 4096, y: 2048}

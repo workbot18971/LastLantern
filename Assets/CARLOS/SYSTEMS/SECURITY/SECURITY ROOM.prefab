@@ -1767,6 +1767,7 @@ GameObject:
   - component: {fileID: 1663767960137404165}
   - component: {fileID: 6838842373958397057}
   - component: {fileID: 7402246245150910152}
+  - component: {fileID: 474646082050788692}
   m_Layer: 0
   m_Name: TV
   m_TagString: Untagged
@@ -1868,6 +1869,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!210 &474646082050788692
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6453659043525541532}
+  m_Enabled: 1
+  m_SortingLayerID: 2136818457
+  m_SortingLayer: 2
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &6667669138747060795
 GameObject:
   m_ObjectHideFlags: 0
