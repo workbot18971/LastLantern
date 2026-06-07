@@ -1015,8 +1015,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
@@ -1074,8 +1074,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -1086,8 +1086,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -1102,8 +1102,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -1609,8 +1609,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
@@ -2007,8 +2007,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -2019,8 +2019,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -2035,8 +2035,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -2524,8 +2524,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -2536,12 +2536,24 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
+          m_MethodName: SyncMouseSelection
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 728118686}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - eventID: 9
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -2596,24 +2608,12 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 639527936}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-        m_MethodName: SetBackground
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 635552372}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -2843,8 +2843,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
@@ -3279,8 +3279,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -3291,8 +3291,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -3307,8 +3307,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -3363,12 +3363,12 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 639527936}
+          m_ObjectArgument: {fileID: 929803139}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -3488,8 +3488,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -3500,8 +3500,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -3516,9 +3516,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-          m_MethodName: SetBackground
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
+          m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
             m_ObjectArgument: {fileID: 1176774512}
@@ -5081,9 +5081,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
+        - m_Target: {fileID: 6885795591654992057}
           m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-          m_MethodName: SetBackground
+          m_MethodName: 
           m_Mode: 2
           m_Arguments:
             m_ObjectArgument: {fileID: 1600618845}
@@ -5093,13 +5093,25 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 6885795591654992057}
+          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+          m_MethodName: 
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - eventID: 9
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
+        - m_Target: {fileID: 6885795591654992057}
           m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-          m_MethodName: OnButtonHighlighted
+          m_MethodName: 
           m_Mode: 2
           m_Arguments:
             m_ObjectArgument: {fileID: 1600618845}
@@ -5153,21 +5165,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 639527936}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-        m_MethodName: SetBackground
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 635552372}
@@ -5770,12 +5770,12 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+      - m_Target: {fileID: 6885795591654992058}
+        m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
         m_MethodName: OpenPanel
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 1736463014}
+          m_ObjectArgument: {fileID: 86802700}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -5943,8 +5943,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -5955,8 +5955,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -5971,8 +5971,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -6208,8 +6208,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -6220,8 +6220,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -6236,8 +6236,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
@@ -7580,8 +7580,8 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SetBackground
           m_Mode: 2
           m_Arguments:
@@ -7592,8 +7592,8 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
           m_MethodName: SyncMouseSelection
           m_Mode: 2
           m_Arguments:
@@ -7608,9 +7608,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 0}
-          m_TargetAssemblyTypeName: NewMenu, Assembly-CSharp
-          m_MethodName: SetBackground
+        - m_Target: {fileID: 6885795591654992058}
+          m_TargetAssemblyTypeName: NewMenu_Multi, Assembly-CSharp
+          m_MethodName: OnButtonHighlighted
           m_Mode: 2
           m_Arguments:
             m_ObjectArgument: {fileID: 1348969922}

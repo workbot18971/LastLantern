@@ -42,18 +42,6 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: BG4
-    uniqueID: 2000207859
-    locked: 0
-  - name: BG3
-    uniqueID: 1542420141
-    locked: 0
-  - name: BG2
-    uniqueID: 629710965
-    locked: 0
-  - name: BG1
-    uniqueID: 827155507
-    locked: 0
   - name: BACKGROUND
     uniqueID: 1902437397
     locked: 0
