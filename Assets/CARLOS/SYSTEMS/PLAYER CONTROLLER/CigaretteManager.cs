@@ -1,16 +1,17 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.UI; // ⬅️ Required for UI Elements
+using UnityEngine.UI; // Required for UI Elements
 
 public class CigaretteManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private GameObject lightObject;
-    [SerializeField] private Image cigaretteUI; // ⬅️ The UI Image on your canvas
+    [SerializeField] private Image cigaretteUI; // The UI Image on your canvas
 
     [Header("Emote & Timer Settings")]
     [SerializeField] private string emoteStateName = "Emote2";
+    [SerializeField] private string smokingWalkStateName = "SMOKINGWALK"; // ⬅️ Added this to track the walking animation
     [SerializeField] private float maxCigaretteTime = 60f; // Total seconds the cigarette lasts
 
     [Header("UI Sprites")]
@@ -53,9 +54,11 @@ public class CigaretteManager : MonoBehaviour
     {
         if (playerAnimator == null || lightObject == null) return;
 
-        bool isPlayingEmote = playerAnimator.GetCurrentAnimatorStateInfo(0).IsName(emoteStateName);
+        // ⬅️ Updated to return true if EITHER the idle smoke OR the walk smoke is playing
+        AnimatorStateInfo stateInfo = playerAnimator.GetCurrentAnimatorStateInfo(0);
+        bool isPlayingEmote = stateInfo.IsName(emoteStateName) || stateInfo.IsName(smokingWalkStateName);
 
-        // Only burn the cigarette if the emote is playing AND we still have time left
+        // Only burn the cigarette if a smoking animation is playing AND we still have time left
         if (isPlayingEmote && currentCigaretteTime > 0)
         {
             if (!lightObject.activeSelf) lightObject.SetActive(true);

@@ -17,8 +17,9 @@ public class PlayerController2D : MonoBehaviour
     [SerializeField] private string emote1Anim = "Emote1";
     [SerializeField] private bool loopEmote1 = false;
 
-    [Header("Animation: Emote 2")]
+    [Header("Animation: Emote 2 (Smoking)")]
     [SerializeField] private string emote2Anim = "Emote2";
+    [SerializeField] private string smokingWalkAnim = "SMOKINGWALK"; // Added your new animation here
     [SerializeField] private bool loopEmote2 = false;
 
     [Header("Animation: Emote 3")]
@@ -33,6 +34,7 @@ public class PlayerController2D : MonoBehaviour
     private bool isGrounded;
     private bool isTalking = false;
     private bool isEmoting = false;
+    private bool isSmoking = false; // Tracks if we are currently using the mobile smoke emote
 
     private string currentState;
 
@@ -45,14 +47,28 @@ public class PlayerController2D : MonoBehaviour
 
     void Update()
     {
-        // 1. Flip the sprite based on movement direction
-        if (moveInput.x > 0 && !isTalking && !isEmoting) spriteRenderer.flipX = false;
-        else if (moveInput.x < 0 && !isTalking && !isEmoting) spriteRenderer.flipX = true;
+        // 1. Flip the sprite based on movement direction (Allowed while normal moving OR smoking)
+        if (moveInput.x > 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = false;
+        else if (moveInput.x < 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = true;
 
-        // 2. If we are playing an emote, ignore the rest of the animation logic
+        // 2. Custom animation logic specifically for smoking while moving/idling
+        if (isSmoking)
+        {
+            if (Mathf.Abs(moveInput.x) > 0.1f)
+            {
+                ChangeAnimationState(smokingWalkAnim);
+            }
+            else
+            {
+                ChangeAnimationState(emote2Anim);
+            }
+            return; // Skip normal animation checks since smoking overrides them
+        }
+
+        // 3. If we are playing a standard locked emote, ignore the rest of the animation logic
         if (isEmoting) return;
 
-        // 3. Determine which animation should be playing
+        // 4. Determine standard animations
         if (isTalking)
         {
             ChangeAnimationState(talkAnim);
@@ -69,8 +85,8 @@ public class PlayerController2D : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Stop the player horizontally if they are talking or emoting (gravity still works)
-        if (isTalking || isEmoting)
+        // Stop player if talking or doing a RESTRICTED emote. If smoking, allow movement!
+        if (isTalking || (isEmoting && !isSmoking))
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
@@ -95,7 +111,8 @@ public class PlayerController2D : MonoBehaviour
 
     private void OnJump()
     {
-        if (isGrounded && !isTalking && !isEmoting)
+        //     Allows jumping if you aren't emoting, OR if you are specifically smoking
+        if (isGrounded && !isTalking && (!isEmoting || isSmoking))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
@@ -103,36 +120,61 @@ public class PlayerController2D : MonoBehaviour
 
     // --- EMOTES ---
 
-    // We now accept 'InputValue' to detect both key presses and key releases
     private void OnEmote1(InputValue value) { HandleEmoteInput(emote1Anim, loopEmote1, value.isPressed); }
-    private void OnEmote2(InputValue value) { HandleEmoteInput(emote2Anim, loopEmote2, value.isPressed); }
+
+    // Redirected Emote 2 to the specialized smoking handler
+    private void OnEmote2(InputValue value) { HandleSmokingInput(value.isPressed); }
+
     private void OnEmote3(InputValue value) { HandleEmoteInput(emote3Anim, loopEmote3, value.isPressed); }
 
     private void HandleEmoteInput(string emoteName, bool isLooping, bool isPressed)
     {
         if (isPressed)
         {
-            // Only start the emote if we aren't already doing something else
             if (isGrounded && !isTalking && !isEmoting)
             {
                 if (isLooping)
                 {
-                    // For looping emotes, just lock the state and play it indefinitely
                     isEmoting = true;
                     ChangeAnimationState(emoteName);
                 }
                 else
                 {
-                    // For one-shot emotes, use the coroutine timer
                     StartCoroutine(EmoteRoutine(emoteName));
                 }
             }
         }
         else
         {
-            // If the key was RELEASED, and it's a looping emote that is currently playing, unlock it!
             if (isLooping && isEmoting && currentState == emoteName)
             {
+                isEmoting = false;
+            }
+        }
+    }
+
+    // New dedicated handler for the mobile smoking emote
+    private void HandleSmokingInput(bool isPressed)
+    {
+        if (isPressed)
+        {
+            if (isGrounded && !isTalking && !isEmoting)
+            {
+                isSmoking = true;
+                isEmoting = true; // Set this so other emotes cannot interrupt it
+
+                if (!loopEmote2)
+                {
+                    StartCoroutine(SmokingRoutine());
+                }
+            }
+        }
+        else
+        {
+            // If button is released and it's a looping emote, cancel it safely
+            if (loopEmote2 && isSmoking)
+            {
+                isSmoking = false;
                 isEmoting = false;
             }
         }
@@ -148,6 +190,22 @@ public class PlayerController2D : MonoBehaviour
         float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
         yield return new WaitForSeconds(animLength);
 
+        isEmoting = false;
+    }
+
+    // Dedicated coroutine timer for a non-looping smoke action
+    private IEnumerator SmokingRoutine()
+    {
+        // Evaluate initial state to accurately grab animation length safely
+        if (Mathf.Abs(moveInput.x) > 0.1f) ChangeAnimationState(smokingWalkAnim);
+        else ChangeAnimationState(emote2Anim);
+
+        yield return null;
+
+        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(animLength);
+
+        isSmoking = false;
         isEmoting = false;
     }
 
