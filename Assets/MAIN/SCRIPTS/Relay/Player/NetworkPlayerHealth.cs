@@ -4,7 +4,7 @@ using Unity.Netcode;
 using Unity.Cinemachine;
 
 [RequireComponent(typeof(NetworkObject))]
-public class PlayerHealth : NetworkBehaviour
+public class NetworkPlayerHealth : NetworkBehaviour
 {
     [Header("Settings")]
     public int maxHealth = 100;

@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 725175095590100613}
   - component: {fileID: 4765246783707293360}
   - component: {fileID: 6915050316120607256}
+  - component: {fileID: 3880238024695214118}
   m_Layer: 8
   m_Name: PLAYER
   m_TagString: Player
@@ -322,9 +323,16 @@ MonoBehaviour:
   idleAnim: IDLE
   walkAnim: WALK
   talkAnim: TALK
+  enterDoorAnim: DOORWALK
+  deathAnim: DEATH
+  headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
+  bodyPrefab: {fileID: 7677950684268772606, guid: 49f463216bf91c04abaa042222efe246, type: 3}
+  explosionForce: 10
+  vCam: {fileID: 0}
   emote1Anim: FINGER
   loopEmote1: 1
   emote2Anim: SMOKING
+  smokingWalkAnim: SMOKEWALK
   loopEmote2: 1
   emote3Anim: LOOK DOWN
   loopEmote3: 1
@@ -428,10 +436,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CigaretteFlicker
   playerAnimator: {fileID: 4765246783707293360}
   lightObject: {fileID: 1698985956540979528}
+  cigaretteUI: {fileID: 0}
   emoteStateName: SMOKING
-  minIntensity: 0.5
-  maxIntensity: 1.5
+  smokingWalkStateName: SMOKEWALK
+  maxCigaretteTime: 120
+  cigaretteSprites:
+  - {fileID: -5204700954273914869, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 6607740574470993506, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -2546348099546538788, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -5498951522291174355, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 2408011202379531450, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 4486974016164483060, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 1258519653953242066, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -5378660088496808840, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -6968188291950737875, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  startMinIntensity: 0.5
+  startMaxIntensity: 2
+  startOuterRadius: 6
   flickerSpeed: 10
+  endMinIntensity: 0.1
+  endMaxIntensity: 0.4
+  endOuterRadius: 0.5
+--- !u!114 &3880238024695214118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2935901096552953637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f4ea027017c7748a1d1760fd448d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
 --- !u!1 &6977539435870046418
 GameObject:
   m_ObjectHideFlags: 0
