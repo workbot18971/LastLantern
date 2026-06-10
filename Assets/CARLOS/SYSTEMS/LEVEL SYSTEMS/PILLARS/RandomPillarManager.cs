@@ -15,10 +15,12 @@ public class RandomPillarManager : MonoBehaviour
     public void RandomizePillars()
     {
         List<Transform> allPillars = new List<Transform>();
+
+        // Gather all pillars (children of this manager)
         foreach (Transform child in transform)
         {
             allPillars.Add(child);
-            child.gameObject.SetActive(false);
+            child.gameObject.SetActive(false); // Turn them all off initially
         }
 
         if (allPillars.Count == 0) return;
@@ -28,61 +30,51 @@ public class RandomPillarManager : MonoBehaviour
 
         ShuffleList(allPillars);
 
+        // Turn on the winners
         for (int i = 0; i < numToActivate; i++)
         {
             Transform selectedPillar = allPillars[i];
             selectedPillar.gameObject.SetActive(true);
-
             RandomizePillarItem(selectedPillar);
         }
     }
 
     private void RandomizePillarItem(Transform pillar)
     {
-        int childItemCount = pillar.childCount;
-        if (childItemCount == 0) return;
+        // Only get children that are actually meant to be items
+        ItemData[] potentialItems = pillar.GetComponentsInChildren<ItemData>(true);
+
+        if (potentialItems.Length == 0) return;
 
         int totalWeight = 0;
-        List<ItemData> itemComponents = new List<ItemData>();
 
-        // 1. Gather weights from all child items
-        for (int i = 0; i < childItemCount; i++)
+        // 1. Gather total weight
+        foreach (ItemData item in potentialItems)
         {
-            Transform child = pillar.GetChild(i);
-            ItemData data = child.GetComponent<ItemData>();
-
-            // Safety net: If you forgot to add ItemData to an object, give it a default baseline
-            if (data == null)
-            {
-                data = child.gameObject.AddComponent<ItemData>();
-                data.spawnWeight = 50;
-                data.pointValue = 0;
-            }
-
-            itemComponents.Add(data);
-            totalWeight += data.spawnWeight;
+            totalWeight += item.spawnWeight;
+            item.gameObject.SetActive(false); // Turn all items off to start
         }
 
-        // 2. Pick a random number based on total weight
+        // 2. Roll the dice
         int rolledNumber = Random.Range(0, totalWeight);
         int weightCounter = 0;
-        int selectedIndex = 0;
+        ItemData winningItem = null;
 
-        // 3. Determine which item won the roll
-        for (int i = 0; i < itemComponents.Count; i++)
+        // 3. Find the winner
+        foreach (ItemData item in potentialItems)
         {
-            weightCounter += itemComponents[i].spawnWeight;
+            weightCounter += item.spawnWeight;
             if (rolledNumber < weightCounter)
             {
-                selectedIndex = i;
+                winningItem = item;
                 break;
             }
         }
 
-        // 4. Activate the winning item, turn off the rest
-        for (int i = 0; i < childItemCount; i++)
+        // 4. Activate the winning item
+        if (winningItem != null)
         {
-            pillar.GetChild(i).gameObject.SetActive(i == selectedIndex);
+            winningItem.gameObject.SetActive(true);
         }
     }
 
