@@ -45,7 +45,11 @@ public class FallingBallTrapController : MonoBehaviour
     {
         if (playersInTrigger.Count > 0 && !isTrapActive)
         {
-            ReleaseBall();
+            FallingBallTrapNetwork network = GetComponent<FallingBallTrapNetwork>();
+            if (network != null)
+                network.TriggerTrapNetwork();
+            else
+                ReleaseBall(); // fallback for single player
         }
     }
 
