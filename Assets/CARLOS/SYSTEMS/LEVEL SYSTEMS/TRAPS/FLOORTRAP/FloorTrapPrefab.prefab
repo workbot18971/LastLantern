@@ -97,6 +97,7 @@ MonoBehaviour:
   groundLayerToIgnore:
     serializedVersion: 2
     m_Bits: 128
+  collisionDisableDuration: 1.5
   trapSprite1: {fileID: 4613397243708965800}
   trapSprite2: {fileID: 7741267835264182384}
   visibleDuration: 2
@@ -114,7 +115,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enableDebugTesting: 1
   debugKey: 41
-  targetMethodName: TriggerTrapRemotely
 --- !u!1 &4613397243708965800
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,9 +192,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1882012453
-  m_SortingLayer: 3
-  m_SortingOrder: -1
+  m_SortingLayerID: 2136818457
+  m_SortingLayer: 2
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -229811200133007644, guid: 5a437303e0daf0442b2891f571fed818, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -283,8 +283,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1882012453
-  m_SortingLayer: 3
+  m_SortingLayerID: 701514639
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7303417472997583989, guid: 5a437303e0daf0442b2891f571fed818, type: 3}
