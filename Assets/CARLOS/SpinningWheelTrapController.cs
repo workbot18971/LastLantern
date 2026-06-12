@@ -78,16 +78,38 @@ public class SpinningWheelTrapController : MonoBehaviour
 
     private void OnSpinComplete()
     {
-        float finalAngle = wheelTransform.eulerAngles.z - wheelRotationOffset;
-        float adjustedAngle = (finalAngle + pointerOffsetAngle) % 360f;
-        if (adjustedAngle < 0) adjustedAngle += 360f;
-
         float degreesPerSlice = 360f / wheelOptions.Length;
-        int winningIndex = Mathf.FloorToInt((360f - adjustedAngle) % 360f / degreesPerSlice);
-        if (winningIndex >= wheelOptions.Length) winningIndex = 0;
+        float currentZ = wheelTransform.eulerAngles.z;
+
+        // Same direction convention the gizmo uses for the pointer
+        float pointerAngle = NormalizeAngle(-pointerOffsetAngle);
+
+        int winningIndex = 0;
+        float smallestDiff = float.MaxValue;
+
+        for (int i = 0; i < wheelOptions.Length; i++)
+        {
+            // Same formula the gizmo uses to place slice i, plus however far the wheel has spun
+            float sliceCenterAngle = -(i * degreesPerSlice) + wheelRotationOffset;
+            float currentSliceAngle = NormalizeAngle(sliceCenterAngle + currentZ);
+
+            float diff = Mathf.Abs(Mathf.DeltaAngle(currentSliceAngle, pointerAngle));
+            if (diff < smallestDiff)
+            {
+                smallestDiff = diff;
+                winningIndex = i;
+            }
+        }
 
         string winningOption = wheelOptions[winningIndex];
         Debug.Log($"[SpinningWheelTrapController] Landed on: {winningOption} (Index: {winningIndex})");
+    }
+
+    private static float NormalizeAngle(float angle)
+    {
+        angle %= 360f;
+        if (angle < 0f) angle += 360f;
+        return angle;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
