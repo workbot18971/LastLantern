@@ -3,6 +3,7 @@ using UnityEngine.Windows.Speech;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.InputSystem;
 
 public class KevinListener : MonoBehaviour
 {
@@ -16,21 +17,20 @@ public class KevinListener : MonoBehaviour
     [SerializeField] private GameObject prefabToSpawn;
     [SerializeField] private Transform spawnLocation;
 
-    [Header("References")]
-    [SerializeField] private PlayerController2D player;
+    [Header("Input Settings")]
+    [Tooltip("The key the player must HOLD down to speak a spell.")]
+    [SerializeField] private Key spellKey = Key.LeftAlt;
 
     private KeywordRecognizer keywordRecognizer;
     private Coroutine lightCoroutine;
     private Dictionary<string, System.Action> spellDictionary;
+    private bool isListeningForSpells = false;
 
     void Start()
     {
-        if (player == null) player = FindAnyObjectByType<PlayerController2D>();
-
         spellDictionary = new Dictionary<string, System.Action>();
         List<string> activeKeywords = new List<string>();
 
-        // Check Memory for Upgrades
         if (PlayerPrefs.GetInt("HasLightCommand", 0) == 1)
         {
             activeKeywords.Add(lightPhrase);
@@ -43,18 +43,55 @@ public class KevinListener : MonoBehaviour
             spellDictionary.Add(spawnPhrase, SpawnPrefab);
         }
 
-        // Start Microphone if spells exist
+        // Initialize the recognizer, but DO NOT START IT YET
         if (activeKeywords.Count > 0)
         {
             keywordRecognizer = new KeywordRecognizer(activeKeywords.ToArray());
             keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
-            keywordRecognizer.Start();
-            Debug.Log($"Spell Manager started. Listening for {activeKeywords.Count} spells.");
+            Debug.Log($"Spell Manager ready. Hold {spellKey} to cast {activeKeywords.Count} spells.");
         }
-        else
+    }
+
+    void Update()
+    {
+        if (keywordRecognizer == null || Keyboard.current == null) return;
+
+        // When the key is PRESSED down
+        if (Keyboard.current[spellKey].wasPressedThisFrame && !isListeningForSpells)
         {
-            Debug.Log("No spells unlocked yet. Microphone is offline.");
+            StartListening();
         }
+
+        // When the key is RELEASED
+        if (Keyboard.current[spellKey].wasReleasedThisFrame && isListeningForSpells)
+        {
+            StopListening();
+        }
+    }
+
+    private void StartListening()
+    {
+        isListeningForSpells = true;
+
+        // 1. Tell the MicManager to shut down temporarily
+        if (MicManager.Instance != null) MicManager.Instance.PauseMicForSpeechRecognition();
+
+        // 2. Turn on Windows Speech Recognition
+        keywordRecognizer.Start();
+        Debug.Log("Listening for spells...");
+    }
+
+    private void StopListening()
+    {
+        isListeningForSpells = false;
+
+        // 1. Turn off Windows Speech Recognition
+        if (keywordRecognizer.IsRunning) keywordRecognizer.Stop();
+
+        // 2. Tell the MicManager it is safe to turn back on
+        if (MicManager.Instance != null) MicManager.Instance.ResumeMicAfterSpeechRecognition();
+
+        Debug.Log("Spell listening stopped.");
     }
 
     private void OnPhraseRecognized(PhraseRecognizedEventArgs args)
@@ -64,6 +101,9 @@ public class KevinListener : MonoBehaviour
         {
             Debug.Log($"Spell cast: {spokenWords}");
             spellDictionary[spokenWords].Invoke();
+
+            // Optional: Auto-stop listening after a successful spell cast
+            StopListening();
         }
     }
 
@@ -97,7 +137,7 @@ public class KevinListener : MonoBehaviour
     {
         if (keywordRecognizer != null)
         {
-            keywordRecognizer.Stop();
+            if (keywordRecognizer.IsRunning) keywordRecognizer.Stop();
             keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
             keywordRecognizer.Dispose();
         }

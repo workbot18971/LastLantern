@@ -519,7 +519,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.551
   m_Color: {r: 1, g: 0.3254902, b: 0, a: 1}
-  m_Intensity: 0.4
+  m_Intensity: 65.55
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 253b2d70
