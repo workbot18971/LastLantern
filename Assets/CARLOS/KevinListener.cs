@@ -1,72 +1,69 @@
 using UnityEngine;
 using UnityEngine.Windows.Speech;
 using System.Collections;
-using UnityEngine.Rendering.Universal; // CRITICAL: Required for 2D Lights in URP
+using System.Collections.Generic;
+using UnityEngine.Rendering.Universal;
 
 public class KevinListener : MonoBehaviour
 {
-    [Header("Speech Settings")]
-    [Tooltip("The phrase the script will listen for.")]
-    [SerializeField] private string targetPhrase = "kevin is gay";
-
-    [Tooltip("The message that will print to the Unity Console.")]
-    [SerializeField] private string debugLogMessage = "grow mustauche";
-
-    [Header("Spawning Settings")]
-    [Tooltip("Drag the prefab you want to spawn here.")]
-    [SerializeField] private GameObject prefabToSpawn;
-
-    [Tooltip("Drag a Transform/GameObject here to mark the spawn point. If left empty, it spawns at (0, 0, 0).")]
-    [SerializeField] private Transform spawnLocation;
-
-    [Header("Global Light Settings")]
-    [Tooltip("Drag your Global Light 2D here.")]
-    [SerializeField] private Light2D globalLight; // Changed from Light to Light2D
-
-    [Tooltip("How long (in seconds) the light should stay at intensity 1 before changing back.")]
+    [Header("Spell 1: Light")]
+    [SerializeField] private string lightPhrase = "let there be light";
+    [SerializeField] private Light2D globalLight;
     [SerializeField] private float lightDuration = 5f;
 
-    [Header("Player Settings")]
-    [Tooltip("Drag your Player GameObject here so the script can kill them. If left empty, it will try to find it automatically.")]
+    [Header("Spell 2: Spawner")]
+    [SerializeField] private string spawnPhrase = "arise kevin";
+    [SerializeField] private GameObject prefabToSpawn;
+    [SerializeField] private Transform spawnLocation;
+
+    [Header("References")]
     [SerializeField] private PlayerController2D player;
 
     private KeywordRecognizer keywordRecognizer;
     private Coroutine lightCoroutine;
+    private Dictionary<string, System.Action> spellDictionary;
 
     void Start()
     {
-        if (string.IsNullOrEmpty(targetPhrase))
+        if (player == null) player = FindAnyObjectByType<PlayerController2D>();
+
+        spellDictionary = new Dictionary<string, System.Action>();
+        List<string> activeKeywords = new List<string>();
+
+        // Check Memory for Upgrades
+        if (PlayerPrefs.GetInt("HasLightCommand", 0) == 1)
         {
-            Debug.LogError("Target Phrase is empty! Please set it in the Inspector.");
-            return;
+            activeKeywords.Add(lightPhrase);
+            spellDictionary.Add(lightPhrase, LetThereBeLight);
         }
 
-        if (player == null)
+        if (PlayerPrefs.GetInt("HasSpawnCommand", 0) == 1)
         {
-            player = FindAnyObjectByType<PlayerController2D>();
+            activeKeywords.Add(spawnPhrase);
+            spellDictionary.Add(spawnPhrase, SpawnPrefab);
         }
 
-        // Initialize the recognizer using the phrase from the inspector
-        string[] keywords = new string[] { targetPhrase };
-        keywordRecognizer = new KeywordRecognizer(keywords);
-
-        keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
-        keywordRecognizer.Start();
-
-        Debug.Log($"Speech listener started. Listening for: \"{targetPhrase}\"");
+        // Start Microphone if spells exist
+        if (activeKeywords.Count > 0)
+        {
+            keywordRecognizer = new KeywordRecognizer(activeKeywords.ToArray());
+            keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
+            keywordRecognizer.Start();
+            Debug.Log($"Spell Manager started. Listening for {activeKeywords.Count} spells.");
+        }
+        else
+        {
+            Debug.Log("No spells unlocked yet. Microphone is offline.");
+        }
     }
 
     private void OnPhraseRecognized(PhraseRecognizedEventArgs args)
     {
-        if (args.text == targetPhrase)
+        string spokenWords = args.text;
+        if (spellDictionary.ContainsKey(spokenWords))
         {
-            Debug.Log(debugLogMessage);
-
-            SpawnPrefab();
-
-            // TriggerPlayerDeath(); // STILL COMMENTED OUT
-
-            LetThereBeLight();
+            Debug.Log($"Spell cast: {spokenWords}");
+            spellDictionary[spokenWords].Invoke();
         }
     }
 
@@ -74,61 +71,25 @@ public class KevinListener : MonoBehaviour
     {
         if (globalLight != null)
         {
-            if (lightCoroutine != null)
-            {
-                StopCoroutine(lightCoroutine);
-            }
-
+            if (lightCoroutine != null) StopCoroutine(lightCoroutine);
             lightCoroutine = StartCoroutine(LightFlashRoutine());
-        }
-        else
-        {
-            Debug.LogWarning("LetThereBeLight was called, but no Global Light 2D is assigned in the Inspector!");
         }
     }
 
     private IEnumerator LightFlashRoutine()
     {
-        Debug.Log("Letting there be light...");
-
-        // 1. Save whatever the intensity was right before the phrase was spoken
         float originalIntensity = globalLight.intensity;
-
-        // 2. Set the 2D light intensity to 1
         globalLight.intensity = 1f;
-
-        // 3. Wait for the exact amount of seconds you set in the Inspector
         yield return new WaitForSeconds(lightDuration);
-
-        // 4. Return the light to its original state
         globalLight.intensity = originalIntensity;
-
-        Debug.Log("Light returned to normal.");
     }
 
     private void SpawnPrefab()
     {
         if (prefabToSpawn != null)
         {
-            Vector3 position = spawnLocation != null ? spawnLocation.position : Vector3.zero;
-            Quaternion rotation = spawnLocation != null ? spawnLocation.rotation : Quaternion.identity;
-            Instantiate(prefabToSpawn, position, rotation);
-        }
-        else
-        {
-            Debug.LogWarning("Prefab to Spawn is unassigned in the Inspector! Cannot spawn object.");
-        }
-    }
-
-    private void TriggerPlayerDeath()
-    {
-        if (player != null)
-        {
-            player.TriggerDeath();
-        }
-        else
-        {
-            Debug.LogWarning("Player Controller not found! Cannot kill the player.");
+            Vector3 pos = spawnLocation != null ? spawnLocation.position : Vector3.zero;
+            Instantiate(prefabToSpawn, pos, Quaternion.identity);
         }
     }
 

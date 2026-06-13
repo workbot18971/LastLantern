@@ -546,7 +546,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rollTorque: 1000
-  maxRollSpeed: 10
+  maxRollSpeed: 100
   jumpForce: 12
   brakingFriction: 5
   vCam: {fileID: 0}

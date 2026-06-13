@@ -29,11 +29,9 @@ public class PlayerController2D : MonoBehaviour
     [Header("Animation: Emotes")]
     [SerializeField] private string emote1Anim = "Emote1";
     [SerializeField] private bool loopEmote1 = false;
-
     [SerializeField] private string emote2Anim = "Emote2";
     [SerializeField] private string smokingWalkAnim = "SMOKINGWALK";
     [SerializeField] private bool loopEmote2 = false;
-
     [SerializeField] private string emote3Anim = "Emote3";
     [SerializeField] private bool loopEmote3 = false;
 
@@ -47,6 +45,8 @@ public class PlayerController2D : MonoBehaviour
     private bool isEmoting = false;
     private bool isSmoking = false;
     private bool isEnteringDoor = false;
+
+    // Tracks the door we are currently standing in front of
     private DoorInteract currentDoor;
 
     public bool IsDead { get; private set; } = false;
@@ -115,19 +115,54 @@ public class PlayerController2D : MonoBehaviour
         }
     }
 
+    // THIS IS WHERE DOORS TRIGGER
     private void OnQuickInteract(InputValue value)
     {
+        // Require the button press, require a door, require the player to be on the ground
         if (value.isPressed && currentDoor != null && isGrounded && !isEnteringDoor && !isEmoting && !IsDead)
         {
             StartCoroutine(EnterDoorRoutine());
         }
     }
 
+    private IEnumerator EnterDoorRoutine()
+    {
+        isEnteringDoor = true;
+        moveInput = Vector2.zero;
+        ChangeAnimationState(enterDoorAnim);
+
+        yield return null;
+        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(animLength);
+
+        if (currentDoor.doorType == DoorInteract.DoorType.LevelExit)
+        {
+            if (UpgradeScreenManager.Instance != null)
+            {
+                UpgradeScreenManager.Instance.ShowUpgradeScreen(currentDoor.nextSceneName);
+            }
+            else
+            {
+                Debug.LogError("UpgradeScreenManager missing in scene! UI will not open.");
+                isEnteringDoor = false;
+                ChangeAnimationState(idleAnim);
+            }
+        }
+        else if (currentDoor.doorType == DoorInteract.DoorType.LocalTeleport)
+        {
+            if (currentDoor.destination != null)
+            {
+                transform.position = currentDoor.destination.position;
+            }
+            isEnteringDoor = false;
+            ChangeAnimationState(idleAnim);
+        }
+    }
+
+    // EMOTE & DEATH ROUTINES
     private void OnEmote1(InputValue value) { HandleEmoteInput(emote1Anim, loopEmote1, value.isPressed); }
     private void OnEmote2(InputValue value) { HandleSmokingInput(value.isPressed); }
     private void OnEmote3(InputValue value) { HandleEmoteInput(emote3Anim, loopEmote3, value.isPressed); }
-
-    // --- TIMING FIXED DEATH ROUTINE ---
 
     public void TriggerDeath()
     {
@@ -140,73 +175,40 @@ public class PlayerController2D : MonoBehaviour
         IsDead = true;
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;
-        rb.bodyType = RigidbodyType2D.Static; // Freeze the player container in place
+        rb.bodyType = RigidbodyType2D.Static;
 
-        // 1. Play the headless body death animation immediately (player remains visible)
         ChangeAnimationState(deathAnim);
 
-        // 2. IMMEDIATELY spawn the flying head prefab right at the start
         if (headPrefab != null)
         {
-            // Spawn the head slightly higher up where the neck sits
             GameObject spawnedHead = Instantiate(headPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity);
             Rigidbody2D headRb = spawnedHead.GetComponent<Rigidbody2D>();
-
             if (headRb != null)
             {
                 Vector2 headForce = new Vector2(Random.Range(-0.6f, 0.6f), 1f).normalized * explosionForce;
                 headRb.AddForce(headForce, ForceMode2D.Impulse);
-                headRb.AddTorque(Random.Range(-15f, 15f)); // Dynamic spinning
+                headRb.AddTorque(Random.Range(-15f, 15f));
             }
-
-            // Instantly force Cinemachine to track the flying head
-            if (vCam != null)
-            {
-                vCam.Follow = spawnedHead.transform;
-            }
+            if (vCam != null) vCam.Follow = spawnedHead.transform;
         }
 
-        // 3. Wait 1 frame so Unity updates the animator evaluation state
         yield return null;
-
-        // 4. Wait for the main player's death animation to finish playing completely
         float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
         yield return new WaitForSeconds(animLength);
 
-        // 5. NOW that the death animation is over, hide the main player and disable collisions
         spriteRenderer.enabled = false;
         GetComponent<Collider2D>().enabled = false;
 
-        // 6. Spawn the permanent body prefab gib to rest on the ground forever
         if (bodyPrefab != null)
         {
             GameObject spawnedBody = Instantiate(bodyPrefab, transform.position, Quaternion.identity);
             Rigidbody2D bodyRb = spawnedBody.GetComponent<Rigidbody2D>();
-
             if (bodyRb != null)
             {
-                // Give the permanent body gib a small physics nudge to fall naturally
                 Vector2 bodyForce = new Vector2(spriteRenderer.flipX ? 1f : -1f, 0.2f).normalized * (explosionForce * 0.3f);
                 bodyRb.AddForce(bodyForce, ForceMode2D.Impulse);
             }
         }
-    }
-
-    private IEnumerator EnterDoorRoutine()
-    {
-        isEnteringDoor = true;
-        moveInput = Vector2.zero;
-        ChangeAnimationState(enterDoorAnim);
-
-        yield return null;
-
-        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
-        yield return new WaitForSeconds(animLength);
-
-        if (currentDoor.destination != null) transform.position = currentDoor.destination.position;
-
-        isEnteringDoor = false;
-        ChangeAnimationState(idleAnim);
     }
 
     private void HandleEmoteInput(string emoteName, bool isLooping, bool isPressed)
@@ -262,6 +264,8 @@ public class PlayerController2D : MonoBehaviour
     }
 
     public void ToggleTalking(bool state) { isTalking = state; }
+
+    // CRITICAL PHYSICS TRIGGERS
     private void OnCollisionEnter2D(Collision2D collision) { if (collision.gameObject.CompareTag("GROUND")) isGrounded = true; }
     private void OnCollisionExit2D(Collision2D collision) { if (collision.gameObject.CompareTag("GROUND")) isGrounded = false; }
     private void OnTriggerEnter2D(Collider2D collision) { if (collision.CompareTag("Door")) currentDoor = collision.GetComponent<DoorInteract>(); }

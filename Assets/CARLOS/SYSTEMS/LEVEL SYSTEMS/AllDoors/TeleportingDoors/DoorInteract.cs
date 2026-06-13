@@ -2,7 +2,18 @@ using UnityEngine;
 
 public class DoorInteract : MonoBehaviour
 {
-    [Header("Door Settings")]
-    [Tooltip("Optional: Where does this door lead? Leave empty if it's just a visual animation.")]
+    public enum DoorType
+    {
+        LocalTeleport,
+        LevelExit
+    }
+
+    [Header("Door Configuration")]
+    public DoorType doorType = DoorType.LocalTeleport;
+
+    [Header("Local Teleport Settings")]
     public Transform destination;
+
+    [Header("Level Exit Settings")]
+    public string nextSceneName;
 }
