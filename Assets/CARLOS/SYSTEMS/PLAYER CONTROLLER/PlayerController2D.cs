@@ -46,6 +46,8 @@ public class PlayerController2D : MonoBehaviour
     private bool isSmoking = false;
     private bool isEnteringDoor = false;
 
+    public bool isAttacking = false;
+
     // Tracks the door we are currently standing in front of
     private DoorInteract currentDoor;
 
@@ -61,7 +63,7 @@ public class PlayerController2D : MonoBehaviour
 
     void Update()
     {
-        if (IsDead || isEnteringDoor) return;
+        if (IsDead || isEnteringDoor || isAttacking) return;
 
         if (moveInput.x > 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = false;
         else if (moveInput.x < 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = true;
@@ -84,7 +86,7 @@ public class PlayerController2D : MonoBehaviour
     {
         if (IsDead) return;
 
-        if (isEnteringDoor || isTalking || (isEmoting && !isSmoking))
+        if (isEnteringDoor || isTalking || (isEmoting && !isSmoking) || isAttacking)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
@@ -94,7 +96,7 @@ public class PlayerController2D : MonoBehaviour
         }
     }
 
-    void ChangeAnimationState(string newState)
+    public void ChangeAnimationState(string newState)
     {
         if (currentState == newState) return;
         anim.Play(newState);
@@ -109,7 +111,7 @@ public class PlayerController2D : MonoBehaviour
 
     private void OnJump()
     {
-        if (isGrounded && !isTalking && (!isEmoting || isSmoking) && !isEnteringDoor && !IsDead)
+        if (isGrounded && !isTalking && (!isEmoting || isSmoking) && !isEnteringDoor && !IsDead && !isAttacking)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
@@ -119,7 +121,7 @@ public class PlayerController2D : MonoBehaviour
     private void OnQuickInteract(InputValue value)
     {
         // Require the button press, require a door, require the player to be on the ground
-        if (value.isPressed && currentDoor != null && isGrounded && !isEnteringDoor && !isEmoting && !IsDead)
+        if (value.isPressed && currentDoor != null && isGrounded && !isEnteringDoor && !isEmoting && !IsDead && !isAttacking)
         {
             StartCoroutine(EnterDoorRoutine());
         }
@@ -213,7 +215,7 @@ public class PlayerController2D : MonoBehaviour
 
     private void HandleEmoteInput(string emoteName, bool isLooping, bool isPressed)
     {
-        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead)
+        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead && !isAttacking)
         {
             if (isLooping)
             {
@@ -227,7 +229,7 @@ public class PlayerController2D : MonoBehaviour
 
     private void HandleSmokingInput(bool isPressed)
     {
-        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead)
+        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead && !isAttacking)
         {
             isSmoking = true;
             isEmoting = true;
