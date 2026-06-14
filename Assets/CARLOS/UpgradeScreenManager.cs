@@ -18,9 +18,6 @@ public class UpgradeScreenManager : MonoBehaviour
 
     void Start()
     {
-        // Un-comment this temporarily if you need to wipe your saves while testing!
-        // PlayerPrefs.DeleteAll();
-
         if (upgradePanel != null) upgradePanel.SetActive(false);
     }
 
@@ -32,18 +29,26 @@ public class UpgradeScreenManager : MonoBehaviour
     }
 
     // Connect these to your UI Buttons
-    public void SelectUpgradeOption1() { ApplyUpgrade("HasLightCommand"); }
-    public void SelectUpgradeOption2() { ApplyUpgrade("HasSpawnCommand"); }
-    public void SelectUpgradeOption3() { ApplyUpgrade("HasHealthUpgrade"); } // Example
-
-    private void ApplyUpgrade(string playerPrefsKey)
+    public void SelectUpgradeOption1()
     {
-        Debug.Log("Upgrade Unlocked: " + playerPrefsKey);
+        SpellData.HasLightCommand = true;
+        FinishUpgrade();
+    }
 
-        // Save the specific upgrade to Unity's memory (1 = Unlocked)
-        PlayerPrefs.SetInt(playerPrefsKey, 1);
-        PlayerPrefs.Save();
+    public void SelectUpgradeOption2()
+    {
+        SpellData.HasSpawnCommand = true;
+        FinishUpgrade();
+    }
 
+    public void SelectUpgradeOption3()
+    {
+        SpellData.HasInvisCommand = true;
+        FinishUpgrade();
+    }
+
+    private void FinishUpgrade()
+    {
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneToLoad);
     }

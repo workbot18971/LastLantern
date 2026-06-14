@@ -17,12 +17,19 @@ public class KevinListener : MonoBehaviour
     [SerializeField] private GameObject prefabToSpawn;
     [SerializeField] private Transform spawnLocation;
 
+    [Header("Spell 3: Invisibility")]
+    [SerializeField] private string invisPhrase = "vanish";
+    [SerializeField] private SpriteRenderer playerSprite;
+    [SerializeField] private float invisDuration = 5f;
+    [SerializeField][Range(0f, 1f)] private float invisibleAlpha = 0.3f;
+
     [Header("Input Settings")]
     [Tooltip("The key the player must HOLD down to speak a spell.")]
     [SerializeField] private Key spellKey = Key.LeftAlt;
 
     private KeywordRecognizer keywordRecognizer;
     private Coroutine lightCoroutine;
+    private Coroutine invisCoroutine;
     private Dictionary<string, System.Action> spellDictionary;
     private bool isListeningForSpells = false;
 
@@ -31,16 +38,22 @@ public class KevinListener : MonoBehaviour
         spellDictionary = new Dictionary<string, System.Action>();
         List<string> activeKeywords = new List<string>();
 
-        if (PlayerPrefs.GetInt("HasLightCommand", 0) == 1)
+        if (SpellData.HasLightCommand)
         {
             activeKeywords.Add(lightPhrase);
             spellDictionary.Add(lightPhrase, LetThereBeLight);
         }
 
-        if (PlayerPrefs.GetInt("HasSpawnCommand", 0) == 1)
+        if (SpellData.HasSpawnCommand)
         {
             activeKeywords.Add(spawnPhrase);
             spellDictionary.Add(spawnPhrase, SpawnPrefab);
+        }
+
+        if (SpellData.HasInvisCommand)
+        {
+            activeKeywords.Add(invisPhrase);
+            spellDictionary.Add(invisPhrase, TriggerInvisibility);
         }
 
         // Initialize the recognizer, but DO NOT START IT YET
@@ -107,6 +120,7 @@ public class KevinListener : MonoBehaviour
         }
     }
 
+    // --- SPELL 1 LOGIC ---
     private void LetThereBeLight()
     {
         if (globalLight != null)
@@ -124,6 +138,7 @@ public class KevinListener : MonoBehaviour
         globalLight.intensity = originalIntensity;
     }
 
+    // --- SPELL 2 LOGIC ---
     private void SpawnPrefab()
     {
         if (prefabToSpawn != null)
@@ -131,6 +146,34 @@ public class KevinListener : MonoBehaviour
             Vector3 pos = spawnLocation != null ? spawnLocation.position : Vector3.zero;
             Instantiate(prefabToSpawn, pos, Quaternion.identity);
         }
+    }
+
+    // --- SPELL 3 LOGIC ---
+    private void TriggerInvisibility()
+    {
+        if (playerSprite != null)
+        {
+            // Stop existing routine if they cast it while already invisible
+            if (invisCoroutine != null) StopCoroutine(invisCoroutine);
+            invisCoroutine = StartCoroutine(InvisibilityRoutine());
+        }
+        else
+        {
+            Debug.LogWarning("Invisibility failed: No Player SpriteRenderer assigned in the inspector!");
+        }
+    }
+
+    private IEnumerator InvisibilityRoutine()
+    {
+        Color originalColor = playerSprite.color;
+        Color invisColor = originalColor;
+        invisColor.a = invisibleAlpha;
+
+        playerSprite.color = invisColor;
+
+        yield return new WaitForSeconds(invisDuration);
+
+        playerSprite.color = originalColor;
     }
 
     void OnDestroy()
