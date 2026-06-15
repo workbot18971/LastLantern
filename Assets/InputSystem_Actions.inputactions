@@ -30,7 +30,7 @@
                     "id": "6c2ab1b8-8984-453a-af3d-a3c78ae1679a",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Tap(duration=0.1),Hold(duration=0.15)",
+                    "interactions": "Tap,Hold",
                     "initialStateCheck": false
                 },
                 {
@@ -125,30 +125,30 @@
                 },
                 {
                     "name": "Emote1",
-                    "type": "PassThrough",
+                    "type": "Button",
                     "id": "45d2f45a-7fd7-4705-9e59-8c526a2ee66b",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 },
                 {
                     "name": "Emote2",
-                    "type": "PassThrough",
+                    "type": "Button",
                     "id": "231cad8b-cf4f-4fd8-aa65-7aeb3331bac9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 },
                 {
                     "name": "Emote3",
-                    "type": "PassThrough",
+                    "type": "Button",
                     "id": "2773dd59-4d8c-482c-be94-6435e1827b8c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 },
                 {
                     "name": "QuickInteract",
@@ -602,7 +602,7 @@
                 {
                     "name": "",
                     "id": "1d9ea414-963b-4ad3-ac70-126a9ca8fe0b",
-                    "path": "<Mouse>/rightButton",
+                    "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

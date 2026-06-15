@@ -66,7 +66,7 @@ public class PlayerAttack : MonoBehaviour
         nextAttackTime = Time.time + attackCooldown;
 
         // Command the PlayerController to run the attack animation
-        playerController.ChangeAnimationState(attackAnimHash);
+      //  playerController.ChangeAnimationState(attackAnimHash);
 
         // Wait a frame to let the animator transition and capture the new state length
         yield return null;

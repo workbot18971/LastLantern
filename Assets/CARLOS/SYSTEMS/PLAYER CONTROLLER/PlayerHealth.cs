@@ -1,23 +1,32 @@
 using UnityEngine;
-using UnityEngine.InputSystem; // NEW: Required for the New Input System
+using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerController2D))] // Automatically adds the controller if missing
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    public int maxHealth = 100;
+    [SerializeField] private int maxHealth = 100;
     private int currentHealth;
 
     private PlayerController2D controller;
 
-    void Start()
+    // Public property to read current health from other scripts (like UI)
+    public int CurrentHealth => currentHealth;
+
+    private void Awake()
     {
-        currentHealth = maxHealth;
+        // Cache the controller in Awake to avoid timing issues
         controller = GetComponent<PlayerController2D>();
     }
 
-    void Update()
+    private void Start()
     {
-        // FIXED: Using the New Input System to safely check if 'K' was pressed
+        currentHealth = maxHealth;
+    }
+
+    private void Update()
+    {
+        // Safe check for testing. Keyboard.current can be null on non-PC platforms.
         if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
         {
             TakeDamage(100);
@@ -26,16 +35,24 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damageAmount)
     {
-        // Don't take damage if already dead
+        if (controller == null) return;
         if (controller.IsDead) return;
 
         currentHealth -= damageAmount;
-        Debug.Log("Player took damage! Health: " + currentHealth);
+        Debug.Log($"Player took {damageAmount} damage! Current Health: {currentHealth}");
 
         if (currentHealth <= 0)
         {
             currentHealth = 0;
-            controller.TriggerDeath(); // Tell the controller to start the death sequence
+            controller.TriggerDeath(); // Tell the controller to play the death sequence
         }
+    }
+
+    public void Heal(int healAmount)
+    {
+        if (controller != null && controller.IsDead) return;
+
+        currentHealth = Mathf.Min(currentHealth + healAmount, maxHealth);
+        Debug.Log($"Player healed! Current Health: {currentHealth}");
     }
 }
