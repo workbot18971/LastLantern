@@ -354,6 +354,9 @@ GameObject:
   - component: {fileID: 8935390783482459575}
   - component: {fileID: 1133051206650383113}
   - component: {fileID: 5176380310656356343}
+  - component: {fileID: 2918609427619719633}
+  - component: {fileID: 1992809898949836606}
+  - component: {fileID: 6645250414747138556}
   m_Layer: 8
   m_Name: PLAYER_TalkingScript
   m_TagString: Player
@@ -377,6 +380,7 @@ Transform:
   - {fileID: 4784694156827826800}
   - {fileID: 5017983107194375931}
   - {fileID: 6085277162754400764}
+  - {fileID: 5467134457472525196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7010521079665382653
@@ -578,11 +582,9 @@ MonoBehaviour:
   walkAnim: WALK
   talkAnim: TALK
   enterDoorAnim: DOORWALK
-  deathAnim: DEATH
-  headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
-  bodyPrefab: {fileID: 7677950684268772606, guid: 49f463216bf91c04abaa042222efe246, type: 3}
-  explosionForce: 10
-  vCam: {fileID: 0}
+  pushAnim: PUSH
+  grabIdleAnim: GRAB
+  grabWalkAnim: GRABWALK
   emote1Anim: FINGER
   loopEmote1: 1
   emote2Anim: SMOKING
@@ -590,6 +592,21 @@ MonoBehaviour:
   loopEmote2: 1
   emote3Anim: LOOK DOWN
   loopEmote3: 1
+  deathAnim: DEATH
+  headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
+  bodyPrefab: {fileID: 7677950684268772606, guid: 49f463216bf91c04abaa042222efe246, type: 3}
+  explosionForce: 10
+  vCam: {fileID: 0}
+  interactionPoint: {fileID: 5467134457472525196}
+  interactionRadius: 1
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  pushForce: 15
+  holdToGrabTime: 0.2
+  isAttacking: 0
+  isPushing: 0
+  isGrabbing: 0
 --- !u!70 &6753747714599302127
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -724,3 +741,77 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+--- !u!114 &2918609427619719633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4976151266379886651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fd4c148eb500e428cea8c89848362d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  attackAnim: ATTACK
+  attackCooldown: 0.5
+--- !u!114 &1992809898949836606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4976151266379886651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bedef01ba230a864e98593beb3b66fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  torchLightObject: {fileID: 481530049518467128}
+--- !u!114 &6645250414747138556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4976151266379886651}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b387536c1ef34419a208d0ed4c4122, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  detectionRadius: 5
+  trapLayer:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!1 &7680393962579730302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5467134457472525196}
+  m_Layer: 8
+  m_Name: Pushpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5467134457472525196
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7680393962579730302}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2390813361530901983}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

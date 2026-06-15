@@ -1,94 +1,158 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using System.Collections;
-using Unity.Cinemachine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(Animator))]
 public class PlayerController2D : MonoBehaviour
 {
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float grabSpeedMultiplier = 0.4f;
+    [SerializeField] private LayerMask groundLayer;
 
-    [Header("Animation: Movement")]
+    [Header("Interact Settings")]
+    [SerializeField] private InteractionZone interactionZone;
+    [SerializeField] private float pushForce = 8f;
+
+    [Header("Animations")]
     [SerializeField] private string idleAnim = "Idle";
     [SerializeField] private string walkAnim = "Walk";
-    [SerializeField] private string talkAnim = "Talk";
-
-    [Header("Animation: Interaction")]
-    [SerializeField] private string enterDoorAnim = "EnterDoor";
-
-    [Header("Animation: Death Settings")]
+    [SerializeField] private string jumpAnim = "Jump";
+    [SerializeField] private string smokeAnim = "Smoke";
     [SerializeField] private string deathAnim = "Death";
-    [SerializeField] private GameObject headPrefab;
-    [SerializeField] private GameObject bodyPrefab;
-    [SerializeField] private float explosionForce = 10f;
+    [SerializeField] private string pushAnim = "Push";
+    [SerializeField] private string grabAnim = "Grab";
+    [SerializeField] private string grabWalkAnim = "GrabWalk";
 
-    [Header("Camera Settings")]
-    [SerializeField] private CinemachineCamera vCam;
-
-    [Header("Animation: Emotes")]
-    [SerializeField] private string emote1Anim = "Emote1";
-    [SerializeField] private bool loopEmote1 = false;
-    [SerializeField] private string emote2Anim = "Emote2";
-    [SerializeField] private string smokingWalkAnim = "SMOKINGWALK";
-    [SerializeField] private bool loopEmote2 = false;
-    [SerializeField] private string emote3Anim = "Emote3";
-    [SerializeField] private bool loopEmote3 = false;
-
+    // Components
     private Rigidbody2D rb;
     private Animator anim;
     private SpriteRenderer spriteRenderer;
+    private Collider2D playerCollider;
 
+    // Public Properties
+    public bool IsGrounded { get; private set; }
+    public bool IsAttacking { get; set; }
+    public bool IsSmoking { get; set; }
+    public bool IsDead { get; set; } = false;
+    public bool IsPushing { get; set; } = false;
+    public bool IsGrabbing { get; set; } = false;
+
+    // Stubs
+    public bool IsPushingWall { get; set; } = false;
+    public bool IsGrabbingWall { get; set; } = false;
+
+    // State Tracking
     private Vector2 moveInput;
-    private bool isGrounded;
-    private bool isTalking = false;
-    private bool isEmoting = false;
-    private bool isSmoking = false;
-    private bool isEnteringDoor = false;
+    private Coroutine pushRoutine;
+    private Rigidbody2D grabbedRB;
+    private RigidbodyConstraints2D originalConstraints;
+    private float originalScaleX; // Caches the starting local scale
 
-    public bool isAttacking = false;
+    // Cached Animation Hashes
+    private int idleHash;
+    private int walkHash;
+    private int jumpHash;
+    private int smokeHash;
+    private int deathHash;
+    private int pushHash;
+    private int grabHash;
+    private int grabWalkHash;
+    private int currentStateHash;
 
-    // Tracks the door we are currently standing in front of
-    private DoorInteract currentDoor;
-
-    public bool IsDead { get; private set; } = false;
-    private string currentState;
-
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        playerCollider = GetComponent<Collider2D>();
+
+        idleHash = Animator.StringToHash(idleAnim);
+        walkHash = Animator.StringToHash(walkAnim);
+        jumpHash = Animator.StringToHash(jumpAnim);
+        smokeHash = Animator.StringToHash(smokeAnim);
+        deathHash = Animator.StringToHash(deathAnim);
+        pushHash = Animator.StringToHash(pushAnim);
+        grabHash = Animator.StringToHash(grabAnim);
+        grabWalkHash = Animator.StringToHash(grabWalkAnim);
+
+        // Cache the original X scale of the player (respects custom sizing)
+        originalScaleX = Mathf.Abs(transform.localScale.x);
     }
 
-    void Update()
-    {
-        if (IsDead || isEnteringDoor || isAttacking) return;
-
-        if (moveInput.x > 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = false;
-        else if (moveInput.x < 0 && !isTalking && (!isEmoting || isSmoking)) spriteRenderer.flipX = true;
-
-        if (isSmoking)
-        {
-            if (Mathf.Abs(moveInput.x) > 0.1f) ChangeAnimationState(smokingWalkAnim);
-            else ChangeAnimationState(emote2Anim);
-            return;
-        }
-
-        if (isEmoting) return;
-
-        if (isTalking) ChangeAnimationState(talkAnim);
-        else if (Mathf.Abs(moveInput.x) > 0.1f) ChangeAnimationState(walkAnim);
-        else ChangeAnimationState(idleAnim);
-    }
-
-    void FixedUpdate()
+    private void Update()
     {
         if (IsDead) return;
 
-        if (isEnteringDoor || isTalking || (isEmoting && !isSmoking) || isAttacking)
+        // 1. Flip entire Player Hierarchy
+        if (moveInput.x != 0 && !IsSmoking && !IsAttacking && !IsPushing && !IsGrabbing)
+        {
+            // Set scale to negative on X when moving left, positive when moving right
+            float targetScaleX = (moveInput.x < 0) ? -originalScaleX : originalScaleX;
+            transform.localScale = new Vector3(targetScaleX, transform.localScale.y, transform.localScale.z);
+        }
+
+        if (IsAttacking) return;
+
+        // 2. Select Animation State
+        int targetStateHash = idleHash;
+
+        if (IsSmoking)
+        {
+            targetStateHash = smokeHash;
+        }
+        else if (IsGrabbing)
+        {
+            if (Mathf.Abs(moveInput.x) > 0.1f)
+            {
+                targetStateHash = grabWalkHash;
+            }
+            else
+            {
+                targetStateHash = grabHash;
+            }
+        }
+        else if (IsPushing)
+        {
+            targetStateHash = pushHash;
+        }
+        else if (!IsGrounded)
+        {
+            targetStateHash = jumpHash;
+        }
+        else if (Mathf.Abs(moveInput.x) > 0.1f)
+        {
+            targetStateHash = walkHash;
+        }
+
+        // 3. Play animation
+        ChangeAnimationState(targetStateHash);
+    }
+
+    private void FixedUpdate()
+    {
+        IsGrounded = CheckGrounded();
+
+        if (IsDead)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+        }
+
+        if (IsSmoking || IsAttacking)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
+        else if (IsGrabbing)
+        {
+            rb.linearVelocity = new Vector2(moveInput.x * (moveSpeed * grabSpeedMultiplier), rb.linearVelocity.y);
+
+            if (grabbedRB != null)
+            {
+                grabbedRB.linearVelocity = new Vector2(rb.linearVelocity.x, grabbedRB.linearVelocity.y);
+            }
         }
         else
         {
@@ -96,180 +160,169 @@ public class PlayerController2D : MonoBehaviour
         }
     }
 
-    public void ChangeAnimationState(string newState)
+    public void ChangeAnimationState(int newStateHash)
     {
-        if (currentState == newState) return;
-        anim.Play(newState);
-        currentState = newState;
+        if (currentStateHash == newStateHash) return;
+
+        if (anim.HasState(0, newStateHash))
+        {
+            anim.CrossFadeInFixedTime(newStateHash, 0.1f);
+            currentStateHash = newStateHash;
+        }
+        else
+        {
+            Debug.LogWarning($"Animation state hash '{newStateHash}' is missing from the Animator.");
+        }
     }
 
-    private void OnMove(InputValue value)
+    public void TriggerDeath()
     {
-        if (isEnteringDoor || IsDead) return;
-        moveInput = value.Get<Vector2>();
+        if (IsDead) return;
+
+        IsDead = true;
+        moveInput = Vector2.zero;
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+
+        ChangeAnimationState(deathHash);
     }
 
-    private void OnJump()
+    // --- INPUT SYSTEM EVENTS ---
+
+    public void OnMove(InputAction.CallbackContext context)
     {
-        if (isGrounded && !isTalking && (!isEmoting || isSmoking) && !isEnteringDoor && !IsDead && !isAttacking)
+        if (IsDead) return;
+
+        if (context.performed)
+        {
+            moveInput = context.ReadValue<Vector2>();
+        }
+        else if (context.canceled)
+        {
+            moveInput = Vector2.zero;
+        }
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (IsDead) return;
+
+        if (context.performed && IsGrounded && !IsAttacking && !IsSmoking && !IsGrabbing)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
     }
 
-    // THIS IS WHERE DOORS TRIGGER
-    private void OnQuickInteract(InputValue value)
-    {
-        // Require the button press, require a door, require the player to be on the ground
-        if (value.isPressed && currentDoor != null && isGrounded && !isEnteringDoor && !isEmoting && !IsDead && !isAttacking)
-        {
-            StartCoroutine(EnterDoorRoutine());
-        }
-    }
-
-    private IEnumerator EnterDoorRoutine()
-    {
-        isEnteringDoor = true;
-        moveInput = Vector2.zero;
-        ChangeAnimationState(enterDoorAnim);
-
-        yield return null;
-        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
-        yield return new WaitForSeconds(animLength);
-
-        if (currentDoor.doorType == DoorInteract.DoorType.LevelExit)
-        {
-            if (UpgradeScreenManager.Instance != null)
-            {
-                UpgradeScreenManager.Instance.ShowUpgradeScreen(currentDoor.nextSceneName);
-            }
-            else
-            {
-                Debug.LogError("UpgradeScreenManager missing in scene! UI will not open.");
-                isEnteringDoor = false;
-                ChangeAnimationState(idleAnim);
-            }
-        }
-        else if (currentDoor.doorType == DoorInteract.DoorType.LocalTeleport)
-        {
-            if (currentDoor.destination != null)
-            {
-                transform.position = currentDoor.destination.position;
-            }
-            isEnteringDoor = false;
-            ChangeAnimationState(idleAnim);
-        }
-    }
-
-    // EMOTE & DEATH ROUTINES
-    private void OnEmote1(InputValue value) { HandleEmoteInput(emote1Anim, loopEmote1, value.isPressed); }
-    private void OnEmote2(InputValue value) { HandleSmokingInput(value.isPressed); }
-    private void OnEmote3(InputValue value) { HandleEmoteInput(emote3Anim, loopEmote3, value.isPressed); }
-
-    public void TriggerDeath()
+    public void OnSmoke(InputAction.CallbackContext context)
     {
         if (IsDead) return;
-        StartCoroutine(DeathRoutine());
+
+        if (context.performed && IsGrounded && !IsAttacking)
+        {
+            IsSmoking = true;
+        }
+        else if (context.canceled)
+        {
+            IsSmoking = false;
+        }
     }
 
-    private IEnumerator DeathRoutine()
+    public void OnPushAndGrab(InputAction.CallbackContext context)
     {
-        IsDead = true;
-        moveInput = Vector2.zero;
-        rb.linearVelocity = Vector2.zero;
-        rb.bodyType = RigidbodyType2D.Static;
+        if (IsDead) return;
 
-        ChangeAnimationState(deathAnim);
-
-        if (headPrefab != null)
+        // TAP = Push
+        if (context.interaction is TapInteraction)
         {
-            GameObject spawnedHead = Instantiate(headPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity);
-            Rigidbody2D headRb = spawnedHead.GetComponent<Rigidbody2D>();
-            if (headRb != null)
+            if (context.performed)
             {
-                Vector2 headForce = new Vector2(Random.Range(-0.6f, 0.6f), 1f).normalized * explosionForce;
-                headRb.AddForce(headForce, ForceMode2D.Impulse);
-                headRb.AddTorque(Random.Range(-15f, 15f));
+                TriggerPush();
             }
-            if (vCam != null) vCam.Follow = spawnedHead.transform;
         }
-
-        yield return null;
-        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
-        yield return new WaitForSeconds(animLength);
-
-        spriteRenderer.enabled = false;
-        GetComponent<Collider2D>().enabled = false;
-
-        if (bodyPrefab != null)
+        // HOLD = Grab
+        else if (context.interaction is HoldInteraction)
         {
-            GameObject spawnedBody = Instantiate(bodyPrefab, transform.position, Quaternion.identity);
-            Rigidbody2D bodyRb = spawnedBody.GetComponent<Rigidbody2D>();
-            if (bodyRb != null)
+            if (context.performed)
             {
-                Vector2 bodyForce = new Vector2(spriteRenderer.flipX ? 1f : -1f, 0.2f).normalized * (explosionForce * 0.3f);
-                bodyRb.AddForce(bodyForce, ForceMode2D.Impulse);
+                TryGrab();
+            }
+            else if (context.canceled)
+            {
+                ReleaseGrab();
             }
         }
     }
 
-    private void HandleEmoteInput(string emoteName, bool isLooping, bool isPressed)
-    {
-        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead && !isAttacking)
-        {
-            if (isLooping)
-            {
-                isEmoting = true;
-                ChangeAnimationState(emoteName);
-            }
-            else StartCoroutine(EmoteRoutine(emoteName));
-        }
-        else if (!isPressed && isLooping && isEmoting && currentState == emoteName) isEmoting = false;
-    }
+    // --- INTERACTION PHYSICS ---
 
-    private void HandleSmokingInput(bool isPressed)
+    private void TriggerPush()
     {
-        if (isPressed && isGrounded && !isTalking && !isEmoting && !isEnteringDoor && !IsDead && !isAttacking)
+        if (pushRoutine != null) StopCoroutine(pushRoutine);
+        pushRoutine = StartCoroutine(PushTimerRoutine());
+
+        Rigidbody2D targetRB = GetInteractableObject();
+
+        if (targetRB != null)
         {
-            isSmoking = true;
-            isEmoting = true;
-            if (!loopEmote2) StartCoroutine(SmokingRoutine());
-        }
-        else if (!isPressed && loopEmote2 && isSmoking)
-        {
-            isSmoking = false;
-            isEmoting = false;
+            // Calculate the push direction directly using localScale sign
+            float facingDir = Mathf.Sign(transform.localScale.x);
+            targetRB.AddForce(new Vector2(facingDir * pushForce, 1.5f), ForceMode2D.Impulse);
         }
     }
 
-    private IEnumerator EmoteRoutine(string emoteName)
+    private void TryGrab()
     {
-        isEmoting = true;
-        ChangeAnimationState(emoteName);
-        yield return null;
-        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
-        yield return new WaitForSeconds(animLength);
-        isEmoting = false;
+        Rigidbody2D targetRB = GetInteractableObject();
+
+        if (targetRB != null)
+        {
+            IsGrabbing = true;
+            grabbedRB = targetRB;
+            originalConstraints = grabbedRB.constraints;
+            grabbedRB.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
     }
 
-    private IEnumerator SmokingRoutine()
+    private void ReleaseGrab()
     {
-        if (Mathf.Abs(moveInput.x) > 0.1f) ChangeAnimationState(smokingWalkAnim);
-        else ChangeAnimationState(emote2Anim);
-
-        yield return null;
-        float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
-        yield return new WaitForSeconds(animLength);
-
-        isSmoking = false;
-        isEmoting = false;
+        IsGrabbing = false;
+        if (grabbedRB != null)
+        {
+            grabbedRB.constraints = originalConstraints;
+            grabbedRB.linearVelocity = new Vector2(0f, grabbedRB.linearVelocity.y);
+            grabbedRB = null;
+        }
     }
 
-    public void ToggleTalking(bool state) { isTalking = state; }
+    private IEnumerator PushTimerRoutine()
+    {
+        IsPushing = true;
+        yield return new WaitForSeconds(0.4f);
+        IsPushing = false;
+        pushRoutine = null;
+    }
 
-    // CRITICAL PHYSICS TRIGGERS
-    private void OnCollisionEnter2D(Collision2D collision) { if (collision.gameObject.CompareTag("GROUND")) isGrounded = true; }
-    private void OnCollisionExit2D(Collision2D collision) { if (collision.gameObject.CompareTag("GROUND")) isGrounded = false; }
-    private void OnTriggerEnter2D(Collider2D collision) { if (collision.CompareTag("Door")) currentDoor = collision.GetComponent<DoorInteract>(); }
-    private void OnTriggerExit2D(Collider2D collision) { if (collision.CompareTag("Door")) currentDoor = null; }
+    private Rigidbody2D GetInteractableObject()
+    {
+        if (interactionZone == null) return null;
+        return interactionZone.GetNearestTarget();
+    }
+
+    private bool CheckGrounded()
+    {
+        if (playerCollider == null) return false;
+
+        Bounds bounds = playerCollider.bounds;
+        float checkDistance = 0.05f;
+
+        RaycastHit2D hit = Physics2D.BoxCast(
+            bounds.center,
+            new Vector2(bounds.size.x * 0.9f, 0.05f),
+            0f,
+            Vector2.down,
+            bounds.extents.y + checkDistance,
+            groundLayer
+        );
+
+        return hit.collider != null;
+    }
 }

@@ -4,30 +4,31 @@ using UnityEngine.InputSystem;
 public class TorchController : MonoBehaviour
 {
     [Header("Torch Settings")]
-    [SerializeField] private GameObject torchLightObject; // Drag your child light object here
+    [SerializeField] private GameObject torchLightObject;
 
     private bool isTorchOn = false;
 
-    // Triggered by a "ToggleTorch" input action (e.g., pressing 'F')
-    private void OnToggleTorch(InputValue value)
+    // Input System Hook
+    private void OnAbility(InputValue value)
     {
-        if (value.isPressed && torchLightObject != null)
+        if (value.isPressed) ToggleTorch();
+    }
+
+    void Update()
+    {
+        // Fallback for direct keyboard Q press
+        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
         {
-            isTorchOn = !isTorchOn;
-            torchLightObject.SetActive(isTorchOn);
+            ToggleTorch();
         }
     }
 
-    // Fallback if you haven't set up the Input System action yet
-    void Update()
+    private void ToggleTorch()
     {
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        if (torchLightObject != null)
         {
-            if (torchLightObject != null)
-            {
-                isTorchOn = !isTorchOn;
-                torchLightObject.SetActive(isTorchOn);
-            }
+            isTorchOn = !isTorchOn;
+            torchLightObject.SetActive(isTorchOn);
         }
     }
 }

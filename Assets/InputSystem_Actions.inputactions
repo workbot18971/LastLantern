@@ -25,10 +25,19 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Attack",
+                    "name": "PushAndGrab",
                     "type": "Button",
                     "id": "6c2ab1b8-8984-453a-af3d-a3c78ae1679a",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap(duration=0.1),Hold(duration=0.15)",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Smoke",
+                    "type": "Button",
+                    "id": "b3aa7f25-8607-4b0f-8ac1-c22a164ba545",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -145,6 +154,15 @@
                     "name": "QuickInteract",
                     "type": "Button",
                     "id": "b01527b1-c369-4984-86e5-2ac20b4fd1f4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Ability",
+                    "type": "Button",
+                    "id": "02d78021-5ffd-4b84-ae06-6a429bbd9401",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -324,7 +342,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -335,7 +353,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -346,7 +364,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Touch",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -357,7 +375,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Joystick",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -368,7 +386,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "XR",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -379,7 +397,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Attack",
+                    "action": "PushAndGrab",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -611,6 +629,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "QuickInteract",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "665a8dd2-db26-417d-8eb2-fbaffcf7bf69",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Ability",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ab62c7c0-d539-4ca0-a743-9aaade6d8411",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Smoke",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

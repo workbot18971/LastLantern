@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(PlayerController2D))]
 public class PlayerAttack : MonoBehaviour
 {
     [Header("Attack Settings")]
@@ -13,15 +13,22 @@ public class PlayerAttack : MonoBehaviour
     private PlayerController2D playerController;
     private float nextAttackTime = 0f;
 
+    // Cache the animation hash for performance
+    private int attackAnimHash;
+
     void Start()
     {
         anim = GetComponent<Animator>();
         playerController = GetComponent<PlayerController2D>();
+
+        // Convert the string to an integer hash
+        attackAnimHash = Animator.StringToHash(attackAnim);
     }
 
-    private void OnAttack(InputValue value)
+    // Invoke Unity Event Hook (Assign this in your PlayerInput Component UI)
+    public void OnAbility(InputAction.CallbackContext context)
     {
-        if (value.isPressed)
+        if (context.performed)
         {
             AttemptAttack();
         }
@@ -29,7 +36,8 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        // Fallback for direct keyboard Q press
+        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
         {
             AttemptAttack();
         }
@@ -37,30 +45,34 @@ public class PlayerAttack : MonoBehaviour
 
     private void AttemptAttack()
     {
-        if (playerController != null && playerController.IsDead) return;
+        if (playerController == null) return;
+        if (playerController.IsDead) return;
 
-        // Check the controller's isAttacking bool instead of a local one
-        if (Time.time < nextAttackTime || playerController.isAttacking) return;
+        // Ensure we aren't already performing exclusive actions
+        if (Time.time < nextAttackTime ||
+            playerController.IsAttacking ||
+            playerController.IsPushing ||
+            playerController.IsGrabbing)
+        {
+            return;
+        }
 
         StartCoroutine(AttackRoutine());
     }
 
     private IEnumerator AttackRoutine()
     {
-        // 1. Tell the main controller we are attacking
-        playerController.isAttacking = true;
+        playerController.IsAttacking = true;
         nextAttackTime = Time.time + attackCooldown;
 
-        // 2. Use the controller's method so it properly updates its 'currentState' memory
-        playerController.ChangeAnimationState(attackAnim);
+        // Command the PlayerController to run the attack animation
+        playerController.ChangeAnimationState(attackAnimHash);
 
+        // Wait a frame to let the animator transition and capture the new state length
         yield return null;
         float animLength = anim.GetCurrentAnimatorStateInfo(0).length;
         yield return new WaitForSeconds(animLength);
 
-        // 3. Tell the controller we are done. 
-        // The very next frame, PlayerController2D's Update() will automatically 
-        // switch back to Idle or Walk based on your movement!
-        playerController.isAttacking = false;
+        playerController.IsAttacking = false;
     }
 }
