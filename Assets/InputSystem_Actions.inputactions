@@ -43,7 +43,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Interact",
+                    "name": "SlowInteract",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
@@ -151,7 +151,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "QuickInteract",
+                    "name": "Interact",
                     "type": "Button",
                     "id": "b01527b1-c369-4984-86e5-2ac20b4fd1f4",
                     "expectedControlType": "",
@@ -518,7 +518,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Interact",
+                    "action": "SlowInteract",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -529,7 +529,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Interact",
+                    "action": "SlowInteract",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -628,7 +628,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "QuickInteract",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
