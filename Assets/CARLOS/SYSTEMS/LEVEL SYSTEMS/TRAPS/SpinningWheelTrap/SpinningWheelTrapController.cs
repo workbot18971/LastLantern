@@ -1,14 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
 
 [RequireComponent(typeof(CircleCollider2D))]
-public class SpinningWheelTrapController : MonoBehaviour
+public class SpinningWheelTrapController : MonoBehaviour, IInteractable // <-- IMPLEMENTS INTERFACE
 {
     [Header("Wheel Settings")]
     [SerializeField] private Transform wheelTransform;
@@ -30,7 +29,6 @@ public class SpinningWheelTrapController : MonoBehaviour
 
     private float currentSpeed = 0f;
     private bool isSpinning = false;
-    private List<Collider2D> playersInTrigger = new List<Collider2D>();
 
     private void Awake()
     {
@@ -40,11 +38,6 @@ public class SpinningWheelTrapController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            CheckPlayerInteraction();
-        }
-
         if (isSpinning)
         {
             wheelTransform.Rotate(Vector3.forward * currentSpeed * Time.deltaTime);
@@ -59,9 +52,15 @@ public class SpinningWheelTrapController : MonoBehaviour
         }
     }
 
-    private void CheckPlayerInteraction()
+    // ==========================================
+    // INTERACTION INTERFACE IMPLEMENTATION
+    // ==========================================
+    public void Interact()
     {
-        if (playersInTrigger.Count > 0 && !isSpinning) StartSpin();
+        if (!isSpinning)
+        {
+            StartSpin();
+        }
     }
 
     public void TriggerTrapRemotely()
@@ -71,7 +70,6 @@ public class SpinningWheelTrapController : MonoBehaviour
 
     private void StartSpin()
     {
-        if (isSpinning) return;
         isSpinning = true;
         currentSpeed = Random.Range(minSpinSpeed, maxSpinSpeed);
     }
@@ -81,7 +79,6 @@ public class SpinningWheelTrapController : MonoBehaviour
         float degreesPerSlice = 360f / wheelOptions.Length;
         float currentZ = wheelTransform.eulerAngles.z;
 
-        // Same direction convention the gizmo uses for the pointer
         float pointerAngle = NormalizeAngle(-pointerOffsetAngle);
 
         int winningIndex = 0;
@@ -89,7 +86,6 @@ public class SpinningWheelTrapController : MonoBehaviour
 
         for (int i = 0; i < wheelOptions.Length; i++)
         {
-            // Same formula the gizmo uses to place slice i, plus however far the wheel has spun
             float sliceCenterAngle = -(i * degreesPerSlice) + wheelRotationOffset;
             float currentSliceAngle = NormalizeAngle(sliceCenterAngle + currentZ);
 
@@ -110,16 +106,6 @@ public class SpinningWheelTrapController : MonoBehaviour
         angle %= 360f;
         if (angle < 0f) angle += 360f;
         return angle;
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player") && !playersInTrigger.Contains(collision)) playersInTrigger.Add(collision);
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player")) playersInTrigger.Remove(collision);
     }
 
     private void OnDrawGizmosSelected()

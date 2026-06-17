@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.Events; // <-- THIS IS THE MAGIC BULLET
-using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class TVSystem : MonoBehaviour
 {
@@ -11,18 +10,13 @@ public class TVSystem : MonoBehaviour
 
     [Header("Traps Setup")]
     [Tooltip("Click the '+' button. Element 0 matches Camera 0. Drag your trap GameObject in, and select its Trigger method.")]
-    [SerializeField] private UnityEvent[] linkedTraps; // <-- CHANGED TO UNITY EVENTS
+    [SerializeField] private UnityEvent[] linkedTraps;
 
     [Header("Input Settings")]
     [SerializeField] private string playerTag = "Player";
-    [SerializeField] private string interactActionName = "Interact";
-    [SerializeField] private string fireActionName = "FireTrap";
 
     private int currentCamIndex = 0;
-    private bool playerIsInside = false;
-
-    private InputAction interactAction;
-    private InputAction fireAction;
+    private PlayerInputBroker activeInputBroker;
 
     void Start()
     {
@@ -51,34 +45,6 @@ public class TVSystem : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if (playerIsInside)
-        {
-            // Cycle Camera check
-            if (interactAction != null && interactAction.WasPressedThisFrame())
-            {
-                Debug.Log("TVSystem: Interact input detected! Cycling camera.");
-                CycleCamera();
-            }
-
-            // Fire Trap check via Input Action
-            bool firePressed = (fireAction != null && fireAction.WasPressedThisFrame());
-
-            // Failsafe hardcoded 'P' key
-            if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
-            {
-                firePressed = true;
-            }
-
-            if (firePressed)
-            {
-                Debug.Log("TVSystem: Fire input detected! Attempting to trigger trap.");
-                FireCurrentTrap();
-            }
-        }
-    }
-
     void CycleCamera()
     {
         if (feedCameras.Length == 0) return;
@@ -90,45 +56,42 @@ public class TVSystem : MonoBehaviour
 
         if (feedCameras[currentCamIndex] != null)
             feedCameras[currentCamIndex].gameObject.SetActive(true);
+
+        Debug.Log($"TVSystem: Cycled to Camera index {currentCamIndex}");
     }
 
     void FireCurrentTrap()
     {
-        // Ensure there are events in the array and the index is valid
         if (linkedTraps.Length > 0 && currentCamIndex < linkedTraps.Length)
         {
-            // Invoke() fires whatever you set up in the Unity Inspector!
             linkedTraps[currentCamIndex]?.Invoke();
             Debug.Log($"TVSystem: Fired trap event on camera {currentCamIndex}!");
         }
         else
         {
-            Debug.LogWarning("TVSystem: Linked Traps array doesn't match the number of cameras!");
+            Debug.LogWarning("TVSystem: Linked Traps array does not match the current camera index!");
         }
     }
 
-    // -- TRIGGER DIAGNOSTICS --
+    // ==========================================
+    // BROKER SUBSCRIPTIONS
+    // ==========================================
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag(playerTag))
         {
-            playerIsInside = true;
-
-            PlayerInput playerInput = collision.GetComponent<PlayerInput>();
-            if (playerInput == null)
+            activeInputBroker = collision.GetComponent<PlayerInputBroker>();
+            if (activeInputBroker == null)
             {
-                playerInput = collision.GetComponentInParent<PlayerInput>();
+                activeInputBroker = collision.GetComponentInParent<PlayerInputBroker>();
             }
 
-            if (playerInput != null)
+            if (activeInputBroker != null)
             {
-                interactAction = playerInput.actions.FindAction(interactActionName);
-                fireAction = playerInput.actions.FindAction(fireActionName);
-
-                if (fireAction == null)
-                {
-                    Debug.LogWarning($"TVSystem: Couldn't find action '{fireActionName}'. Defaulting to hardcoded 'P' key.");
-                }
+                // Subscribe to broker events while inside the TV trigger zone
+                activeInputBroker.OnInteractPressed += CycleCamera;
+                activeInputBroker.OnExecutePressed += FireCurrentTrap;
             }
         }
     }
@@ -137,9 +100,13 @@ public class TVSystem : MonoBehaviour
     {
         if (collision.CompareTag(playerTag))
         {
-            playerIsInside = false;
-            interactAction = null;
-            fireAction = null;
+            if (activeInputBroker != null)
+            {
+                // Unsubscribe to prevent memory leaks and unexpected input execution
+                activeInputBroker.OnInteractPressed -= CycleCamera;
+                activeInputBroker.OnExecutePressed -= FireCurrentTrap;
+                activeInputBroker = null;
+            }
         }
     }
 }
