@@ -1,101 +1,61 @@
-using UnityEngine;
+// If you are using Unity 2023+ with Cinemachine v3, 
+// you may need to use: using Unity.Cinemachine;
 using Unity.Cinemachine;
+using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(Collider2D))]
 public class CameraTriggerZone : MonoBehaviour
 {
     [Header("Camera Settings")]
-    [SerializeField] private CinemachineCamera fixedVirtualCamera;
+    [Tooltip("The fixed Cinemachine camera for this zone.")]
+    [SerializeField] private CinemachineCamera zoneCamera;
+
+    [Tooltip("Priority when the player is inside the zone (should be higher than the default camera's priority).")]
     [SerializeField] private int activePriority = 20;
 
-    [Tooltip("Make sure your Main Player Camera has a priority HIGHER than this number!")]
-    [SerializeField] private int inactivePriority = 0;
+    [Tooltip("Priority when the player is outside the zone (should be lower than the default camera's priority).")]
+    [SerializeField] private int inactivePriority = 5;
 
-    [Header("Trigger Settings")]
-    [SerializeField] private string playerTag = "Player";
+    [Header("Target Settings")]
+    [Tooltip("The tag of the object that triggers the camera change.")]
+    [SerializeField] private string targetTag = "Player";
 
-    private BoxCollider2D zone;
-    private bool isCameraActive = false;
-    private Transform playerTransform;
-
-    private void Awake()
+    private void Start()
     {
-        zone = GetComponent<BoxCollider2D>();
-        zone.isTrigger = true;
-
-        if (fixedVirtualCamera == null)
+        // Ensure the zone camera starts with the inactive priority level
+        if (zoneCamera != null)
         {
-            Debug.LogError($"[CameraTriggerZone] ERROR: No camera assigned on '{gameObject.name}'!");
-        }
-        else
-        {
-            fixedVirtualCamera.Priority = inactivePriority;
-            Debug.Log($"[CameraTriggerZone] Setup OK. '{fixedVirtualCamera.name}' priority set to {inactivePriority}.");
-        }
-    }
-
-    private void Update()
-    {
-        if (!isCameraActive || playerTransform == null) return;
-
-        // Failsafe 1: If the teleport script temporarily disables the player
-        if (!playerTransform.gameObject.activeInHierarchy)
-        {
-            Debug.LogWarning("[CameraTriggerZone] Player became inactive in hierarchy. Exiting zone.");
-            ExitZone();
-            return;
+            zoneCamera.Priority = inactivePriority;
         }
 
-        // Failsafe 2: Pure math 2D bounds check. Ignores physics engine quirks.
-        Vector3 playerPos = playerTransform.position;
-        Bounds b = zone.bounds;
-
-        bool isInsideX = playerPos.x >= b.min.x && playerPos.x <= b.max.x;
-        bool isInsideY = playerPos.y >= b.min.y && playerPos.y <= b.max.y;
-
-        if (!isInsideX || !isInsideY)
+        // Ensure the attached collider is set as a trigger
+        if (TryGetComponent<Collider2D>(out var col))
         {
-            Debug.Log("[CameraTriggerZone] Player mathematically left the bounds. Exiting zone.");
-            ExitZone();
+            col.isTrigger = true;
         }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"[CameraTriggerZone] Something entered the trigger: '{other.gameObject.name}' with Tag: '{other.tag}'");
-
-        if (other.CompareTag(playerTag))
+        if (other.CompareTag(targetTag))
         {
-            Debug.Log("[CameraTriggerZone] Player detected entering! Activating fixed camera.");
-            playerTransform = other.transform;
-            SetCamera(true);
+            SetCameraPriority(activePriority);
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag(playerTag))
+        if (other.CompareTag(targetTag))
         {
-            Debug.Log("[CameraTriggerZone] Player triggered a normal physics exit. Deactivating fixed camera.");
-            ExitZone();
+            SetCameraPriority(inactivePriority);
         }
     }
 
-    private void ExitZone()
+    private void SetCameraPriority(int priority)
     {
-        SetCamera(false);
-        playerTransform = null;
-    }
-
-    private void SetCamera(bool active)
-    {
-        if (isCameraActive == active) return; // Prevent spamming the priority change
-
-        isCameraActive = active;
-        if (fixedVirtualCamera != null)
+        if (zoneCamera != null)
         {
-            fixedVirtualCamera.Priority = active ? activePriority : inactivePriority;
-            Debug.Log($"[CameraTriggerZone] Camera '{fixedVirtualCamera.name}' priority changed to: {fixedVirtualCamera.Priority}");
+            zoneCamera.Priority = priority;
         }
     }
 }
