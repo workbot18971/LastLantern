@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class TVSystem : MonoBehaviour
+public class TVSystem : MonoBehaviour, IInteractable
 {
     [Header("Setup")]
     [SerializeField] private RenderTexture tvRenderTexture;
@@ -45,6 +45,14 @@ public class TVSystem : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Called instantly by the PlayerInteractionDetector when the player presses the Interact key.
+    /// </summary>
+    public void Interact()
+    {
+        CycleCamera();
+    }
+
     void CycleCamera()
     {
         if (feedCameras.Length == 0) return;
@@ -74,23 +82,22 @@ public class TVSystem : MonoBehaviour
     }
 
     // ==========================================
-    // BROKER SUBSCRIPTIONS
+    // TRIGGER DETECTION (For secondary "Execute" action)
     // ==========================================
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag(playerTag))
         {
-            activeInputBroker = collision.GetComponent<PlayerInputBroker>();
-            if (activeInputBroker == null)
-            {
-                activeInputBroker = collision.GetComponentInParent<PlayerInputBroker>();
-            }
+            // 1. Unsubscribe from any existing broker first (safely setting it to null)
+            UnsubscribeFromExecute();
 
+            // 2. Locate the new broker on the entering player
+            activeInputBroker = collision.GetComponent<PlayerInputBroker>() ?? collision.GetComponentInParent<PlayerInputBroker>();
+
+            // 3. Subscribe to the execute event on the new broker
             if (activeInputBroker != null)
             {
-                // Subscribe to broker events while inside the TV trigger zone
-                activeInputBroker.OnInteractPressed += CycleCamera;
                 activeInputBroker.OnExecutePressed += FireCurrentTrap;
             }
         }
@@ -100,13 +107,22 @@ public class TVSystem : MonoBehaviour
     {
         if (collision.CompareTag(playerTag))
         {
-            if (activeInputBroker != null)
-            {
-                // Unsubscribe to prevent memory leaks and unexpected input execution
-                activeInputBroker.OnInteractPressed -= CycleCamera;
-                activeInputBroker.OnExecutePressed -= FireCurrentTrap;
-                activeInputBroker = null;
-            }
+            UnsubscribeFromExecute();
+        }
+    }
+
+    private void OnDisable()
+    {
+        // Safety cleanup if the TV is disabled
+        UnsubscribeFromExecute();
+    }
+
+    private void UnsubscribeFromExecute()
+    {
+        if (activeInputBroker != null)
+        {
+            activeInputBroker.OnExecutePressed -= FireCurrentTrap;
+            activeInputBroker = null;
         }
     }
 }

@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.InputSystem; // Added back to reference the InputAction directly
 
-public class MicSpeakerSystem : MonoBehaviour
+public class MicSpeakerSystem : MonoBehaviour, IInteractable
 {
     public static event Action OnBroadcastStarted;
     public static event Action OnBroadcastStopped;
@@ -17,49 +17,45 @@ public class MicSpeakerSystem : MonoBehaviour
 
     [Header("Input Settings")]
     [SerializeField] private string playerTag = "Player";
-    [SerializeField] private string micActionName = "BroadcastMic";
+    [SerializeField] private string interactActionName = "Interact"; // Name of your interact action
 
     [Header("Debug")]
     [SerializeField] private bool playerIsInside = false;
     [SerializeField] private bool isBroadcasting = false;
 
-    private InputAction micAction;
+    private InputAction interactAction;
+    private Coroutine releaseDetectionCoroutine;
 
-    void Update()
+    public void Interact()
     {
-        if (!playerIsInside || MicManager.Instance == null) return;
+        // Only start broadcasting if the player is inside and we aren't already broadcasting
+        if (!playerIsInside || MicManager.Instance == null || isBroadcasting) return;
 
-        bool inputPressed = false;
-        bool inputReleased = false;
+        StartBroadcasting();
 
-        if (micAction != null)
-        {
-            inputPressed = micAction.WasPressedThisFrame();
-            inputReleased = micAction.WasReleasedThisFrame();
-        }
-        else if (Keyboard.current != null)
-        {
-            inputPressed = Keyboard.current.oKey.wasPressedThisFrame;
-            inputReleased = Keyboard.current.oKey.wasReleasedThisFrame;
-        }
-
-        if (inputPressed && !isBroadcasting)
-        {
-            StartBroadcasting();
-        }
-        else if (inputReleased && isBroadcasting)
-        {
-            StopBroadcasting();
-        }
+        // Start monitoring for when the player releases the key
+        if (releaseDetectionCoroutine != null) StopCoroutine(releaseDetectionCoroutine);
+        releaseDetectionCoroutine = StartCoroutine(WaitForRelease());
     }
 
-    void StartBroadcasting()
+    private IEnumerator WaitForRelease()
+    {
+        // Wait as long as the interact button is held down
+        while (interactAction != null && interactAction.IsPressed())
+        {
+            yield return null;
+        }
+
+        StopBroadcasting();
+        releaseDetectionCoroutine = null;
+    }
+
+    private void StartBroadcasting()
     {
         isBroadcasting = true;
         Debug.Log("Broadcasting LIVE.");
         OnBroadcastStarted?.Invoke();
 
-        // Assign the Global Clip from the Manager to the speakers
         AudioClip liveClip = MicManager.Instance.GlobalMicClip;
 
         foreach (AudioSource speaker in broadcastSpeakers)
@@ -74,7 +70,7 @@ public class MicSpeakerSystem : MonoBehaviour
         StartCoroutine(DelayedPlayback());
     }
 
-    IEnumerator DelayedPlayback()
+    private IEnumerator DelayedPlayback()
     {
         yield return new WaitForSeconds(playbackDelay);
         if (!isBroadcasting) yield break;
@@ -88,13 +84,12 @@ public class MicSpeakerSystem : MonoBehaviour
         }
     }
 
-    void StopBroadcasting()
+    private void StopBroadcasting()
     {
         isBroadcasting = false;
         Debug.Log("Broadcast Stopped.");
         OnBroadcastStopped?.Invoke();
 
-        // Just stop the speakers, DO NOT stop the global mic!
         foreach (AudioSource speaker in broadcastSpeakers)
         {
             if (speaker != null)
@@ -109,8 +104,13 @@ public class MicSpeakerSystem : MonoBehaviour
         if (collision.CompareTag(playerTag))
         {
             playerIsInside = true;
+
+            // Find the player's interact action so we can monitor its state
             PlayerInput playerInput = collision.GetComponent<PlayerInput>() ?? collision.GetComponentInParent<PlayerInput>();
-            if (playerInput != null) micAction = playerInput.actions.FindAction(micActionName);
+            if (playerInput != null)
+            {
+                interactAction = playerInput.actions.FindAction(interactActionName);
+            }
         }
     }
 
@@ -119,8 +119,15 @@ public class MicSpeakerSystem : MonoBehaviour
         if (collision.CompareTag(playerTag))
         {
             if (isBroadcasting) StopBroadcasting();
+
+            if (releaseDetectionCoroutine != null)
+            {
+                StopCoroutine(releaseDetectionCoroutine);
+                releaseDetectionCoroutine = null;
+            }
+
             playerIsInside = false;
-            micAction = null;
+            interactAction = null;
         }
     }
 }

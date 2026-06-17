@@ -131,14 +131,14 @@ PrefabInstance:
       propertyPath: linkedTraps.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 157401560328221927}
-    - target: {fileID: 1325975808361099349, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
+    - target: {fileID: 1260447118161717325, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
       propertyPath: m_Name
-      value: FixedCamera_UPDATED
+      value: MIC_UPDATED
       objectReference: {fileID: 0}
-    - target: {fileID: 2278415739139541493, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
-      propertyPath: zoneCamera
-      value: 
-      objectReference: {fileID: 799068231}
+    - target: {fileID: 2545172206459190700, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
+      propertyPath: m_Name
+      value: TvRemote_UPDATED
+      objectReference: {fileID: 0}
     - target: {fileID: 6058521022693249463, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
       propertyPath: m_LocalPosition.x
       value: 99
@@ -179,17 +179,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8401676660908461720, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -84.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8401676660908461720, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -17.6
-      objectReference: {fileID: 0}
     - target: {fileID: 8686769662699059634, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
       propertyPath: m_Name
-      value: SECURITY ROOM
+      value: SECURITY ROOM_UPDATED
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -299,7 +291,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2935774740009023495, guid: 7bf2aa49e80effc41bbdd04791225d50, type: 3}
       propertyPath: m_Name
-      value: TeleportingColoredDoor
+      value: TeleportingColoredDoor_UPDATED
       objectReference: {fileID: 0}
     - target: {fileID: 6681712403519026069, guid: 7bf2aa49e80effc41bbdd04791225d50, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6526,17 +6518,6 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
---- !u!114 &799068231 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8603628174188420846, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
-  m_PrefabInstance: {fileID: 19160521}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!1 &813649075
 GameObject:
   m_ObjectHideFlags: 0
@@ -7208,7 +7189,7 @@ Transform:
   m_GameObject: {fileID: 973188012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14, y: -2, z: 0}
+  m_LocalPosition: {x: -9, y: -5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7222,6 +7203,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2369832071962524459, guid: c4faa526273de3741986ce7fc862490c, type: 3}
+      propertyPath: m_Name
+      value: WheelChairTrap_UPDATED
+      objectReference: {fileID: 0}
     - target: {fileID: 2850956303679213734, guid: c4faa526273de3741986ce7fc862490c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7482,7 +7467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7618426751646165338, guid: 661c86c961217414d95343479556a168, type: 3}
       propertyPath: m_Name
-      value: SideDoorTeleporters
+      value: SideDoorTeleporters_UPDATED
       objectReference: {fileID: 0}
     - target: {fileID: 8348117792257957013, guid: 661c86c961217414d95343479556a168, type: 3}
       propertyPath: m_Size.x
@@ -17028,7 +17013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8914002199118784401, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
       propertyPath: m_Name
-      value: WheelOfMisfortuneTrap
+      value: WheelOfMisfortuneTrap_UPDATED
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17086,10 +17071,6 @@ PrefabInstance:
     - target: {fileID: 6193396598190581534, guid: 9bb97c57dc7129540bddd81d4c2d3662, type: 3}
       propertyPath: m_Name
       value: NewGodPlayer
-      objectReference: {fileID: 0}
-    - target: {fileID: 8274996691560897088, guid: 9bb97c57dc7129540bddd81d4c2d3662, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

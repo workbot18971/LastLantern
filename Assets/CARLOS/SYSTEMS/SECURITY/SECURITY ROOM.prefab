@@ -242,7 +242,7 @@ MonoBehaviour:
   - {fileID: 0}
   playbackDelay: 0.15
   playerTag: Player
-  micActionName: BroadcastMic
+  interactActionName: Interact
   playerIsInside: 0
   isBroadcasting: 0
 --- !u!61 &2677565672370791808
@@ -305,7 +305,7 @@ GameObject:
   - component: {fileID: 2278415739139541493}
   - component: {fileID: 3882883512248320455}
   m_Layer: 0
-  m_Name: FixedCamera
+  m_Name: FixedCamera_UPDATED
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -320,7 +320,7 @@ Transform:
   m_GameObject: {fileID: 1325975808361099349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -85.5, y: -14.5, z: -24.838783}
+  m_LocalPosition: {x: -84.7, y: -17.6, z: -24.838783}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -393,10 +393,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c1e22b9e11b8c4185c96c43fb34362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fixedVirtualCamera: {fileID: 8603628174188420846}
+  zoneCamera: {fileID: 8603628174188420846}
   activePriority: 20
   inactivePriority: 0
-  playerTag: Player
+  targetTag: Player
 --- !u!61 &3882883512248320455
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2319,7 +2319,7 @@ Transform:
   m_GameObject: {fileID: 5567836269337853972}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -85.5, y: -23, z: 0}
+  m_LocalPosition: {x: -84.00079, y: -23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

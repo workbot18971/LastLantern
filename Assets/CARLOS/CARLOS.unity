@@ -208,7 +208,7 @@ Transform:
   m_GameObject: {fileID: 13493624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -193.99352, y: -55.93, z: -10}
+  m_LocalPosition: {x: -88.88165, y: -20.16492, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5824,7 +5824,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 0}
+    TrackingTarget: {fileID: 1370039349}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
@@ -5856,7 +5856,7 @@ Transform:
   m_GameObject: {fileID: 407115631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -193.99352, y: -55.93, z: -10}
+  m_LocalPosition: {x: -88.88165, y: -20.16492, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6196,6 +6196,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9bb97c57dc7129540bddd81d4c2d3662, type: 3}
+--- !u!4 &1370039349 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5364718935867429631, guid: 9bb97c57dc7129540bddd81d4c2d3662, type: 3}
+  m_PrefabInstance: {fileID: 1370039348}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1406070291 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1752919961110807861, guid: c4faa526273de3741986ce7fc862490c, type: 3}
