@@ -1,3 +1,4 @@
+/*
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -149,3 +150,4 @@ public class RollingCubeController2D : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision) { if (collision.CompareTag("Door")) currentDoor = collision.GetComponent<DoorInteract>(); }
     private void OnTriggerExit2D(Collider2D collision) { if (collision.CompareTag("Door")) currentDoor = null; }
 }
+*/

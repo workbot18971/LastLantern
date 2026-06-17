@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class Teleporter : MonoBehaviour
+public class Teleporter : MonoBehaviour, IInteractable
 {
     [Header("Teleport Destination")]
     [Tooltip("Drag the Transform of where you want the player to end up here.")]
@@ -10,12 +10,14 @@ public class Teleporter : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private string playerTag = "Player";
 
-    // A static variable is shared by EVERY teleporter in your game.
-    // This tracks the exact time the player last used ANY door.
+    // Tracks the exact time any teleporter was last used
     private static float lastTeleportTime = 0f;
 
     [Tooltip("How many seconds before the player can teleport again?")]
     [SerializeField] private float cooldownTime = 0.2f;
+
+    // Stores the player's transform while they are standing inside the trigger
+    private Transform playerInside;
 
     private void Awake()
     {
@@ -26,26 +28,50 @@ public class Teleporter : MonoBehaviour
     {
         if (other.CompareTag(playerTag))
         {
-            // Failsafe: Check if the cooldown has finished before teleporting
-            if (Time.time < lastTeleportTime + cooldownTime)
-            {
-                return; // Ignore the trigger, we just teleported!
-            }
+            // We grab 'transform.root' to ensure we move the main parent object 
+            // (where the Rigidbody2D/movement script usually sits) rather than a child collider.
+            playerInside = other.transform.root;
+        }
+    }
 
-            if (destination != null)
-            {
-                // Record the time of this teleport so the destination door doesn't instantly trigger
-                lastTeleportTime = Time.time;
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag(playerTag))
+        {
+            playerInside = null;
+        }
+    }
 
-                other.transform.position = destination.position;
-                Physics2D.SyncTransforms();
+    // ==========================================
+    // FULFILLING THE INTERFACE CONTRACT
+    // ==========================================
 
-                Debug.Log($"[Teleporter] Teleported {other.name} to {destination.gameObject.name}");
-            }
-            else
-            {
-                Debug.LogWarning($"[Teleporter] No destination set on {gameObject.name}!");
-            }
+    public void Interact()
+    {
+        // Failsafe: Check if the cooldown has finished
+        if (Time.time < lastTeleportTime + cooldownTime)
+        {
+            return;
+        }
+
+        // Ensure we have a player to teleport and a place to send them
+        if (playerInside != null && destination != null)
+        {
+            lastTeleportTime = Time.time;
+
+            // Move the player to the destination
+            playerInside.position = destination.position;
+
+            // This tells Unity's physics engine to instantly update the player's position.
+            // This immediately fires OnTriggerExit2D for this teleporter and OnTriggerEnter2D 
+            // for the destination teleporter (if there is one).
+            Physics2D.SyncTransforms();
+
+            Debug.Log($"[Teleporter] Teleported {playerInside.name} to {destination.gameObject.name}");
+        }
+        else if (destination == null)
+        {
+            Debug.LogWarning($"[Teleporter] No destination set on {gameObject.name}!");
         }
     }
 }
