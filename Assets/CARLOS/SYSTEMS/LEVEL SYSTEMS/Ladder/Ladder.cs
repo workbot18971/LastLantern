@@ -1,92 +1,114 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class Ladder : MonoBehaviour
+public class Ladder : MonoBehaviour, IInteractable
 {
     [Header("Ladder Settings")]
-    public float climbSpeed = 5f;
+    [SerializeField] private float climbSpeed = 5f;
 
     [Header("Release Zone Slots")]
-    public Collider2D topReleaseZone;
-    public Collider2D bottomReleaseZone;
+    [SerializeField] private Collider2D topReleaseZone;
+    [SerializeField] private Collider2D bottomReleaseZone;
 
     [Header("Player Script Override")]
-    [Tooltip("Type the EXACT name of your Player's movement script component (e.g., 'PlayerController' or 'PlayerMovement')")]
-    public string playerScriptName = "PlayerController";
-
-    [Header("Input Action Names")]
-    public string interactActionName = "Interact";
-    public string moveActionName = "Move";
+    [Tooltip("The name of your player's movement script. Set to 'PlayerMovement' to match your script.")]
+    [SerializeField] private string playerScriptName = "PlayerMovement"; // <-- UPDATED: Now matches your script name by default
 
     private bool isPlayerInZone = false;
     private bool isClimbing = false;
     private Rigidbody2D playerRb;
     private Collider2D playerCollider;
     private float defaultGravity;
-    private MonoBehaviour playerMovementScript; // Tracks the player's script dynamically
+    private MonoBehaviour playerMovementScript;
+    private Animator playerAnimator; // Cached to reset parameters when climbing
 
-    private PlayerInput playerInput;
-    private InputAction interactAction;
-    private InputAction moveAction;
+    private PlayerInputBroker currentPlayerBroker;
 
-    void Start()
+    private void Start()
     {
         GetComponent<BoxCollider2D>().isTrigger = true;
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        if (isPlayerInZone && interactAction != null && interactAction.WasPressedThisFrame())
+        // Move strictly up and down when climbing. Horizontal velocity is locked.
+        if (isClimbing && playerRb != null && currentPlayerBroker != null)
+        {
+            Vector2 moveInput = currentPlayerBroker.MoveInput;
+            playerRb.linearVelocity = new Vector2(0f, moveInput.y * climbSpeed);
+        }
+    }
+
+    // ==========================================
+    // INTERFACE IMPLEMENTATION (IInteractable)
+    // ==========================================
+
+    public void Interact()
+    {
+        if (isPlayerInZone)
         {
             ToggleClimbing();
         }
     }
 
-    void FixedUpdate()
-    {
-        if (isClimbing && playerRb != null && moveAction != null)
-        {
-            Vector2 moveInput = moveAction.ReadValue<Vector2>();
-
-            // Move strictly up and down. Horizontal is completely locked to 0.
-            playerRb.linearVelocity = new Vector2(0f, moveInput.y * climbSpeed);
-        }
-    }
+    // ==========================================
+    // CLIMBING LOGIC
+    // ==========================================
 
     private void ToggleClimbing()
     {
         if (!isClimbing)
         {
-            // --- START CLIMBING ---
-            isClimbing = true;
-            defaultGravity = playerRb.gravityScale;
-            playerRb.gravityScale = 0f;
-            playerRb.linearVelocity = Vector2.zero;
-
-            // Snap instantly to center
-            playerRb.transform.position = new Vector3(transform.position.x, playerRb.transform.position.y, playerRb.transform.position.z);
-
-            if (playerCollider != null) playerCollider.isTrigger = true;
-
-            // DISABLE THE PLAYER'S MOVEMENT SYSTEM
-            if (playerMovementScript != null)
-            {
-                playerMovementScript.enabled = false;
-            }
+            StartClimbing();
         }
         else
         {
-            // --- ATTEMPT TO LET GO ---
-            if (IsPlayerInSafeZone())
-            {
-                isClimbing = false;
-                ResetPlayerPhysics();
-            }
-            else
-            {
-                Debug.LogWarning("You can't let go here! You are not in a designated exit zone.");
-            }
+            AttemptToLetGo();
+        }
+    }
+
+    private void StartClimbing()
+    {
+        isClimbing = true;
+        defaultGravity = playerRb.gravityScale;
+        playerRb.gravityScale = 0f;
+        playerRb.linearVelocity = Vector2.zero;
+
+        // Reset the running animation speed so the character doesn't look like they are running in place
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetFloat("Speed", 0f);
+        }
+
+        // Snap instantly to the horizontal center of the ladder
+        playerRb.transform.position = new Vector3(
+            transform.position.x,
+            playerRb.transform.position.y,
+            playerRb.transform.position.z
+        );
+
+        if (playerCollider != null)
+        {
+            playerCollider.isTrigger = true;
+        }
+
+        // Disable standard horizontal player movement
+        if (playerMovementScript != null)
+        {
+            playerMovementScript.enabled = false;
+        }
+    }
+
+    private void AttemptToLetGo()
+    {
+        if (IsPlayerInSafeZone())
+        {
+            isClimbing = false;
+            ResetPlayerPhysics();
+        }
+        else
+        {
+            Debug.LogWarning("[Ladder] You cannot let go here. You are not in a designated exit zone.");
         }
     }
 
@@ -104,15 +126,26 @@ public class Ladder : MonoBehaviour
 
     private void ResetPlayerPhysics()
     {
-        if (playerRb != null) playerRb.gravityScale = defaultGravity;
-        if (playerCollider != null) playerCollider.isTrigger = false;
+        if (playerRb != null)
+        {
+            playerRb.gravityScale = defaultGravity;
+        }
 
-        // RE-ENABLE THE PLAYER'S MOVEMENT SYSTEM
+        if (playerCollider != null)
+        {
+            playerCollider.isTrigger = false;
+        }
+
+        // Re-enable horizontal player movement
         if (playerMovementScript != null)
         {
             playerMovementScript.enabled = true;
         }
     }
+
+    // ==========================================
+    // TRIGGER DETECTION
+    // ==========================================
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -121,20 +154,14 @@ public class Ladder : MonoBehaviour
             isPlayerInZone = true;
             playerRb = collision.GetComponent<Rigidbody2D>();
             playerCollider = collision.GetComponent<Collider2D>();
-            playerInput = collision.GetComponent<PlayerInput>();
+            playerAnimator = collision.GetComponentInChildren<Animator>(); // Cache animator to manage transitions
 
-            // Dynamically look for your specific player script using the string name provided
+            currentPlayerBroker = collision.GetComponent<PlayerInputBroker>();
             playerMovementScript = collision.GetComponent(playerScriptName) as MonoBehaviour;
 
             if (playerMovementScript == null)
             {
-                Debug.LogWarning($"Ladder couldn't find a script named '{playerScriptName}' on the player. Check your spelling in the Inspector!");
-            }
-
-            if (playerInput != null)
-            {
-                interactAction = playerInput.actions.FindAction(interactActionName);
-                moveAction = playerInput.actions.FindAction(moveActionName);
+                Debug.LogWarning($"[Ladder] Could not find movement script named '{playerScriptName}' on the player. Please verify spelling in the inspector.");
             }
         }
     }
@@ -151,11 +178,10 @@ public class Ladder : MonoBehaviour
                 ResetPlayerPhysics();
             }
 
-            interactAction = null;
-            moveAction = null;
             playerRb = null;
             playerCollider = null;
-            playerInput = null;
+            playerAnimator = null;
+            currentPlayerBroker = null;
             playerMovementScript = null;
         }
     }

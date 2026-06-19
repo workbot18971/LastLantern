@@ -11,14 +11,12 @@ public class InGameMenuManager : MonoBehaviour
     [Tooltip("Tag used to find the active player. Must match the tag on your player prefabs.")]
     [SerializeField] private string playerTag = "Player";
 
-    [Header("Input Action Names")]
-    [Tooltip("The exact name of the pause action in your Player action map.")]
-    [SerializeField] private string playerEscapeAction = "Escape";
-    [Tooltip("The exact name of the pause action in your UI action map.")]
-    [SerializeField] private string uiEscapeAction = "Escape";
-
+    private PlayerInputBroker currentPlayerBroker;
     private PlayerInput currentPlayerInput;
     private bool isMenuOpen = false;
+
+    // Tracks the frame index of the last toggle to prevent double-triggering in a single frame
+    private int lastToggleFrame = -1;
 
     // -----------------------------------------------------------------------
     //  UNITY LIFECYCLE
@@ -34,85 +32,50 @@ public class InGameMenuManager : MonoBehaviour
 
     private void Update()
     {
-        // If the cached reference went null (player was destroyed/swapped),
-        // find the new one and re-subscribe automatically.
-        if (currentPlayerInput == null)
+        if (currentPlayerBroker == null)
             RefreshPlayerReference();
     }
 
     private void OnDisable()
     {
-        Unsubscribe(currentPlayerInput);
+        Unsubscribe(currentPlayerBroker);
     }
 
     // -----------------------------------------------------------------------
     //  PLAYER REFERENCE
     // -----------------------------------------------------------------------
 
-    /// <summary>
-    /// Finds the current player by tag, subscribes to its input actions,
-    /// and switches to the correct action map for the current menu state.
-    /// Safe to call at any time — call this from the replacement prefab's
-    /// Start() or Awake() if you want an instant handoff instead of waiting
-    /// for the next Update() poll.
-    /// </summary>
     public void RefreshPlayerReference()
     {
-        // Unsubscribe from the old player first to avoid duplicate listeners.
-        Unsubscribe(currentPlayerInput);
+        Unsubscribe(currentPlayerBroker);
+        currentPlayerBroker = null;
         currentPlayerInput = null;
 
         GameObject playerObject = GameObject.FindWithTag(playerTag);
-        if (playerObject == null)
-        {
-            Debug.LogWarning($"[InGameMenuManager] No GameObject with tag '{playerTag}' found.");
-            return;
-        }
+        if (playerObject == null) return;
 
+        currentPlayerBroker = playerObject.GetComponent<PlayerInputBroker>();
         currentPlayerInput = playerObject.GetComponent<PlayerInput>();
-        if (currentPlayerInput == null)
+
+        if (currentPlayerBroker != null)
         {
-            Debug.LogWarning($"[InGameMenuManager] Found '{playerObject.name}' but it has no PlayerInput component.");
-            return;
+            Subscribe(currentPlayerBroker);
+            currentPlayerInput?.SwitchCurrentActionMap(isMenuOpen ? "UI" : "Player");
         }
-
-        Subscribe(currentPlayerInput);
-
-        // Restore the correct action map to match the current menu state.
-        currentPlayerInput.SwitchCurrentActionMap(isMenuOpen ? "UI" : "Player");
-
-        Debug.Log($"[InGameMenuManager] Now tracking player: '{playerObject.name}'.");
     }
 
     // -----------------------------------------------------------------------
     //  INPUT SUBSCRIPTION
     // -----------------------------------------------------------------------
 
-    private void Subscribe(PlayerInput input)
+    private void Subscribe(PlayerInputBroker broker)
     {
-        if (input == null) return;
-
-        InputAction playerAction = input.actions.FindActionMap("Player")?.FindAction(playerEscapeAction);
-        InputAction uiAction = input.actions.FindActionMap("UI")?.FindAction(uiEscapeAction);
-
-        if (playerAction != null) playerAction.performed += OnEscapePressed;
-        if (uiAction != null) uiAction.performed += OnEscapePressed;
+        if (broker != null) broker.OnEscapePressed += ToggleMenu;
     }
 
-    private void Unsubscribe(PlayerInput input)
+    private void Unsubscribe(PlayerInputBroker broker)
     {
-        if (input == null) return;
-
-        InputAction playerAction = input.actions.FindActionMap("Player")?.FindAction(playerEscapeAction);
-        InputAction uiAction = input.actions.FindActionMap("UI")?.FindAction(uiEscapeAction);
-
-        if (playerAction != null) playerAction.performed -= OnEscapePressed;
-        if (uiAction != null) uiAction.performed -= OnEscapePressed;
-    }
-
-    private void OnEscapePressed(InputAction.CallbackContext context)
-    {
-        ToggleMenu();
+        if (broker != null) broker.OnEscapePressed -= ToggleMenu;
     }
 
     // -----------------------------------------------------------------------
@@ -121,6 +84,10 @@ public class InGameMenuManager : MonoBehaviour
 
     public void ToggleMenu()
     {
+        // If we already toggled the menu this frame, ignore this call
+        if (Time.frameCount == lastToggleFrame) return;
+        lastToggleFrame = Time.frameCount;
+
         if (isMenuOpen) ResumeGame();
         else OpenMenu();
     }
@@ -128,20 +95,14 @@ public class InGameMenuManager : MonoBehaviour
     public void OpenMenu()
     {
         isMenuOpen = true;
-
-        if (inGameMenuPanel != null)
-            inGameMenuPanel.SetActive(true);
-
+        inGameMenuPanel?.SetActive(true);
         currentPlayerInput?.SwitchCurrentActionMap("UI");
     }
 
     public void ResumeGame()
     {
         isMenuOpen = false;
-
-        if (inGameMenuPanel != null)
-            inGameMenuPanel.SetActive(false);
-
+        inGameMenuPanel?.SetActive(false);
         currentPlayerInput?.SwitchCurrentActionMap("Player");
     }
 

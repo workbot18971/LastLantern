@@ -1,4 +1,4 @@
-using System.Collections; // Required for IEnumerator / Coroutines
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -31,9 +31,8 @@ public class DoorInteract : MonoBehaviour, IInteractable
     [Tooltip("How long to wait (in seconds) for the animation to play before teleporting or changing scenes.")]
     [SerializeField] private float transitionDelay = 0.5f;
 
-    // Keeps track of the player's root transform while they are standing in front of the door
     private Transform playerInside;
-    private bool isTransitioning = false; // Prevents multiple activations during the delay
+    private bool isTransitioning = false;
 
     private void Awake()
     {
@@ -42,7 +41,6 @@ public class DoorInteract : MonoBehaviour, IInteractable
             col.isTrigger = true;
         }
 
-        // If no animator was assigned manually, try to find one on this object
         if (doorAnimator == null)
         {
             doorAnimator = GetComponent<Animator>();
@@ -71,33 +69,30 @@ public class DoorInteract : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        // Prevent player from triggering the door repeatedly during the transition
         if (isTransitioning) return;
 
         StartCoroutine(TransitionSequence());
     }
 
-    // This Coroutine handles the timing of the animation and the actual transition
     private IEnumerator TransitionSequence()
     {
         isTransitioning = true;
 
-        // 1. Play the animation (if an animator is set up)
+        // 1. Play the animation
         if (doorAnimator != null && !string.IsNullOrEmpty(animationTriggerName))
         {
             doorAnimator.SetTrigger(animationTriggerName);
         }
 
-        // Optional: If you also want to trigger an animation on the Player (e.g. "EnterDoor")
         if (playerInside != null && playerInside.TryGetComponent<Animator>(out var playerAnim))
         {
             playerAnim.SetTrigger("EnterDoor");
         }
 
-        // 2. Wait for the designated delay (gives time for the animation to play)
+        // 2. Wait for the designated delay
         yield return new WaitForSeconds(transitionDelay);
 
-        // 3. Perform the actual door action
+        // 3. Perform the door action
         switch (doorType)
         {
             case DoorType.LocalTeleport:
@@ -130,8 +125,18 @@ public class DoorInteract : MonoBehaviour, IInteractable
     {
         if (!string.IsNullOrEmpty(nextSceneName))
         {
-            Debug.Log($"[Door] Loading level: {nextSceneName}");
-            SceneManager.LoadScene(nextSceneName);
+            // If the Upgrade Screen Manager is active in the scene, hand over control to it
+            if (UpgradeScreenManager.Instance != null)
+            {
+                Debug.Log($"[Door] Level exit triggered. Showing Upgrade Screen before loading: {nextSceneName}");
+                UpgradeScreenManager.Instance.ShowUpgradeScreen(nextSceneName);
+            }
+            else
+            {
+                // Fallback to direct scene loading if the Upgrade Screen Manager is missing
+                Debug.LogWarning($"[Door] UpgradeScreenManager.Instance is missing. Defaulting to direct load for: {nextSceneName}");
+                SceneManager.LoadScene(nextSceneName);
+            }
         }
         else
         {

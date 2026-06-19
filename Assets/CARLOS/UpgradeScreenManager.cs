@@ -3,32 +3,47 @@ using UnityEngine.SceneManagement;
 
 public class UpgradeScreenManager : MonoBehaviour
 {
-    public static UpgradeScreenManager Instance;
+    public static UpgradeScreenManager Instance { get; private set; }
 
     [Header("UI References")]
-    public GameObject upgradePanel;
+    [SerializeField] private GameObject upgradePanel;
 
     private string sceneToLoad;
 
-    void Awake()
+    private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
-    void Start()
+    private void Start()
     {
-        if (upgradePanel != null) upgradePanel.SetActive(false);
+        if (upgradePanel != null)
+        {
+            upgradePanel.SetActive(false);
+        }
     }
 
     public void ShowUpgradeScreen(string nextScene)
     {
         sceneToLoad = nextScene;
-        upgradePanel.SetActive(true);
+
+        if (upgradePanel != null)
+        {
+            upgradePanel.SetActive(true);
+        }
+
+        // Pause game time while selecting upgrades
         Time.timeScale = 0f;
     }
 
-    // Connect these to your UI Buttons
+    // Connect these to your UI Buttons in the inspector
     public void SelectUpgradeOption1()
     {
         SpellData.HasLightCommand = true;
@@ -49,6 +64,7 @@ public class UpgradeScreenManager : MonoBehaviour
 
     private void FinishUpgrade()
     {
+        // Restore normal time before loading the next scene
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneToLoad);
     }

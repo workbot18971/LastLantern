@@ -19,7 +19,8 @@ public class PlayerInputBroker : MonoBehaviour
     public event Action OnAbilityPressed;
     public event Action OnHitPressed;
     public event Action OnEmotePressed;
-    public event Action OnExecutePressed; // <-- NEW: Added for remote trap execution
+    public event Action OnExecutePressed;
+    public event Action OnEscapePressed; // <-- NEW: Added for menu toggle
 
     // ==========================================
     // UNITY EVENT RECEIVERS
@@ -52,7 +53,6 @@ public class PlayerInputBroker : MonoBehaviour
         }
     }
 
-    // <-- NEW: Link this to your "Execute" action in the PlayerInput component
     public void OnExecuteInput(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -82,6 +82,15 @@ public class PlayerInputBroker : MonoBehaviour
         if (context.performed)
         {
             OnEmotePressed?.Invoke();
+        }
+    }
+
+    // <-- NEW: Link this to your "Escape" action in both Action Maps within the PlayerInput component
+    public void OnEscapeInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnEscapePressed?.Invoke();
         }
     }
 }
