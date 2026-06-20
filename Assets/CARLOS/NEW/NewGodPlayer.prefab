@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 1408310922776478228}
   - component: {fileID: 7203882244491990408}
   m_Layer: 8
-  m_Name: GameObject
+  m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -716,7 +716,19 @@ MonoBehaviour:
     m_ActionId: f9370257-087f-4a28-ba1d-6df0165ec587
     m_ActionName: 'Player/BroadcastMic[/Keyboard/o]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnEscapeInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 133dd78d-38ee-4711-aceb-5c120660c03a
     m_ActionName: 'Player/ESCAPE[/Keyboard/escape]'
   - m_PersistentCalls:
@@ -760,7 +772,19 @@ MonoBehaviour:
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnEscapeInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 849dd835-347f-48a6-8da1-1adbd3506677
     m_ActionName: 'UI/ESCAPE[/Keyboard/escape]'
   - m_PersistentCalls:

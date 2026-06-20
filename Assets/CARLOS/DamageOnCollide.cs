@@ -26,6 +26,10 @@ public class DamageOnCollide : MonoBehaviour
     // --- FOR TRIGGER COLLIDERS (Ghost/Overlap Hitboxes) ---
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // Ignore other trigger colliders (such as the player's interaction detector trigger)
+        // to prevent the player from taking damage before the ball physically touches them.
+        if (collision.isTrigger) return;
+
         if (((1 << collision.gameObject.layer) & targetLayers) != 0)
         {
             EvaluateDamage(collision.gameObject);
@@ -36,16 +40,16 @@ public class DamageOnCollide : MonoBehaviour
     {
         bool hitPlayer = false;
 
-        // 1. Try dealing damage to your Single Player Health script
-        PlayerHealth localHealth = target.GetComponent<PlayerHealth>();
+        // Use GetComponentInParent in case the collider that was hit is a child 
+        // of the main Player object where the health scripts reside.
+        PlayerHealth localHealth = target.GetComponentInParent<PlayerHealth>();
         if (localHealth != null)
         {
             localHealth.TakeDamage(damageAmount);
             hitPlayer = true;
         }
 
-        // 2. Try dealing damage to your Multiplayer Network Health script
-        NetworkPlayerHealth networkHealth = target.GetComponent<NetworkPlayerHealth>();
+        NetworkPlayerHealth networkHealth = target.GetComponentInParent<NetworkPlayerHealth>();
         if (networkHealth != null)
         {
             networkHealth.TakeDamage(damageAmount);

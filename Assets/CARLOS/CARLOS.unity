@@ -176,14 +176,14 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.008333333
-    width: 0.7427084
-    height: 0.3333333
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.1
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 2.8125
+  orthographic size: 3.375
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -208,7 +208,7 @@ Transform:
   m_GameObject: {fileID: 13493624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -88.88354, y: -20.16492, z: -10}
+  m_LocalPosition: {x: -88.891495, y: -20.16492, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5595,7 +5595,7 @@ Transform:
   m_GameObject: {fileID: 407115631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -88.88354, y: -20.16492, z: -10}
+  m_LocalPosition: {x: -88.891495, y: -20.16492, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5897,17 +5897,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1615045978 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4440691997440482238, guid: c4faa526273de3741986ce7fc862490c, type: 3}
-  m_PrefabInstance: {fileID: 729199892160181271}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 001c3f827b1329841badf6f7feb1c260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &1617497539
 GameObject:
   m_ObjectHideFlags: 0
@@ -6473,7 +6462,7 @@ PrefabInstance:
     - target: {fileID: 1150805989694113665, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
       propertyPath: linkedTraps.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1615045978}
+      objectReference: {fileID: 0}
     - target: {fileID: 1865506907021727547, guid: d824a5234d2b7ac4a9501843e69f7a14, type: 3}
       propertyPath: orthographic size
       value: 5.625

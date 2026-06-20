@@ -1,10 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CircleCollider2D))]
-public class FallingBallTrapController : MonoBehaviour
+public class FallingBallTrapController : MonoBehaviour, IInteractable
 {
     [Header("Ball Settings")]
     [Tooltip("The Rigidbody2D of the pre-placed ball trap.")]
@@ -14,7 +13,6 @@ public class FallingBallTrapController : MonoBehaviour
     [SerializeField] private float downwardForce = 0f;
 
     private bool isTrapActive = false;
-    private List<Collider2D> playersInTrigger = new List<Collider2D>();
 
     private void Awake()
     {
@@ -32,24 +30,23 @@ public class FallingBallTrapController : MonoBehaviour
         }
     }
 
-    private void Update()
+    /// <summary>
+    /// Called by the PlayerInteractionDetector when the player presses the interact key 
+    /// while inside this trap's trigger collider.
+    /// </summary>
+    public void Interact()
     {
-        // Manual local activation via proximity (E key)
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            CheckPlayerInteraction();
-        }
-    }
-
-    private void CheckPlayerInteraction()
-    {
-        if (playersInTrigger.Count > 0 && !isTrapActive)
+        if (!isTrapActive)
         {
             FallingBallTrapNetwork network = GetComponent<FallingBallTrapNetwork>();
             if (network != null)
+            {
                 network.TriggerTrapNetwork();
+            }
             else
+            {
                 ReleaseBall(); // fallback for single player
+            }
         }
     }
 
@@ -75,25 +72,6 @@ public class FallingBallTrapController : MonoBehaviour
         if (downwardForce > 0f)
         {
             ballRigidbody.AddForce(Vector2.down * downwardForce, ForceMode2D.Impulse);
-        }
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            if (!playersInTrigger.Contains(collision))
-            {
-                playersInTrigger.Add(collision);
-            }
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            playersInTrigger.Remove(collision);
         }
     }
 }

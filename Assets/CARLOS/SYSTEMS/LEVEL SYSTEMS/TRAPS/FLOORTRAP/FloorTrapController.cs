@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class FloorTrapController : MonoBehaviour
+public class FloorTrapController : MonoBehaviour, IInteractable
 {
     [Header("Trapdoor Settings")]
     [SerializeField] private LayerMask groundLayerToIgnore;
@@ -34,18 +34,12 @@ public class FloorTrapController : MonoBehaviour
         if (trapSprite2 != null) trapSprite2.SetActive(false);
     }
 
-    private void Update()
+    /// <summary>
+    /// Called by the PlayerInteractionDetector when the player presses the interaction button.
+    /// </summary>
+    public void Interact()
     {
-        // Manual local activation via proximity (E key)
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            CheckPlayerInteraction();
-        }
-    }
-
-    private void CheckPlayerInteraction()
-    {
-        if (playersInTrigger.Count > 0 && !isTrapdoorActive)
+        if (!isTrapdoorActive)
         {
             ActivateTrapdoor();
         }
@@ -103,14 +97,14 @@ public class FloorTrapController : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playersInTrigger.Remove(collision);
-            // Collision restoration is now handled entirely by the timer coroutine, 
-            // but we still clean up the list here.
         }
     }
 
     private void DropAllPlayersInside()
     {
-        foreach (Collider2D playerCol in playersInTrigger)
+        // Copying the list temporarily avoids issues if the list is modified while iterating
+        List<Collider2D> activePlayers = new List<Collider2D>(playersInTrigger);
+        foreach (Collider2D playerCol in activePlayers)
         {
             DropPlayer(playerCol);
         }
@@ -126,41 +120,59 @@ public class FloorTrapController : MonoBehaviour
 
     private IEnumerator DropPlayerRoutine(Collider2D playerCol)
     {
-        // 1. Disable collisions and input
-        playerCol.excludeLayers |= groundLayerToIgnore;
+        if (playerCol == null) yield break;
 
-        PlayerInput playerInput = playerCol.GetComponent<PlayerInput>();
+        // Find the Rigidbody2D to make sure we grab all associated colliders
+        Rigidbody2D rb = playerCol.attachedRigidbody;
+        if (rb == null)
+        {
+            rb = playerCol.GetComponent<Rigidbody2D>();
+        }
+
+        if (rb == null) yield break;
+
+        // 1. Get all colliders attached to this player's Rigidbody
+        List<Collider2D> playerColliders = new List<Collider2D>();
+        rb.GetAttachedColliders(playerColliders);
+
+        // 2. Disable collisions for ALL of those colliders, and disable input
+        foreach (Collider2D col in playerColliders)
+        {
+            if (col != null)
+            {
+                col.excludeLayers |= groundLayerToIgnore;
+            }
+        }
+
+        PlayerInput playerInput = rb.GetComponent<PlayerInput>();
         if (playerInput != null)
         {
             playerInput.enabled = false;
         }
 
-        Rigidbody2D rb = playerCol.GetComponent<Rigidbody2D>();
-        if (rb != null)
-        {
-            // Set X velocity to 0f to kill horizontal momentum, ensuring a straight drop
-            rb.linearVelocity = new Vector2(0f, -1f);
-        }
+        // Set X velocity to 0f to kill horizontal momentum, ensuring a straight drop
+        rb.linearVelocity = new Vector2(0f, -1f);
 
-        // 2. Wait for your customizable duration
+        // 3. Wait for your customizable duration
         yield return new WaitForSeconds(collisionDisableDuration);
 
-        // 3. Restore collisions and input
-        RestorePlayerCollision(playerCol);
-    }
-
-    private void RestorePlayerCollision(Collider2D playerCol)
-    {
-        if (playerCol != null)
+        // 4. Restore collisions and input
+        if (rb != null)
         {
-            playerCol.excludeLayers &= ~groundLayerToIgnore;
-
-            // Re-enable Player Input when the timer expires
-            PlayerInput playerInput = playerCol.GetComponent<PlayerInput>();
-            if (playerInput != null)
+            // Re-fetch in case colliders changed, and restore them
+            rb.GetAttachedColliders(playerColliders);
+            foreach (Collider2D col in playerColliders)
             {
-                playerInput.enabled = true;
+                if (col != null)
+                {
+                    col.excludeLayers &= ~groundLayerToIgnore;
+                }
             }
+        }
+
+        if (playerInput != null)
+        {
+            playerInput.enabled = true;
         }
     }
 }

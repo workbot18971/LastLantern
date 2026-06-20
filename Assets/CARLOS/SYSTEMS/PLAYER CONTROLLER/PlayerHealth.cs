@@ -1,58 +1,86 @@
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(PlayerController2D))] // Automatically adds the controller if missing
 public class PlayerHealth : MonoBehaviour
 {
+    [Header("Dependencies")]
+    [SerializeField] private PlayerInputBroker inputBroker;
+
     [Header("Health Settings")]
     [SerializeField] private int maxHealth = 100;
     private int currentHealth;
 
-    private PlayerController2D controller;
-
-    // Public property to read current health from other scripts (like UI)
+    // Decoupled state properties
     public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+    public bool IsDead { get; private set; }
+
+    // Events to notify other components (such as UI, animations, or sound managers)
+    public event Action OnDeath;
+    public event Action<int> OnDamageTaken;
+    public event Action<int> OnHealed;
 
     private void Awake()
     {
-        // Cache the controller in Awake to avoid timing issues
-        controller = GetComponent<PlayerController2D>();
+        if (inputBroker == null)
+        {
+            inputBroker = GetComponent<PlayerInputBroker>();
+        }
     }
 
     private void Start()
     {
         currentHealth = maxHealth;
+        IsDead = false;
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        // Safe check for testing. Keyboard.current can be null on non-PC platforms.
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+        if (inputBroker != null)
         {
-            TakeDamage(100);
+            inputBroker.OnHitPressed += HandleTestDamage;
         }
+    }
+
+    private void OnDisable()
+    {
+        if (inputBroker != null)
+        {
+            inputBroker.OnHitPressed -= HandleTestDamage;
+        }
+    }
+
+    private void HandleTestDamage()
+    {
+        // Debug test damage action mapped via the Input Broker
+        TakeDamage(100);
     }
 
     public void TakeDamage(int damageAmount)
     {
-        if (controller == null) return;
-        if (controller.IsDead) return;
+        if (IsDead) return;
 
         currentHealth -= damageAmount;
         Debug.Log($"Player took {damageAmount} damage! Current Health: {currentHealth}");
 
+        OnDamageTaken?.Invoke(damageAmount);
+
         if (currentHealth <= 0)
         {
             currentHealth = 0;
-            controller.TriggerDeath(); // Tell the controller to play the death sequence
+            IsDead = true;
+            OnDeath?.Invoke();
+            Debug.Log("Player has died.");
         }
     }
 
     public void Heal(int healAmount)
     {
-        if (controller != null && controller.IsDead) return;
+        if (IsDead) return;
 
         currentHealth = Mathf.Min(currentHealth + healAmount, maxHealth);
         Debug.Log($"Player healed! Current Health: {currentHealth}");
+
+        OnHealed?.Invoke(healAmount);
     }
 }
