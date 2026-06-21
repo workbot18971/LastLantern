@@ -1,13 +1,19 @@
+using System.Collections;
 using UnityEngine;
-using Unity.Cinemachine; // Modern Cinemachine v3 Namespace
+using Unity.Cinemachine;
 
 public class PlayerDeathHandler : MonoBehaviour
 {
     [Header("Dependencies")]
     [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private CinemachineCamera virtualCamera; // Modern Cinemachine v3 Class name
+    [SerializeField] private CinemachineCamera virtualCamera;
+    [SerializeField] private Animator animator;
 
-    [Header("Prefabs to Spawn")]
+    [Header("Death Animation")]
+    [SerializeField] private string deathTriggerName = "Die";
+    [SerializeField] private float timeBeforeDestroying = 1.5f; // Time for animation to finish before clearing the body
+
+    [Header("Prefabs to Spawn Instantly")]
     [SerializeField] private GameObject headPrefab;
     [SerializeField] private GameObject bodyPrefab;
 
@@ -24,12 +30,17 @@ public class PlayerDeathHandler : MonoBehaviour
     [SerializeField] private GameObject bloodParticlePrefab;
 
     [Header("Components to Disable on Death")]
-    [Tooltip("Drag the scripts (e.g., movement, input broker) you want disabled when dead.")]
     [SerializeField] private MonoBehaviour[] scriptsToDisable;
-    [Tooltip("Drag the player's physics/interaction colliders here.")]
     [SerializeField] private Collider2D[] collidersToDisable;
-    [Tooltip("Drag the player's visual sprite renderers here.")]
     [SerializeField] private SpriteRenderer[] spritesToHide;
+
+    private void Awake()
+    {
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+    }
 
     private void OnEnable()
     {
@@ -49,53 +60,70 @@ public class PlayerDeathHandler : MonoBehaviour
 
     private void HandleDeath()
     {
-        // 1. Disable player control and collision
-        DisablePlayerPhysicsAndInput();
+        // 1. Disable inputs and physics instantly
+        DisableInputAndPhysics();
 
-        // 2. Spawn the head and body pieces
+        // 2. Play the death animation on the main character instantly
+        if (animator != null)
+        {
+            animator.SetTrigger(deathTriggerName);
+        }
+
+        // 3. Spawn flying pieces and blood instantly at the same time
         GameObject spawnedHead = InstantiateGib(headPrefab, headSpawnPoint.position);
         GameObject spawnedBody = InstantiateGib(bodyPrefab, bodySpawnPoint.position);
 
-        // 3. Attach blood particles to the flying pieces
         AttachBlood(spawnedHead);
         AttachBlood(spawnedBody);
 
-        // 4. Apply customizable 2D explosion forces
         Vector2 explosionOrigin = transform.position;
         ApplyExplosionToGib(spawnedHead, explosionOrigin);
         ApplyExplosionToGib(spawnedBody, explosionOrigin);
 
-        // 5. Direct Cinemachine to follow the head
+        // 4. Set the camera to follow the flying piece instantly
         UpdateCameraTarget(spawnedHead.transform);
+
+        // 5. Clean up the main player object after the animation completes
+        StartCoroutine(CleanUpMainPlayerCo());
     }
 
-    private void DisablePlayerPhysicsAndInput()
+    private void DisableInputAndPhysics()
     {
-        // Disable movement/input scripts
+        // Disable scripts (movement, input brokers)
         foreach (var script in scriptsToDisable)
         {
             if (script != null) script.enabled = false;
         }
 
-        // Disable standard colliders
+        // Disable standard colliders so they don't block other things
         foreach (var col in collidersToDisable)
         {
             if (col != null) col.enabled = false;
         }
 
-        // Hide main character sprites
-        foreach (var sprite in spritesToHide)
-        {
-            if (sprite != null) sprite.enabled = false;
-        }
-
-        // Safely freeze and disable physics simulation without changing the body type to Static
+        // Stop physics simulation on the main character
         if (TryGetComponent<Rigidbody2D>(out var rb))
         {
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
             rb.gravityScale = 0f;
-            rb.simulated = false; // Turns off all physics interactions on this Rigidbody
+            rb.simulated = false;
+        }
+    }
+
+    private IEnumerator CleanUpMainPlayerCo()
+    {
+        yield return new WaitForSeconds(timeBeforeDestroying);
+
+        // Hide main character sprites after the animation finishes
+        foreach (var sprite in spritesToHide)
+        {
+            if (sprite != null) sprite.enabled = false;
+        }
+
+        if (animator != null)
+        {
+            animator.enabled = false;
         }
     }
 

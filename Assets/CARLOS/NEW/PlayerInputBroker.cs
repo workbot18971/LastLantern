@@ -10,7 +10,8 @@ public class PlayerInputBroker : MonoBehaviour
     public Vector2 MoveInput { get; private set; }
     public bool IsJumpHeld { get; private set; }
     public bool IsCastHeld { get; private set; }
-    public bool IsGrabHeld { get; private set; } // <-- NEW: Track grab state
+    public bool IsGrabHeld { get; private set; }
+    public bool IsSmokeHeld { get; private set; } // <-- ADDED
 
     // ==========================================
     // EVENTS (One-Shot Notifications)
@@ -25,9 +26,11 @@ public class PlayerInputBroker : MonoBehaviour
     public event Action OnEscapePressed;
     public event Action OnCastPressed;
     public event Action OnCastReleased;
-    public event Action OnPushPressed;    // <-- NEW: Push event
-    public event Action OnGrabPressed;    // <-- NEW: Grab pressed event
-    public event Action OnGrabReleased;   // <-- NEW: Grab released event
+    public event Action OnPushPressed;
+    public event Action OnGrabPressed;
+    public event Action OnGrabReleased;
+    public event Action OnSmokePressed;
+    public event Action OnSmokeReleased;  // <-- ADDED
 
     // ==========================================
     // UNITY EVENT RECEIVERS
@@ -114,7 +117,6 @@ public class PlayerInputBroker : MonoBehaviour
         }
     }
 
-    // <-- NEW: Link to your "Push" action
     public void OnPushInput(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -123,7 +125,6 @@ public class PlayerInputBroker : MonoBehaviour
         }
     }
 
-    // <-- NEW: Link to your "Grab" action (handles hold & release)
     public void OnGrabInput(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -135,6 +136,21 @@ public class PlayerInputBroker : MonoBehaviour
         {
             IsGrabHeld = false;
             OnGrabReleased?.Invoke();
+        }
+    }
+
+    // Handles holding and releasing the smoke button
+    public void OnSmokeInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            IsSmokeHeld = true;
+            OnSmokePressed?.Invoke();
+        }
+        else if (context.canceled)
+        {
+            IsSmokeHeld = false;
+            OnSmokeReleased?.Invoke();
         }
     }
 }

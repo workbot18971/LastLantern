@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 146598901929325847}
   - component: {fileID: 8550969973861658134}
   - component: {fileID: 2726119688388238281}
+  - component: {fileID: 5213103677055896588}
   m_Layer: 0
   m_Name: SpinningWheel
   m_TagString: Untagged
@@ -200,6 +201,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrapDebugger
   enableDebugTesting: 1
   debugKey: 46
+--- !u!114 &5213103677055896588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4152491125268089803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f12dd92d143080449d0d97a3e0236d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RevealableTrap
+  trapSprite: {fileID: 6409508569112293779}
+  litMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  unlitMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  revealedColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &4737106701060450705
 GameObject:
   m_ObjectHideFlags: 0
