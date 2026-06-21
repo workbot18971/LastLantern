@@ -11,7 +11,7 @@ public class PlayerInputBroker : MonoBehaviour
     public bool IsJumpHeld { get; private set; }
     public bool IsCastHeld { get; private set; }
     public bool IsGrabHeld { get; private set; }
-    public bool IsSmokeHeld { get; private set; } // <-- ADDED
+    public bool IsSmokeHeld { get; private set; }
 
     // ==========================================
     // EVENTS (One-Shot Notifications)
@@ -30,7 +30,7 @@ public class PlayerInputBroker : MonoBehaviour
     public event Action OnGrabPressed;
     public event Action OnGrabReleased;
     public event Action OnSmokePressed;
-    public event Action OnSmokeReleased;  // <-- ADDED
+    public event Action OnSmokeReleased;
 
     // ==========================================
     // UNITY EVENT RECEIVERS
@@ -139,7 +139,6 @@ public class PlayerInputBroker : MonoBehaviour
         }
     }
 
-    // Handles holding and releasing the smoke button
     public void OnSmokeInput(InputAction.CallbackContext context)
     {
         if (context.started)

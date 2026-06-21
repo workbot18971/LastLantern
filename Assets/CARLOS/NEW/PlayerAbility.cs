@@ -13,7 +13,6 @@ public class PlayerAbility : MonoBehaviour
 
     protected bool isCooldown = false;
 
-    // Made virtual so child classes can extend subscription logic if needed
     protected virtual void OnEnable()
     {
         if (inputBroker != null)
@@ -34,18 +33,15 @@ public class PlayerAbility : MonoBehaviour
     {
         if (isCooldown) return;
 
-        // Trigger animation if specified
         if (animator != null && !string.IsNullOrEmpty(animationTriggerName))
         {
             animator.SetTrigger(animationTriggerName);
         }
 
         PerformAbilityEffect();
-
         StartCoroutine(CooldownRoutine());
     }
 
-    // This is what child classes will override
     protected virtual void PerformAbilityEffect()
     {
         Debug.Log("Base ability effect executed.");

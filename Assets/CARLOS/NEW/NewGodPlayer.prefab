@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6114094609502158166}
   - component: {fileID: 6759484180500252574}
   m_Layer: 8
-  m_Name: Spot Light 2D
+  m_Name: CigaretteLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -535,8 +535,10 @@ GameObject:
   - component: {fileID: 1415581693138147755}
   - component: {fileID: 5917653908735041120}
   - component: {fileID: 6482531518778605091}
+  - component: {fileID: 8446202225960128940}
   - component: {fileID: 2987307925144710763}
   - component: {fileID: 4029457330419396332}
+  - component: {fileID: 7928876825820826876}
   - component: {fileID: 1092142627220291642}
   - component: {fileID: 8291159694134291820}
   - component: {fileID: 6051126358703945025}
@@ -793,7 +795,19 @@ MonoBehaviour:
     m_ActionId: 849dd835-347f-48a6-8da1-1adbd3506677
     m_ActionName: 'UI/ESCAPE[/Keyboard/escape]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnSmokeInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: b3aa7f25-8607-4b0f-8ac1-c22a164ba545
     m_ActionName: 'Player/Smoke[/Mouse/rightButton]'
   - m_PersistentCalls:
@@ -1108,6 +1122,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerHealth: {fileID: 5917653908735041120}
   virtualCamera: {fileID: 0}
+  animator: {fileID: 0}
+  deathTriggerName: Die
+  timeBeforeDestroying: 1.5
   headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
   bodyPrefab: {fileID: 7677950684268772606, guid: 49f463216bf91c04abaa042222efe246, type: 3}
   headSpawnPoint: {fileID: 5364718935867429631}
@@ -1122,6 +1139,32 @@ MonoBehaviour:
   spritesToHide:
   - {fileID: 1398346109979022021}
   - {fileID: 668555271402322285}
+--- !u!114 &8446202225960128940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b605f04bd2e22734d8e2ecc0e4004ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerClass: 1
+  hasExtendedTorch: 0
+  damageMultiplier: 1
+  maxHealthBonus: 0
+  hasLightCommand: 0
+  hasSpawnCommand: 0
+  hasInvisCommand: 0
+  hasSmokeBomb: 0
+  movementSpeedMultiplier: 1
+  criticalStrikeChance: 0.05
+  hasHealingTouch: 0
+  defenseMultiplier: 1
+  auraRange: 2
+  persistAcrossScenes: 1
 --- !u!114 &2987307925144710763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1135,12 +1178,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KevinListener
   inputBroker: {fileID: 3663185115590580635}
+  playerInventory: {fileID: 8446202225960128940}
   lightPhrase: let there be light
   globalLight: {fileID: 0}
   lightDuration: 5
   spawnPhrase: arise kevin
-  prefabToSpawn: {fileID: 0}
-  spawnLocation: {fileID: 0}
+  prefabToSpawn: {fileID: 6776216806188168047, guid: fa10c2d7a97e21d4f84f2be38cb4336f, type: 3}
+  spawnLocation: {fileID: 8872258779455004720}
   invisPhrase: vanish
   playerSprite: {fileID: 1398346109979022021}
   invisDuration: 5
@@ -1166,6 +1210,41 @@ MonoBehaviour:
   grabPoint: {fileID: 7759233779294856669}
   teleportToGrabPoint: 1
   pushForce: 20
+--- !u!114 &7928876825820826876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6438330699d495e4da0742b88d969f48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CigaretteManager
+  inputBroker: {fileID: 3663185115590580635}
+  playerAnimator: {fileID: 1092862420482485291}
+  lightObject: {fileID: 964693248298061859}
+  cigaretteUI: {fileID: 0}
+  allowSmokeWalking: 1
+  maxCigaretteTime: 60
+  cigaretteSprites:
+  - {fileID: -5204700954273914869, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 6607740574470993506, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -2546348099546538788, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -5498951522291174355, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 2408011202379531450, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 4486974016164483060, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: 1258519653953242066, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -5378660088496808840, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  - {fileID: -6968188291950737875, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
+  startMinIntensity: 0.5
+  startMaxIntensity: 2
+  startOuterRadius: 2
+  flickerSpeed: 10
+  endMinIntensity: 0.1
+  endMaxIntensity: 0.4
+  endOuterRadius: 0.5
 --- !u!114 &1092142627220291642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1200,6 +1279,8 @@ MonoBehaviour:
   animationTriggerName: Ability
   attackCollider: {fileID: 8161930501239917233}
   colliderActiveDuration: 0.2
+  inventory: {fileID: 0}
+  baseDamage: 10
 --- !u!114 &6051126358703945025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1234,6 +1315,10 @@ MonoBehaviour:
   animationTriggerName: Ability
   torchObject: {fileID: 1896670562495637186}
   startActive: 0
+  inventory: {fileID: 0}
+  torchLight: {fileID: 0}
+  baseRadius: 3
+  upgradedRadius: 6
 --- !u!1 &7321894448447571011
 GameObject:
   m_ObjectHideFlags: 0

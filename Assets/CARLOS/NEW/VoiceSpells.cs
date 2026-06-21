@@ -3,11 +3,13 @@ using UnityEngine.Windows.Speech;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class VoiceSpells : MonoBehaviour
 {
     [Header("Dependencies")]
     [SerializeField] private PlayerInputBroker inputBroker;
+    [SerializeField] private PlayerInventory playerInventory;
 
     [Header("Spell 1: Light")]
     [SerializeField] private string lightPhrase = "let there be light";
@@ -31,51 +33,125 @@ public class VoiceSpells : MonoBehaviour
     private Dictionary<string, System.Action> spellDictionary;
     private bool isListeningForSpells = false;
 
-    void Start()
+    private void OnEnable()
     {
-        // Fallback search if the reference is not assigned in the inspector
-        if (inputBroker == null)
-        {
-            inputBroker = FindAnyObjectByType<PlayerInputBroker>();
-        }
+        SceneManager.sceneLoaded += OnSceneLoaded;
 
         if (inputBroker != null)
         {
             inputBroker.OnCastPressed += StartListening;
             inputBroker.OnCastReleased += StopListening;
         }
-        else
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        if (inputBroker != null)
         {
-            Debug.LogError("VoiceSpells: PlayerInputBroker is missing in the scene!");
+            inputBroker.OnCastPressed -= StartListening;
+            inputBroker.OnCastReleased -= StopListening;
+        }
+    }
+
+    void Start()
+    {
+        if (inputBroker == null)
+        {
+            inputBroker = GetComponentInParent<PlayerInputBroker>();
+            if (inputBroker == null)
+            {
+                inputBroker = FindAnyObjectByType<PlayerInputBroker>();
+            }
+        }
+
+        EnsureInventoryReference();
+        FindSceneSpecificReferences();
+        InitializeSpellDictionary();
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureInventoryReference();
+        FindSceneSpecificReferences();
+        InitializeSpellDictionary();
+    }
+
+    private void EnsureInventoryReference()
+    {
+        if (playerInventory == null)
+        {
+            playerInventory = GetComponentInParent<PlayerInventory>();
+            if (playerInventory == null)
+            {
+                playerInventory = GetComponentInChildren<PlayerInventory>();
+            }
+        }
+    }
+
+    private void FindSceneSpecificReferences()
+    {
+        // Finds active Light2D components to avoid deprecation warnings
+        Light2D[] lightsInScene = FindObjectsByType<Light2D>(FindObjectsInactive.Exclude);
+
+        foreach (Light2D light in lightsInScene)
+        {
+            if (light.lightType == Light2D.LightType.Global)
+            {
+                globalLight = light;
+                break;
+            }
+        }
+    }
+
+    private void InitializeSpellDictionary()
+    {
+        EnsureInventoryReference();
+
+        if (keywordRecognizer != null)
+        {
+            if (keywordRecognizer.IsRunning) keywordRecognizer.Stop();
+            keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
+            keywordRecognizer.Dispose();
+            keywordRecognizer = null;
         }
 
         spellDictionary = new Dictionary<string, System.Action>();
         List<string> activeKeywords = new List<string>();
 
-        if (SpellData.HasLightCommand)
+        if (playerInventory != null)
         {
-            activeKeywords.Add(lightPhrase);
-            spellDictionary.Add(lightPhrase, LetThereBeLight);
+            if (playerInventory.HasLightCommand)
+            {
+                activeKeywords.Add(lightPhrase);
+                spellDictionary.Add(lightPhrase, LetThereBeLight);
+            }
+
+            if (playerInventory.HasSpawnCommand)
+            {
+                activeKeywords.Add(spawnPhrase);
+                spellDictionary.Add(spawnPhrase, SpawnPrefab);
+            }
+
+            if (playerInventory.HasInvisCommand)
+            {
+                activeKeywords.Add(invisPhrase);
+                spellDictionary.Add(invisPhrase, TriggerInvisibility);
+            }
+        }
+        else
+        {
+            // Logs the path to the problematic object and allows you to click it to highlight it
+            Debug.LogError($"[VoiceSpells] PlayerInventory component is missing on GameObject: '{gameObject.name}'! (Path: {GetGameObjectPath(gameObject)})", this);
+            return;
         }
 
-        if (SpellData.HasSpawnCommand)
-        {
-            activeKeywords.Add(spawnPhrase);
-            spellDictionary.Add(spawnPhrase, SpawnPrefab);
-        }
-
-        if (SpellData.HasInvisCommand)
-        {
-            activeKeywords.Add(invisPhrase);
-            spellDictionary.Add(invisPhrase, TriggerInvisibility);
-        }
-
-        // Initialize the recognizer, but DO NOT START IT YET
         if (activeKeywords.Count > 0)
         {
             keywordRecognizer = new KeywordRecognizer(activeKeywords.ToArray());
             keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
-            Debug.Log($"Spell Manager ready. Hold the Cast button to cast {activeKeywords.Count} spells.");
+            Debug.Log($"[VoiceSpells] Keyword Recognizer initialized with {activeKeywords.Count} active spells.");
         }
     }
 
@@ -85,10 +161,8 @@ public class VoiceSpells : MonoBehaviour
 
         isListeningForSpells = true;
 
-        // 1. Tell the MicManager to shut down temporarily
         if (MicManager.Instance != null) MicManager.Instance.PauseMicForSpeechRecognition();
 
-        // 2. Turn on Windows Speech Recognition
         keywordRecognizer.Start();
         Debug.Log("Listening for spells...");
     }
@@ -99,10 +173,8 @@ public class VoiceSpells : MonoBehaviour
 
         isListeningForSpells = false;
 
-        // 1. Turn off Windows Speech Recognition
         if (keywordRecognizer.IsRunning) keywordRecognizer.Stop();
 
-        // 2. Tell the MicManager it is safe to turn back on
         if (MicManager.Instance != null) MicManager.Instance.ResumeMicAfterSpeechRecognition();
 
         Debug.Log("Spell listening stopped.");
@@ -115,13 +187,10 @@ public class VoiceSpells : MonoBehaviour
         {
             Debug.Log($"Spell cast: {spokenWords}");
             spellDictionary[spokenWords].Invoke();
-
-            // Optional: Auto-stop listening after a successful spell cast
             StopListening();
         }
     }
 
-    // --- SPELL 1 LOGIC ---
     private void LetThereBeLight()
     {
         if (globalLight != null)
@@ -139,28 +208,21 @@ public class VoiceSpells : MonoBehaviour
         globalLight.intensity = originalIntensity;
     }
 
-    // --- SPELL 2 LOGIC ---
     private void SpawnPrefab()
     {
         if (prefabToSpawn != null)
         {
-            Vector3 pos = spawnLocation != null ? spawnLocation.position : Vector3.zero;
+            Vector3 pos = spawnLocation != null ? spawnLocation.position : transform.position;
             Instantiate(prefabToSpawn, pos, Quaternion.identity);
         }
     }
 
-    // --- SPELL 3 LOGIC ---
     private void TriggerInvisibility()
     {
         if (playerSprite != null)
         {
-            // Stop existing routine if they cast it while already invisible
             if (invisCoroutine != null) StopCoroutine(invisCoroutine);
             invisCoroutine = StartCoroutine(InvisibilityRoutine());
-        }
-        else
-        {
-            Debug.LogWarning("Invisibility failed: No Player SpriteRenderer assigned in the inspector!");
         }
     }
 
@@ -171,26 +233,29 @@ public class VoiceSpells : MonoBehaviour
         invisColor.a = invisibleAlpha;
 
         playerSprite.color = invisColor;
-
         yield return new WaitForSeconds(invisDuration);
-
         playerSprite.color = originalColor;
     }
 
     void OnDestroy()
     {
-        // Unsubscribe from input events
-        if (inputBroker != null)
-        {
-            inputBroker.OnCastPressed -= StartListening;
-            inputBroker.OnCastReleased -= StopListening;
-        }
-
         if (keywordRecognizer != null)
         {
             if (keywordRecognizer.IsRunning) keywordRecognizer.Stop();
             keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
             keywordRecognizer.Dispose();
         }
+    }
+
+    // Diagnostic helper to print the exact object path in your hierarchy
+    private string GetGameObjectPath(GameObject obj)
+    {
+        string path = obj.name;
+        while (obj.transform.parent != null)
+        {
+            obj = obj.transform.parent.gameObject;
+            path = obj.name + "/" + path;
+        }
+        return path;
     }
 }

@@ -10,16 +10,14 @@ public class Ladder : MonoBehaviour, IInteractable
     [SerializeField] private Collider2D topReleaseZone;
     [SerializeField] private Collider2D bottomReleaseZone;
 
-    [Header("Player Script Override")]
-    [Tooltip("The name of your player's movement script. Set to 'PlayerMovement' to match your script.")]
-    [SerializeField] private string playerScriptName = "PlayerMovement"; // <-- UPDATED: Now matches your script name by default
-
     private bool isPlayerInZone = false;
     private bool isClimbing = false;
     private Rigidbody2D playerRb;
     private Collider2D playerCollider;
     private float defaultGravity;
-    private MonoBehaviour playerMovementScript;
+
+    // Direct, strongly typed reference to PlayerMovement
+    private PlayerMovement playerMovementScript;
     private Animator playerAnimator; // Cached to reset parameters when climbing
 
     private PlayerInputBroker currentPlayerBroker;
@@ -154,14 +152,16 @@ public class Ladder : MonoBehaviour, IInteractable
             isPlayerInZone = true;
             playerRb = collision.GetComponent<Rigidbody2D>();
             playerCollider = collision.GetComponent<Collider2D>();
-            playerAnimator = collision.GetComponentInChildren<Animator>(); // Cache animator to manage transitions
+            playerAnimator = collision.GetComponentInChildren<Animator>();
 
             currentPlayerBroker = collision.GetComponent<PlayerInputBroker>();
-            playerMovementScript = collision.GetComponent(playerScriptName) as MonoBehaviour;
+
+            // Strongly typed search for the PlayerMovement script
+            playerMovementScript = collision.GetComponent<PlayerMovement>();
 
             if (playerMovementScript == null)
             {
-                Debug.LogWarning($"[Ladder] Could not find movement script named '{playerScriptName}' on the player. Please verify spelling in the inspector.");
+                Debug.LogWarning($"[Ladder] Could not find 'PlayerMovement' component on {collision.gameObject.name}. Horizontal movement will not disable while climbing.");
             }
         }
     }

@@ -24,11 +24,11 @@ public class DoorInteract : MonoBehaviour, IInteractable
     [SerializeField] private string playerTag = "Player";
 
     [Header("Animation Settings")]
-    [Tooltip("The Animator component (either on this door, a child object, or the player).")]
+    [Tooltip("The Animator component.")]
     [SerializeField] private Animator doorAnimator;
     [Tooltip("The Trigger parameter name inside your Animator Controller.")]
     [SerializeField] private string animationTriggerName = "Open";
-    [Tooltip("How long to wait (in seconds) for the animation to play before teleporting or changing scenes.")]
+    [Tooltip("How long to wait (in seconds) before teleporting or changing scenes.")]
     [SerializeField] private float transitionDelay = 0.5f;
 
     private Transform playerInside;
@@ -63,10 +63,6 @@ public class DoorInteract : MonoBehaviour, IInteractable
         }
     }
 
-    // ==========================================
-    // FULFILLING THE INTERFACE CONTRACT
-    // ==========================================
-
     public void Interact()
     {
         if (isTransitioning) return;
@@ -78,7 +74,6 @@ public class DoorInteract : MonoBehaviour, IInteractable
     {
         isTransitioning = true;
 
-        // 1. Play the animation
         if (doorAnimator != null && !string.IsNullOrEmpty(animationTriggerName))
         {
             doorAnimator.SetTrigger(animationTriggerName);
@@ -89,10 +84,8 @@ public class DoorInteract : MonoBehaviour, IInteractable
             playerAnim.SetTrigger("EnterDoor");
         }
 
-        // 2. Wait for the designated delay
         yield return new WaitForSeconds(transitionDelay);
 
-        // 3. Perform the door action
         switch (doorType)
         {
             case DoorType.LocalTeleport:
@@ -117,7 +110,7 @@ public class DoorInteract : MonoBehaviour, IInteractable
         }
         else if (destination == null)
         {
-            Debug.LogWarning($"[Door] {gameObject.name} is set to LocalTeleport, but no destination Transform is assigned.");
+            Debug.LogWarning($"[Door] {gameObject.name} is set to LocalTeleport, but no destination is assigned.");
         }
     }
 
@@ -125,16 +118,18 @@ public class DoorInteract : MonoBehaviour, IInteractable
     {
         if (!string.IsNullOrEmpty(nextSceneName))
         {
-            // If the Upgrade Screen Manager is active in the scene, hand over control to it
-            if (UpgradeScreenManager.Instance != null)
+            if (UpgradeScreenManager.Instance != null && playerInside != null)
             {
-                Debug.Log($"[Door] Level exit triggered. Showing Upgrade Screen before loading: {nextSceneName}");
-                UpgradeScreenManager.Instance.ShowUpgradeScreen(nextSceneName);
+                Debug.Log($"[Door] Level exit triggered by {playerInside.name}. Passing reference to UpgradeScreenManager.");
+                UpgradeScreenManager.Instance.ShowUpgradeScreen(nextSceneName, playerInside.gameObject);
+            }
+            else if (playerInside == null)
+            {
+                Debug.LogWarning("[Door] Cannot exit; no player detected inside the door trigger.");
             }
             else
             {
-                // Fallback to direct scene loading if the Upgrade Screen Manager is missing
-                Debug.LogWarning($"[Door] UpgradeScreenManager.Instance is missing. Defaulting to direct load for: {nextSceneName}");
+                Debug.LogWarning($"[Door] UpgradeScreenManager is missing. Defaulting to direct load for: {nextSceneName}");
                 SceneManager.LoadScene(nextSceneName);
             }
         }
