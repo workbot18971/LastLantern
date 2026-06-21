@@ -176,14 +176,14 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: -0.37500003
-    width: 0
-    height: 0.75000006
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.1
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 2.8125
+  orthographic size: 3.375
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -208,7 +208,7 @@ Transform:
   m_GameObject: {fileID: 13493624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3.9299998, z: -10}
+  m_LocalPosition: {x: 0.006481409, y: -3.9299998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5763,7 +5763,7 @@ Transform:
   m_GameObject: {fileID: 407115631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3.9299998, z: -10}
+  m_LocalPosition: {x: 0.006481409, y: -3.9299998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6475,6 +6475,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af1d878a0f710d9459ba1c595d017357, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KevinListener
+  inputBroker: {fileID: 0}
   lightPhrase: let there be light
   globalLight: {fileID: 472347547}
   lightDuration: 5
@@ -6485,7 +6486,6 @@ MonoBehaviour:
   playerSprite: {fileID: 0}
   invisDuration: 5
   invisibleAlpha: 0.3
-  spellKey: 53
 --- !u!4 &1830770173
 Transform:
   m_ObjectHideFlags: 0
@@ -117248,8 +117248,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 6498875301519094131}
   bottomReleaseZone: {fileID: 551647675985913611}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!224 &21903656685016939
 RectTransform:
   m_ObjectHideFlags: 0
@@ -117682,8 +117680,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 6833564448185833917}
   bottomReleaseZone: {fileID: 234977372616478661}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!4 &366926913009427874
 Transform:
   m_ObjectHideFlags: 0
@@ -117982,8 +117978,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   inGameMenuPanel: {fileID: 1880384926556153926}
   playerTag: Player
-  playerEscapeAction: ESCAPE
-  uiEscapeAction: ESCAPE
 --- !u!1 &629257326134523371
 GameObject:
   m_ObjectHideFlags: 0
@@ -118239,8 +118233,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 6220843573827030579}
   bottomReleaseZone: {fileID: 847692959472080971}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!61 &911038000137590430
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -118303,8 +118295,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 6270469551810826976}
   bottomReleaseZone: {fileID: 761762347806344344}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!1 &996171504595891886
 GameObject:
   m_ObjectHideFlags: 0
@@ -118694,8 +118684,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 5582855524673888250}
   bottomReleaseZone: {fileID: 1219689903300151682}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!222 &1688879480491741390
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -119520,8 +119508,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 8609208812296015127}
   bottomReleaseZone: {fileID: 3093253627658410863}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!4 &3266929795226379861
 Transform:
   m_ObjectHideFlags: 0
@@ -188129,8 +188115,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 1407788006319158734}
   bottomReleaseZone: {fileID: 5628949501933839286}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!114 &5340151956126397037
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188147,8 +188131,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 1181286485636964222}
   bottomReleaseZone: {fileID: 5617037432270211334}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!4 &5381147915347363025
 Transform:
   m_ObjectHideFlags: 0
@@ -188607,8 +188589,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 660996854103818988}
   bottomReleaseZone: {fileID: 6105518967249949844}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!4 &6043988061606337973
 Transform:
   m_ObjectHideFlags: 0
@@ -189188,8 +189168,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 115931230348900802}
   bottomReleaseZone: {fileID: 6632855378222935994}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!61 &6632855378222935994
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -189271,8 +189249,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 515628640398715595}
   bottomReleaseZone: {fileID: 6534896233338518707}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!1 &6744555565248799598
 GameObject:
   m_ObjectHideFlags: 0
@@ -190444,8 +190420,6 @@ MonoBehaviour:
   topReleaseZone: {fileID: 2610766265190868799}
   bottomReleaseZone: {fileID: 8767437627316236615}
   playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!4 &9118899780457459512
 Transform:
   m_ObjectHideFlags: 0

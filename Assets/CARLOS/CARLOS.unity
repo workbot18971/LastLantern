@@ -6046,6 +6046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af1d878a0f710d9459ba1c595d017357, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KevinListener
+  inputBroker: {fileID: 0}
   lightPhrase: let there be light
   globalLight: {fileID: 472347547}
   lightDuration: 5
@@ -6056,7 +6057,6 @@ MonoBehaviour:
   playerSprite: {fileID: 0}
   invisDuration: 5
   invisibleAlpha: 0.3
-  spellKey: 53
 --- !u!4 &1830770173
 Transform:
   m_ObjectHideFlags: 0
@@ -163890,63 +163890,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 661c86c961217414d95343479556a168, type: 3}
---- !u!1001 &8980850491905849699
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -82
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -23
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7121572214137978538, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8914002199118784401, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
-      propertyPath: m_Name
-      value: WheelOfMisfortuneTrap
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9d0d749293d57b44f94e4a309f0b06a9, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -163971,7 +163914,6 @@ SceneRoots:
   - {fileID: 143774757}
   - {fileID: 1393746463214370262}
   - {fileID: 1956516820}
-  - {fileID: 8980850491905849699}
   - {fileID: 1520188748}
   - {fileID: 1830770173}
   - {fileID: 1370039348}

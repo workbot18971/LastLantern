@@ -4,74 +4,57 @@ using UnityEngine;
 public class PlayerAbility : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerInputBroker inputBroker;
-    [SerializeField] private Animator animator; // Can be on this object or a child
+    [SerializeField] protected PlayerInputBroker inputBroker;
+    [SerializeField] protected Animator animator;
 
     [Header("Ability Settings")]
-    [SerializeField] private float cooldownTime = 2f;
+    [SerializeField] protected float cooldownTime = 2f;
+    [SerializeField] protected string animationTriggerName = "Ability";
 
-    private bool isCooldown = false;
+    protected bool isCooldown = false;
 
-    // ==========================================
-    // SUBSCRIPTION
-    // ==========================================
-
-    private void OnEnable()
+    // Made virtual so child classes can extend subscription logic if needed
+    protected virtual void OnEnable()
     {
         if (inputBroker != null)
         {
-            // Subscribe to the Ability Pressed event
             inputBroker.OnAbilityPressed += ActivateAbility;
         }
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         if (inputBroker != null)
         {
-            // Unsubscribe to prevent memory leaks
             inputBroker.OnAbilityPressed -= ActivateAbility;
         }
     }
 
-    // ==========================================
-    // ABILITY LOGIC
-    // ==========================================
-
-    private void ActivateAbility()
+    protected virtual void ActivateAbility()
     {
-        // If the ability is currently recharging, do nothing
         if (isCooldown) return;
 
-        // 1. Trigger the animation
-        if (animator != null)
+        // Trigger animation if specified
+        if (animator != null && !string.IsNullOrEmpty(animationTriggerName))
         {
-            // Sets off the "Ability" trigger in your Animator Controller
-            animator.SetTrigger("Ability");
+            animator.SetTrigger(animationTriggerName);
         }
 
-        // 2. Perform the actual gameplay effect
-        // (E.g., Spawn a projectile, trigger a dash, deal damage, etc.)
         PerformAbilityEffect();
 
-        // 3. Start the cooldown timer
         StartCoroutine(CooldownRoutine());
     }
 
-    private void PerformAbilityEffect()
+    // This is what child classes will override
+    protected virtual void PerformAbilityEffect()
     {
-        // You can replace this print statement with your actual ability code later
-        Debug.Log("Ability activated! Running gameplay code...");
+        Debug.Log("Base ability effect executed.");
     }
 
-    // Cooldown timer using a Coroutine
-    private IEnumerator CooldownRoutine()
+    protected virtual IEnumerator CooldownRoutine()
     {
         isCooldown = true;
-
-        // Pause this function and wait for 'cooldownTime' seconds before continuing
         yield return new WaitForSeconds(cooldownTime);
-
         isCooldown = false;
     }
 }

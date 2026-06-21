@@ -264,12 +264,12 @@ GameObject:
   - component: {fileID: 8395000538308102779}
   - component: {fileID: 5176136263714026127}
   m_Layer: 8
-  m_Name: glow
+  m_Name: TorchLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8395000538308102779
 Transform:
   m_ObjectHideFlags: 0
@@ -279,7 +279,7 @@ Transform:
   m_GameObject: {fileID: 1896670562495637186}
   serializedVersion: 2
   m_LocalRotation: {x: 1, y: 0, z: 0, w: 0}
-  m_LocalPosition: {x: 0.041, y: 1.258, z: 0}
+  m_LocalPosition: {x: 0.292, y: 0.511, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -300,12 +300,12 @@ MonoBehaviour:
   m_ComponentVersion: 2
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.551
+  m_FalloffIntensity: 0.308
   m_Color: {r: 1, g: 0.3254902, b: 0, a: 1}
-  m_Intensity: 65.55
+  m_Intensity: 5
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 253b2d70
+  m_ApplyToSortingLayers: 0000000015e4647119435d7f253b2d70f5884b52
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -326,7 +326,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 0
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 2.73
+  m_PointLightOuterRadius: 6.53
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -532,8 +532,15 @@ GameObject:
   - component: {fileID: 1383306741549765214}
   - component: {fileID: 167935671445859274}
   - component: {fileID: 8783745090701964319}
-  - component: {fileID: 1092142627220291642}
   - component: {fileID: 1415581693138147755}
+  - component: {fileID: 5917653908735041120}
+  - component: {fileID: 6482531518778605091}
+  - component: {fileID: 2987307925144710763}
+  - component: {fileID: 4029457330419396332}
+  - component: {fileID: 1092142627220291642}
+  - component: {fileID: 8291159694134291820}
+  - component: {fileID: 6051126358703945025}
+  - component: {fileID: 2197839895147546444}
   m_Layer: 8
   m_Name: NewGodPlayer
   m_TagString: Player
@@ -561,6 +568,7 @@ Transform:
   - {fileID: 8872258779455004720}
   - {fileID: 7594586715057342525}
   - {fileID: 1408310922776478228}
+  - {fileID: 7759233779294856669}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1398346109979022021
@@ -667,10 +675,6 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
-    m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
@@ -863,6 +867,54 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: ef1f72ca-4312-47ac-a37e-87b147749cc2
     m_ActionName: 'Player/Execute[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnCastInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 22f99d65-4961-457a-9612-275b1f0f4026
+    m_ActionName: 'Player/Cast[/Keyboard/leftAlt]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnPushInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c644f920-931b-4f59-9f58-0db78590c23b
+    m_ActionName: 'Player/Push[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3663185115590580635}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnGrabInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 2e56dc25-c303-4779-bcf3-542d8980c025
+    m_ActionName: 'Player/Grab[/Mouse/rightButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -1014,6 +1066,105 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   inputBroker: {fileID: 3663185115590580635}
   playerCapsuleCollider: {fileID: 8274996691560897088}
+--- !u!114 &1415581693138147755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c77be8eb01307394caa61b332bc60c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  inputBroker: {fileID: 3663185115590580635}
+--- !u!114 &5917653908735041120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f4ea027017c7748a1d1760fd448d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  inputBroker: {fileID: 3663185115590580635}
+  maxHealth: 100
+--- !u!114 &6482531518778605091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306b7ef87794662439eee3cbbf04e46f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerHealth: {fileID: 5917653908735041120}
+  virtualCamera: {fileID: 0}
+  headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
+  bodyPrefab: {fileID: 7677950684268772606, guid: 49f463216bf91c04abaa042222efe246, type: 3}
+  headSpawnPoint: {fileID: 5364718935867429631}
+  bodySpawnPoint: {fileID: 5364718935867429631}
+  explosionForce: 100
+  explosionRadius: 5
+  torqueAmount: 0
+  bloodParticlePrefab: {fileID: 0}
+  scriptsToDisable:
+  - {fileID: 3663185115590580635}
+  collidersToDisable: []
+  spritesToHide:
+  - {fileID: 1398346109979022021}
+  - {fileID: 668555271402322285}
+--- !u!114 &2987307925144710763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af1d878a0f710d9459ba1c595d017357, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KevinListener
+  inputBroker: {fileID: 3663185115590580635}
+  lightPhrase: let there be light
+  globalLight: {fileID: 0}
+  lightDuration: 5
+  spawnPhrase: arise kevin
+  prefabToSpawn: {fileID: 0}
+  spawnLocation: {fileID: 0}
+  invisPhrase: vanish
+  playerSprite: {fileID: 1398346109979022021}
+  invisDuration: 5
+  invisibleAlpha: 0.3
+--- !u!114 &4029457330419396332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe7313dc14c9a7d4e9e6ce7c47c8dbf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  inputBroker: {fileID: 3663185115590580635}
+  animator: {fileID: 1092862420482485291}
+  interactionTrigger: {fileID: 8822508474836508522}
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  grabPoint: {fileID: 7759233779294856669}
+  teleportToGrabPoint: 1
+  pushForce: 20
 --- !u!114 &1092142627220291642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1029,7 +1180,8 @@ MonoBehaviour:
   inputBroker: {fileID: 3663185115590580635}
   animator: {fileID: 1092862420482485291}
   cooldownTime: 2
---- !u!114 &1415581693138147755
+  animationTriggerName: Ability
+--- !u!114 &8291159694134291820
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1038,10 +1190,49 @@ MonoBehaviour:
   m_GameObject: {fileID: 6193396598190581534}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c77be8eb01307394caa61b332bc60c63, type: 3}
+  m_Script: {fileID: 11500000, guid: 62fd4c148eb500e428cea8c89848362d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  inputBroker: {fileID: 3663185115590580635}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  inputBroker: {fileID: 0}
+  animator: {fileID: 0}
+  cooldownTime: 2
+  animationTriggerName: Ability
+  attackCollider: {fileID: 0}
+  colliderActiveDuration: 0.2
+--- !u!114 &6051126358703945025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1df87ddecf78d134eacac5c75cc01f77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrapReveal
+  inputBroker: {fileID: 0}
+  animator: {fileID: 0}
+  cooldownTime: 2
+  animationTriggerName: Ability
+--- !u!114 &2197839895147546444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bedef01ba230a864e98593beb3b66fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorchController
+  inputBroker: {fileID: 0}
+  animator: {fileID: 0}
+  cooldownTime: 2
+  animationTriggerName: Ability
+  torchObject: {fileID: 0}
+  startActive: 0
 --- !u!1 &7321894448447571011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1069,6 +1260,37 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 0.17799, y: 0.17799, z: 0.17799}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5364718935867429631}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8344082649424279280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7759233779294856669}
+  m_Layer: 8
+  m_Name: GrabPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7759233779294856669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8344082649424279280}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.58, y: 0.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5364718935867429631}

@@ -80,14 +80,16 @@ public class NewVoiceChatPhysicsHead : MonoBehaviour
         angularVelocity += acceleration * Time.fixedDeltaTime;
         currentAngle += angularVelocity * Time.fixedDeltaTime;
 
-        // 6. Apply the calculated angle to the Rigidbody (adding it to the initial resting rotation)
-        headRb.MoveRotation(initialRotation + currentAngle);
+        // <-- NEW: Detect the scale direction. Returns 1f when facing right, -1f when facing left.
+        float scaleSign = Mathf.Sign(transform.lossyScale.x);
+
+        // 6. Apply the calculated angle to the Rigidbody (adjusted for current scale direction)
+        headRb.MoveRotation(initialRotation + (currentAngle * scaleSign));
     }
 
     void LateUpdate()
     {
-        // 7. The ultimate override: Force the head to stay perfectly locked 
-        // to its starting coordinates on the body right before the frame renders.
+        // 7. Force the head to stay perfectly locked to its starting coordinates
         transform.localPosition = lockedLocalPosition;
     }
 }

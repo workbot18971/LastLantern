@@ -9,6 +9,8 @@ public class PlayerInputBroker : MonoBehaviour
     // ==========================================
     public Vector2 MoveInput { get; private set; }
     public bool IsJumpHeld { get; private set; }
+    public bool IsCastHeld { get; private set; }
+    public bool IsGrabHeld { get; private set; } // <-- NEW: Track grab state
 
     // ==========================================
     // EVENTS (One-Shot Notifications)
@@ -20,7 +22,12 @@ public class PlayerInputBroker : MonoBehaviour
     public event Action OnHitPressed;
     public event Action OnEmotePressed;
     public event Action OnExecutePressed;
-    public event Action OnEscapePressed; // <-- NEW: Added for menu toggle
+    public event Action OnEscapePressed;
+    public event Action OnCastPressed;
+    public event Action OnCastReleased;
+    public event Action OnPushPressed;    // <-- NEW: Push event
+    public event Action OnGrabPressed;    // <-- NEW: Grab pressed event
+    public event Action OnGrabReleased;   // <-- NEW: Grab released event
 
     // ==========================================
     // UNITY EVENT RECEIVERS
@@ -85,12 +92,49 @@ public class PlayerInputBroker : MonoBehaviour
         }
     }
 
-    // <-- NEW: Link this to your "Escape" action in both Action Maps within the PlayerInput component
     public void OnEscapeInput(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
             OnEscapePressed?.Invoke();
+        }
+    }
+
+    public void OnCastInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            IsCastHeld = true;
+            OnCastPressed?.Invoke();
+        }
+        else if (context.canceled)
+        {
+            IsCastHeld = false;
+            OnCastReleased?.Invoke();
+        }
+    }
+
+    // <-- NEW: Link to your "Push" action
+    public void OnPushInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnPushPressed?.Invoke();
+        }
+    }
+
+    // <-- NEW: Link to your "Grab" action (handles hold & release)
+    public void OnGrabInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            IsGrabHeld = true;
+            OnGrabPressed?.Invoke();
+        }
+        else if (context.canceled)
+        {
+            IsGrabHeld = false;
+            OnGrabReleased?.Invoke();
         }
     }
 }
