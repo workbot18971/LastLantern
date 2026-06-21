@@ -11,7 +11,6 @@ public class PlayerAttackAbility : PlayerAbility
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private float baseDamage = 10f;
 
-    // Any hit or health system can read this property to apply the correct damage
     public float CurrentDamage
     {
         get
@@ -56,16 +55,19 @@ public class PlayerAttackAbility : PlayerAbility
         attackCollider.enabled = false;
     }
 
-    // Handles dealing damage directly from this script
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Only register hits if the attack collider is currently active
+        if (!enabled) return;
+
         if (attackCollider != null && attackCollider.enabled)
         {
-            EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
-            if (enemy != null)
+            // Query for any component implementing the IDamageable interface on the target
+            IDamageable damageable = collision.GetComponent<IDamageable>();
+
+            if (damageable != null)
             {
-                enemy.TakeDamage(CurrentDamage);
+                // Pass 'this' as the MonoBehaviour source
+                damageable.TakeDamage(CurrentDamage, this);
             }
         }
     }

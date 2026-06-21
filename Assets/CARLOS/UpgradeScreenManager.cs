@@ -1,10 +1,30 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Collections.Generic;
 
 public class UpgradeScreenManager : MonoBehaviour
 {
     public static UpgradeScreenManager Instance { get; private set; }
+
+    [System.Serializable]
+    private class UpgradeDefinition
+    {
+        public string displayName;
+        public PlayerClass restrictedClass;
+        // Determines if the upgrade can be offered (e.g. returns false if a one-time spell is already unlocked)
+        public System.Func<PlayerInventory, bool> isEligible;
+        // Logic to apply the upgrade
+        public System.Action<PlayerInventory> applyUpgrade;
+
+        public UpgradeDefinition(string name, PlayerClass pClass, System.Func<PlayerInventory, bool> eligibilityCheck, System.Action<PlayerInventory> applicationEffect)
+        {
+            displayName = name;
+            restrictedClass = pClass;
+            isEligible = eligibilityCheck;
+            applyUpgrade = applicationEffect;
+        }
+    }
 
     [Header("UI References")]
     [SerializeField] private GameObject upgradePanel;
@@ -18,11 +38,17 @@ public class UpgradeScreenManager : MonoBehaviour
     private GameObject activePlayer;
     private PlayerInventory activeInventory;
 
+    // Stores all upgrades available in the game
+    private List<UpgradeDefinition> masterUpgradePool;
+    // Stores the active 3 options displayed on the current screen
+    private List<UpgradeDefinition> currentlyDisplayedOptions = new List<UpgradeDefinition>();
+
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            InitializeMasterUpgradePool();
         }
         else
         {
@@ -38,6 +64,68 @@ public class UpgradeScreenManager : MonoBehaviour
         }
     }
 
+    private void InitializeMasterUpgradePool()
+    {
+        masterUpgradePool = new List<UpgradeDefinition>
+        {
+            // --- FIGHTER UPGRADES ---
+            new UpgradeDefinition("Extended Torch Light", PlayerClass.Player1_Fighter,
+                inv => !inv.HasExtendedTorch,
+                inv => inv.HasExtendedTorch = true),
+
+            new UpgradeDefinition("Attack Damage (+50%)", PlayerClass.Player1_Fighter,
+                inv => true, // Infinite upgrade
+                inv => inv.DamageMultiplier += 0.5f),
+
+            new UpgradeDefinition("Max Health (+25)", PlayerClass.Player1_Fighter,
+                inv => true,
+                inv => inv.MaxHealthBonus += 25f),
+
+            // --- WIZARD UPGRADES ---
+            new UpgradeDefinition("Unlock: Light Spell", PlayerClass.Player2_Wizard,
+                inv => !inv.HasLightCommand,
+                inv => inv.HasLightCommand = true),
+
+            new UpgradeDefinition("Unlock: Spawn Spell", PlayerClass.Player2_Wizard,
+                inv => !inv.HasSpawnCommand,
+                inv => inv.HasSpawnCommand = true),
+
+            new UpgradeDefinition("Unlock: Invisibility", PlayerClass.Player2_Wizard,
+                inv => !inv.HasInvisCommand,
+                inv => inv.HasInvisCommand = true),
+
+            new UpgradeDefinition("Unlock: Shrink Spell", PlayerClass.Player2_Wizard,
+                inv => !inv.HasShrinkCommand,
+                inv => inv.HasShrinkCommand = true), // New Shrink spell upgrade
+
+            // --- ROGUE UPGRADES ---
+            new UpgradeDefinition("Unlock: Smoke Bomb", PlayerClass.Player3_Rogue,
+                inv => !inv.HasSmokeBomb,
+                inv => inv.HasSmokeBomb = true),
+
+            new UpgradeDefinition("Movement Speed (+15%)", PlayerClass.Player3_Rogue,
+                inv => true,
+                inv => inv.MovementSpeedMultiplier += 0.15f),
+
+            new UpgradeDefinition("Critical Strike (+10%)", PlayerClass.Player3_Rogue,
+                inv => true,
+                inv => inv.CriticalStrikeChance += 0.10f),
+
+            // --- CLERIC UPGRADES ---
+            new UpgradeDefinition("Unlock: Healing Touch", PlayerClass.Player4_Cleric,
+                inv => !inv.HasHealingTouch,
+                inv => inv.HasHealingTouch = true),
+
+            new UpgradeDefinition("Defense Multiplier (+20%)", PlayerClass.Player4_Cleric,
+                inv => true,
+                inv => inv.DefenseMultiplier += 0.20f),
+
+            new UpgradeDefinition("Holy Aura Range (+2m)", PlayerClass.Player4_Cleric,
+                inv => true,
+                inv => inv.AuraRange += 2.0f)
+        };
+    }
+
     public void ShowUpgradeScreen(string nextScene, GameObject player)
     {
         sceneToLoad = nextScene;
@@ -45,7 +133,7 @@ public class UpgradeScreenManager : MonoBehaviour
 
         if (TryGetActivePlayerInventory(out activeInventory))
         {
-            UpdateUpgradeUI(activeInventory.PlayerClass);
+            GenerateRandomUpgrades(activeInventory);
         }
 
         if (upgradePanel != null)
@@ -56,115 +144,86 @@ public class UpgradeScreenManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    private void UpdateUpgradeUI(PlayerClass playerClass)
+    private void GenerateRandomUpgrades(PlayerInventory inventory)
     {
-        if (option1Text == null || option2Text == null || option3Text == null) return;
-
-        switch (playerClass)
+        // 1. Find all upgrades matching this player class that aren't unlocked yet
+        List<UpgradeDefinition> eligibleUpgrades = new List<UpgradeDefinition>();
+        foreach (var upgrade in masterUpgradePool)
         {
-            case PlayerClass.Player1_Fighter:
-                option1Text.text = "Extended Torch Light";
-                option2Text.text = "Attack Damage (+50%)";
-                option3Text.text = "Max Health (+25)";
-                break;
+            if (upgrade.restrictedClass == inventory.PlayerClass && upgrade.isEligible(inventory))
+            {
+                eligibleUpgrades.Add(upgrade);
+            }
+        }
 
-            case PlayerClass.Player2_Wizard:
-                option1Text.text = "Unlock: Light Spell";
-                option2Text.text = "Unlock: Spawn Spell";
-                option3Text.text = "Unlock: Invisibility";
-                break;
+        // 2. Shuffle the eligible list
+        ShuffleList(eligibleUpgrades);
 
-            case PlayerClass.Player3_Rogue:
-                option1Text.text = "Unlock: Smoke Bomb";
-                option2Text.text = "Movement Speed (+15%)";
-                option3Text.text = "Critical Strike (+10%)";
-                break;
+        // 3. Take up to 3 random upgrades
+        currentlyDisplayedOptions.Clear();
+        int countToTake = Mathf.Min(3, eligibleUpgrades.Count);
+        for (int i = 0; i < countToTake; i++)
+        {
+            currentlyDisplayedOptions.Add(eligibleUpgrades[i]);
+        }
 
-            case PlayerClass.Player4_Cleric:
-                option1Text.text = "Unlock: Healing Touch";
-                option2Text.text = "Defense Multiplier (+20%)";
-                option3Text.text = "Holy Aura Range (+2m)";
-                break;
+        // 4. Update UI Text components
+        UpdateUIElements();
+    }
+
+    private void UpdateUIElements()
+    {
+        // Hide option texts initially in case there are fewer than 3 options left
+        option1Text.text = "---";
+        option2Text.text = "---";
+        option3Text.text = "---";
+
+        if (currentlyDisplayedOptions.Count > 0 && option1Text != null)
+            option1Text.text = currentlyDisplayedOptions[0].displayName;
+
+        if (currentlyDisplayedOptions.Count > 1 && option2Text != null)
+            option2Text.text = currentlyDisplayedOptions[1].displayName;
+
+        if (currentlyDisplayedOptions.Count > 2 && option3Text != null)
+            option3Text.text = currentlyDisplayedOptions[2].displayName;
+    }
+
+    // Helper method to shuffle lists using Fisher-Yates algorithm
+    private void ShuffleList<T>(List<T> list)
+    {
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = Random.Range(0, n + 1);
+            T value = list[k];
+            list[k] = list[n];
+            list[n] = value;
         }
     }
 
     public void SelectUpgradeOption1()
     {
-        if (activeInventory != null)
-        {
-            switch (activeInventory.PlayerClass)
-            {
-                case PlayerClass.Player1_Fighter:
-                    activeInventory.HasExtendedTorch = true;
-                    Debug.Log("Fighter upgrade: Extended Torch");
-                    break;
-                case PlayerClass.Player2_Wizard:
-                    activeInventory.HasLightCommand = true;
-                    Debug.Log("Wizard upgrade: Light Command");
-                    break;
-                case PlayerClass.Player3_Rogue:
-                    activeInventory.HasSmokeBomb = true;
-                    Debug.Log("Rogue upgrade: Smoke Bomb");
-                    break;
-                case PlayerClass.Player4_Cleric:
-                    activeInventory.HasHealingTouch = true;
-                    Debug.Log("Cleric upgrade: Healing Touch");
-                    break;
-            }
-        }
-        FinishUpgrade();
+        ApplyOption(0);
     }
 
     public void SelectUpgradeOption2()
     {
-        if (activeInventory != null)
-        {
-            switch (activeInventory.PlayerClass)
-            {
-                case PlayerClass.Player1_Fighter:
-                    activeInventory.DamageMultiplier += 0.5f;
-                    Debug.Log($"Fighter upgrade: Damage Multiplier is now {activeInventory.DamageMultiplier}");
-                    break;
-                case PlayerClass.Player2_Wizard:
-                    activeInventory.HasSpawnCommand = true;
-                    Debug.Log("Wizard upgrade: Spawn Command");
-                    break;
-                case PlayerClass.Player3_Rogue:
-                    activeInventory.MovementSpeedMultiplier += 0.15f;
-                    Debug.Log($"Rogue upgrade: Movement Speed Multiplier is now {activeInventory.MovementSpeedMultiplier}");
-                    break;
-                case PlayerClass.Player4_Cleric:
-                    activeInventory.DefenseMultiplier += 0.20f;
-                    Debug.Log($"Cleric upgrade: Defense Multiplier is now {activeInventory.DefenseMultiplier}");
-                    break;
-            }
-        }
-        FinishUpgrade();
+        ApplyOption(1);
     }
 
     public void SelectUpgradeOption3()
     {
-        if (activeInventory != null)
+        ApplyOption(2);
+    }
+
+    private void ApplyOption(int index)
+    {
+        if (activeInventory != null && index < currentlyDisplayedOptions.Count)
         {
-            switch (activeInventory.PlayerClass)
-            {
-                case PlayerClass.Player1_Fighter:
-                    activeInventory.MaxHealthBonus += 25f;
-                    Debug.Log($"Fighter upgrade: Max Health Bonus is now {activeInventory.MaxHealthBonus}");
-                    break;
-                case PlayerClass.Player2_Wizard:
-                    activeInventory.HasInvisCommand = true;
-                    Debug.Log("Wizard upgrade: Invisibility Command");
-                    break;
-                case PlayerClass.Player3_Rogue:
-                    activeInventory.CriticalStrikeChance += 0.10f;
-                    Debug.Log($"Rogue upgrade: Critical Strike Chance is now {activeInventory.CriticalStrikeChance}");
-                    break;
-                case PlayerClass.Player4_Cleric:
-                    activeInventory.AuraRange += 2.0f;
-                    Debug.Log($"Cleric upgrade: Aura Range is now {activeInventory.AuraRange}");
-                    break;
-            }
+            UpgradeDefinition selectedUpgrade = currentlyDisplayedOptions[index];
+            selectedUpgrade.applyUpgrade(activeInventory);
+            Debug.Log($"Applied Roguelike Upgrade: {selectedUpgrade.displayName}");
         }
         FinishUpgrade();
     }

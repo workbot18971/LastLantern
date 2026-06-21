@@ -27,11 +27,22 @@ public class VoiceSpells : MonoBehaviour
     [SerializeField] private float invisDuration = 5f;
     [SerializeField][Range(0f, 1f)] private float invisibleAlpha = 0.3f;
 
+    [Header("Spell 4: Shrink")]
+    [SerializeField] private string shrinkPhrase = "shrink";
+    [SerializeField] private Transform playerTransform;
+    [SerializeField] private float shrinkDuration = 5f;
+    [SerializeField] private Vector3 targetShrinkScale = new Vector3(0.5f, 0.5f, 1f);
+
     private KeywordRecognizer keywordRecognizer;
     private Coroutine lightCoroutine;
     private Coroutine invisCoroutine;
+    private Coroutine shrinkCoroutine;
     private Dictionary<string, System.Action> spellDictionary;
     private bool isListeningForSpells = false;
+
+    // Variables for Animator Scale Override
+    private bool isShrunk = false;
+    private Vector3 originalScale;
 
     private void OnEnable()
     {
@@ -66,6 +77,14 @@ public class VoiceSpells : MonoBehaviour
             }
         }
 
+        if (playerTransform == null)
+        {
+            playerTransform = transform;
+        }
+
+        // Cache the original un-shrunk scale
+        originalScale = playerTransform.localScale;
+
         EnsureInventoryReference();
         FindSceneSpecificReferences();
         InitializeSpellDictionary();
@@ -92,7 +111,6 @@ public class VoiceSpells : MonoBehaviour
 
     private void FindSceneSpecificReferences()
     {
-        // Finds active Light2D components to avoid deprecation warnings
         Light2D[] lightsInScene = FindObjectsByType<Light2D>(FindObjectsInactive.Exclude);
 
         foreach (Light2D light in lightsInScene)
@@ -139,11 +157,16 @@ public class VoiceSpells : MonoBehaviour
                 activeKeywords.Add(invisPhrase);
                 spellDictionary.Add(invisPhrase, TriggerInvisibility);
             }
+
+            if (playerInventory.HasShrinkCommand)
+            {
+                activeKeywords.Add(shrinkPhrase);
+                spellDictionary.Add(shrinkPhrase, TriggerShrink);
+            }
         }
         else
         {
-            // Logs the path to the problematic object and allows you to click it to highlight it
-            Debug.LogError($"[VoiceSpells] PlayerInventory component is missing on GameObject: '{gameObject.name}'! (Path: {GetGameObjectPath(gameObject)})", this);
+            Debug.LogError($"[VoiceSpells] PlayerInventory component is missing on GameObject: '{gameObject.name}'!", this);
             return;
         }
 
@@ -237,6 +260,41 @@ public class VoiceSpells : MonoBehaviour
         playerSprite.color = originalColor;
     }
 
+    private void TriggerShrink()
+    {
+        if (playerTransform != null)
+        {
+            if (shrinkCoroutine != null) StopCoroutine(shrinkCoroutine);
+            shrinkCoroutine = StartCoroutine(ShrinkRoutine());
+        }
+    }
+
+    private IEnumerator ShrinkRoutine()
+    {
+        isShrunk = true;
+        yield return new WaitForSeconds(shrinkDuration);
+        isShrunk = false;
+
+        // Restore the original un-shrunk scale magnitude, but preserve current direction
+        float currentDirection = Mathf.Sign(playerTransform.localScale.x);
+        playerTransform.localScale = new Vector3(originalScale.x * currentDirection, originalScale.y, originalScale.z);
+    }
+
+    private void LateUpdate()
+    {
+        if (isShrunk && playerTransform != null)
+        {
+            // Maintain the player's current facing direction (positive or negative sign of X scale)
+            float currentDirection = Mathf.Sign(playerTransform.localScale.x);
+
+            playerTransform.localScale = new Vector3(
+                targetShrinkScale.x * currentDirection,
+                targetShrinkScale.y,
+                targetShrinkScale.z
+            );
+        }
+    }
+
     void OnDestroy()
     {
         if (keywordRecognizer != null)
@@ -245,17 +303,5 @@ public class VoiceSpells : MonoBehaviour
             keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
             keywordRecognizer.Dispose();
         }
-    }
-
-    // Diagnostic helper to print the exact object path in your hierarchy
-    private string GetGameObjectPath(GameObject obj)
-    {
-        string path = obj.name;
-        while (obj.transform.parent != null)
-        {
-            obj = obj.transform.parent.gameObject;
-            path = obj.name + "/" + path;
-        }
-        return path;
     }
 }

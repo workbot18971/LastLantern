@@ -19,10 +19,12 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private bool hasLightCommand = false;
     [SerializeField] private bool hasSpawnCommand = false;
     [SerializeField] private bool hasInvisCommand = false;
+    [SerializeField] private bool hasShrinkCommand = false; // Added private field
 
     public bool HasLightCommand { get => hasLightCommand; set => hasLightCommand = value; }
     public bool HasSpawnCommand { get => hasSpawnCommand; set => hasSpawnCommand = value; }
     public bool HasInvisCommand { get => hasInvisCommand; set => hasInvisCommand = value; }
+    public bool HasShrinkCommand { get => hasShrinkCommand; set => hasShrinkCommand = value; } // Added public property
 
     [Header("Player 3: Rogue Upgrades")]
     [SerializeField] private bool hasSmokeBomb = false;
@@ -65,6 +67,7 @@ public class PlayerInventory : MonoBehaviour
         hasLightCommand = false;
         hasSpawnCommand = false;
         hasInvisCommand = false;
+        hasShrinkCommand = false; // Added reset
 
         // Rogue
         hasSmokeBomb = false;

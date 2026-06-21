@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [Header("Health Settings")]
     [SerializeField] private float maxHealth = 50f;
@@ -11,10 +11,18 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(float damageAmount)
+    // Implementing the interface method
+    public void TakeDamage(float damageAmount, MonoBehaviour source)
     {
+        // Safety check: If the source is null or its script is disabled, reject the damage
+        if (source == null || !source.enabled)
+        {
+            Debug.LogWarning($"{gameObject.name} ignored damage because the source script is disabled or missing.");
+            return;
+        }
+
         currentHealth -= damageAmount;
-        Debug.Log($"{gameObject.name} took {damageAmount} damage. Current Health: {currentHealth}");
+        Debug.Log($"{gameObject.name} took {damageAmount} damage from {source.gameObject.name}. Current Health: {currentHealth}");
 
         if (currentHealth <= 0f)
         {
