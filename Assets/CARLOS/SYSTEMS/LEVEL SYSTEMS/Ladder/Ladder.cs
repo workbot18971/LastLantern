@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider2D))]
@@ -13,7 +14,11 @@ public class Ladder : MonoBehaviour, IInteractable
     private bool isPlayerInZone = false;
     private bool isClimbing = false;
     private Rigidbody2D playerRb;
-    private Collider2D playerCollider;
+
+    // Store all colliders (including child colliders) and their original trigger states
+    private List<Collider2D> playerColliders = new List<Collider2D>();
+    private List<bool> originalTriggerStates = new List<bool>();
+
     private float defaultGravity;
 
     // Direct, strongly typed reference to PlayerMovement
@@ -85,9 +90,13 @@ public class Ladder : MonoBehaviour, IInteractable
             playerRb.transform.position.z
         );
 
-        if (playerCollider != null)
+        // Disable physical collisions for all collected player colliders
+        for (int i = 0; i < playerColliders.Count; i++)
         {
-            playerCollider.isTrigger = true;
+            if (playerColliders[i] != null)
+            {
+                playerColliders[i].isTrigger = true;
+            }
         }
 
         // Disable standard horizontal player movement
@@ -112,9 +121,11 @@ public class Ladder : MonoBehaviour, IInteractable
 
     private bool IsPlayerInSafeZone()
     {
-        if (playerCollider == null) return false;
+        if (playerColliders == null || playerColliders.Count == 0 || playerColliders[0] == null)
+            return false;
 
-        Vector2 playerPoint = playerCollider.bounds.center;
+        // Uses the primary collider's bounds for the safety check
+        Vector2 playerPoint = playerColliders[0].bounds.center;
 
         bool inTop = topReleaseZone != null && topReleaseZone.OverlapPoint(playerPoint);
         bool inBottom = bottomReleaseZone != null && bottomReleaseZone.OverlapPoint(playerPoint);
@@ -129,9 +140,13 @@ public class Ladder : MonoBehaviour, IInteractable
             playerRb.gravityScale = defaultGravity;
         }
 
-        if (playerCollider != null)
+        // Restore original trigger states for all player colliders
+        for (int i = 0; i < playerColliders.Count; i++)
         {
-            playerCollider.isTrigger = false;
+            if (playerColliders[i] != null && i < originalTriggerStates.Count)
+            {
+                playerColliders[i].isTrigger = originalTriggerStates[i];
+            }
         }
 
         // Re-enable horizontal player movement
@@ -151,13 +166,19 @@ public class Ladder : MonoBehaviour, IInteractable
         {
             isPlayerInZone = true;
             playerRb = collision.GetComponent<Rigidbody2D>();
-            playerCollider = collision.GetComponent<Collider2D>();
             playerAnimator = collision.GetComponentInChildren<Animator>();
-
             currentPlayerBroker = collision.GetComponent<PlayerInputBroker>();
-
-            // Strongly typed search for the PlayerMovement script
             playerMovementScript = collision.GetComponent<PlayerMovement>();
+
+            // Find all colliders on the player object AND its children
+            playerColliders.Clear();
+            originalTriggerStates.Clear();
+            collision.GetComponentsInChildren<Collider2D>(includeInactive: true, playerColliders);
+
+            foreach (var col in playerColliders)
+            {
+                originalTriggerStates.Add(col.isTrigger);
+            }
 
             if (playerMovementScript == null)
             {
@@ -179,7 +200,8 @@ public class Ladder : MonoBehaviour, IInteractable
             }
 
             playerRb = null;
-            playerCollider = null;
+            playerColliders.Clear();
+            originalTriggerStates.Clear();
             playerAnimator = null;
             currentPlayerBroker = null;
             playerMovementScript = null;

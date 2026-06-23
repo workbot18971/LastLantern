@@ -193,7 +193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2097462429365244146}
   m_Layer: 0
-  m_Name: TeleportingDoors
+  m_Name: TeleportingDoors_UPDATED
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

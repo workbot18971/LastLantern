@@ -206,9 +206,6 @@ MonoBehaviour:
   climbSpeed: 5
   topReleaseZone: {fileID: 1181550589367005812}
   bottomReleaseZone: {fileID: 5616773804778464268}
-  playerScriptName: PlayerController2D
-  interactActionName: Interact
-  moveActionName: Move
 --- !u!61 &4761620454061391191
 BoxCollider2D:
   m_ObjectHideFlags: 0

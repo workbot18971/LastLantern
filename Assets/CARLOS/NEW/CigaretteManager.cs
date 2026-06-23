@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement; // Required for detecting level changes
 
 public class CigaretteManager : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class CigaretteManager : MonoBehaviour
     [SerializeField] private PlayerInputBroker inputBroker;
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private GameObject lightObject;
+
+    [Tooltip("This reference will be automatically searched for and reassigned using the tag 'CigaretteUI' when a level loads.")]
     [SerializeField] private Image cigaretteUI;
 
     [Header("Smoke Settings")]
@@ -33,6 +36,18 @@ public class CigaretteManager : MonoBehaviour
     private Light2D cigaretteLight;
     private float currentCigaretteTime;
     private bool isSmokingActive;
+
+    private void OnEnable()
+    {
+        // Subscribe to Unity's scene loaded event
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        // Unsubscribe to clean up memory
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
 
     private void Start()
     {
@@ -60,6 +75,9 @@ public class CigaretteManager : MonoBehaviour
         {
             Debug.LogError("CigaretteManager: PlayerInputBroker reference is missing.");
         }
+
+        // Perform the initial search at startup
+        FindCigaretteUI();
     }
 
     private void OnDestroy()
@@ -69,6 +87,30 @@ public class CigaretteManager : MonoBehaviour
         {
             inputBroker.OnSmokePressed -= StartSmoking;
             inputBroker.OnSmokeReleased -= StopSmoking;
+        }
+    }
+
+    // Corrected the second parameter type to LoadSceneMode
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Re-find the UI whenever a new level/scene finishes loading
+        FindCigaretteUI();
+    }
+
+    private void FindCigaretteUI()
+    {
+        GameObject uiObj = GameObject.FindWithTag("CigaretteUI");
+        if (uiObj != null)
+        {
+            cigaretteUI = uiObj.GetComponent<Image>();
+
+            // Instantly update the newly found UI to display the current cigarette progress
+            float lifeRatio = currentCigaretteTime / maxCigaretteTime;
+            UpdateUISprite(lifeRatio);
+        }
+        else
+        {
+            Debug.LogWarning("CigaretteManager: Could not find any UI Image tagged 'CigaretteUI' in this level.");
         }
     }
 

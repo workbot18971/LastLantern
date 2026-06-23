@@ -6,6 +6,7 @@ TagManager:
   tags:
   - GROUND
   - Door
+  - CigaretteUI
   layers:
   - Default
   - TransparentFX

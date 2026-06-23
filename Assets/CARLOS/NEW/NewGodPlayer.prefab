@@ -1151,13 +1151,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b605f04bd2e22734d8e2ecc0e4004ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerClass: 1
+  playerClass: 0
   hasExtendedTorch: 0
   damageMultiplier: 1
   maxHealthBonus: 0
   hasLightCommand: 0
   hasSpawnCommand: 0
   hasInvisCommand: 0
+  hasShrinkCommand: 0
   hasSmokeBomb: 0
   movementSpeedMultiplier: 1
   criticalStrikeChance: 0.05
@@ -1189,6 +1190,10 @@ MonoBehaviour:
   playerSprite: {fileID: 1398346109979022021}
   invisDuration: 5
   invisibleAlpha: 0.3
+  shrinkPhrase: shrink
+  playerTransform: {fileID: 5364718935867429631}
+  shrinkDuration: 5
+  targetShrinkScale: {x: 0.5, y: 0.5, z: 1}
 --- !u!114 &4029457330419396332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1268,7 +1273,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6193396598190581534}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62fd4c148eb500e428cea8c89848362d, type: 3}
   m_Name: 
@@ -1279,7 +1284,7 @@ MonoBehaviour:
   animationTriggerName: Ability
   attackCollider: {fileID: 8161930501239917233}
   colliderActiveDuration: 0.2
-  inventory: {fileID: 0}
+  inventory: {fileID: 8446202225960128940}
   baseDamage: 10
 --- !u!114 &6051126358703945025
 MonoBehaviour:
@@ -1304,7 +1309,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6193396598190581534}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bedef01ba230a864e98593beb3b66fc9, type: 3}
   m_Name: 

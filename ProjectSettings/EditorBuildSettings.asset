@@ -26,5 +26,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MAIN/Menu_1.unity
     guid: 6a209058e0af3784dbb7263bc59c5b04
+  - enabled: 1
+    path: Assets/CARLOS/BLACKLEVEL.unity
+    guid: a3f56a4954e40964bbbca03c8deccb43
+  - enabled: 1
+    path: Assets/CARLOS/TanLevel.unity
+    guid: ca8ae29711748b64186ea1dbea44949e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
