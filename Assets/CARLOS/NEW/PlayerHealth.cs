@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -11,20 +10,15 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int maxHealth = 100;
     private int currentHealth;
 
-    [Header("UI Settings (Damage Stacks)")]
-    [Tooltip("Drag the 4 Image components from your Canvas Hierarchy here.")]
-    [SerializeField] private Image[] healthImageSlots = new Image[4];
-
-    [Tooltip("Drag the 4 Sprites from your Project folder here (index 0 is 75 HP, index 3 is 0 HP).")]
-    [SerializeField] private Sprite[] healthSprites = new Sprite[4];
-
     // Decoupled state properties
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
     public bool IsDead { get; private set; }
 
-    // Events to notify other components (such as UI, animations, or sound managers)
-    public event Action OnDeath;
+    // Events to notify other components
+    public event Action<int, int> OnHealthChanged;
+    public event Action<DeathType> OnDeath;
+    public event Action OnRespawn;
     public event Action<int> OnDamageTaken;
     public event Action<int> OnHealed;
 
@@ -40,7 +34,7 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         IsDead = false;
-        UpdateHealthUI();
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     private void OnEnable()
@@ -61,7 +55,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void HandleTestDamage()
     {
-        // Debug test damage action mapped via the Input Broker
         TakeDamage(25);
     }
 
@@ -70,18 +63,65 @@ public class PlayerHealth : MonoBehaviour
         if (IsDead) return;
 
         currentHealth -= damageAmount;
-        currentHealth = Mathf.Max(currentHealth, 0); // Keep health from going below 0
+        currentHealth = Mathf.Max(currentHealth, 0);
         Debug.Log($"Player took {damageAmount} damage! Current Health: {currentHealth}");
 
         OnDamageTaken?.Invoke(damageAmount);
-        UpdateHealthUI();
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
-            IsDead = true;
-            OnDeath?.Invoke();
-            Debug.Log("Player has died.");
+            Die(DeathType.StandardGib);
         }
+    }
+
+    /// <summary>
+    /// Forces player death with a specific behavior (StandardGib or Pitfall).
+    /// </summary>
+    public void Die(DeathType deathType)
+    {
+        if (IsDead) return;
+
+        IsDead = true;
+        currentHealth = 0;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnDeath?.Invoke(deathType);
+
+        Debug.Log($"[PlayerHealth] Player died. Mode: {deathType}");
+    }
+
+    /// <summary>
+    /// Parameterless overload that shows up in the Unity UI Button dropdown.
+    /// Finds the active LevelSpawnPoint in the scene dynamically.
+    /// </summary>
+    public void Respawn()
+    {
+        LevelSpawnPoint spawnPoint = FindAnyObjectByType<LevelSpawnPoint>();
+
+        if (spawnPoint != null)
+        {
+            Respawn(spawnPoint.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("[PlayerHealth] No LevelSpawnPoint found in the current scene to respawn at.");
+        }
+    }
+
+    /// <summary>
+    /// Core respawn method. Restores health state, teleports the player, and notifies other components.
+    /// </summary>
+    public void Respawn(Vector3 respawnPosition)
+    {
+        IsDead = false;
+        currentHealth = maxHealth;
+        transform.position = respawnPosition;
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnRespawn?.Invoke();
+
+        Debug.Log("[PlayerHealth] Player successfully respawned.");
     }
 
     public void Heal(int healAmount)
@@ -92,42 +132,6 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log($"Player healed! Current Health: {currentHealth}");
 
         OnHealed?.Invoke(healAmount);
-        UpdateHealthUI();
-    }
-
-    private void UpdateHealthUI()
-    {
-        // Calculate the amount of health lost
-        int lostHealth = maxHealth - currentHealth;
-
-        // Calculate how many stacks should be visible based on lost health (integer division)
-        // 0 lost (100 HP) -> 0 stacks
-        // 25 lost (75 HP)  -> 1 stack
-        // 50 lost (50 HP)  -> 2 stacks
-        // 75 lost (25 HP)  -> 3 stacks
-        // 100 lost (0 HP)  -> 4 stacks
-        int activeStacks = Mathf.Clamp(lostHealth / 25, 0, 4);
-
-        for (int i = 0; i < healthImageSlots.Length; i++)
-        {
-            if (healthImageSlots[i] == null) continue;
-
-            if (i < activeStacks)
-            {
-                // Enable the UI image slot for this damage level
-                healthImageSlots[i].gameObject.SetActive(true);
-
-                // Assign the corresponding sprite if assigned in the Inspector
-                if (healthSprites != null && i < healthSprites.Length && healthSprites[i] != null)
-                {
-                    healthImageSlots[i].sprite = healthSprites[i];
-                }
-            }
-            else
-            {
-                // Disable/Hide the slot if we haven't taken enough damage yet
-                healthImageSlots[i].gameObject.SetActive(false);
-            }
-        }
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 }

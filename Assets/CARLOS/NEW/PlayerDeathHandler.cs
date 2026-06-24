@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic; // Added for Dictionary
 using UnityEngine;
 using Unity.Cinemachine;
 
@@ -9,11 +11,18 @@ public class PlayerDeathHandler : MonoBehaviour
     [SerializeField] private CinemachineCamera virtualCamera;
     [SerializeField] private Animator animator;
 
+    [Header("UI Spectator/Respawn Panels")]
+    [Tooltip("The prompt asking the player if they want to Respawn or Spectate.")]
+    [SerializeField] private GameObject spectatorPromptPanel;
+
+    [Tooltip("The panel containing 'Next' and 'Previous' spectator buttons.")]
+    [SerializeField] private GameObject spectatorControlsPanel;
+
     [Header("Death Animation")]
     [SerializeField] private string deathTriggerName = "Die";
-    [SerializeField] private float timeBeforeDestroying = 1.5f; // Time for animation to finish before clearing the body
+    [SerializeField] private float timeBeforeDestroying = 1.5f;
 
-    [Header("Prefabs to Spawn Instantly")]
+    [Header("Prefabs to Spawn (Gib Death Only)")]
     [SerializeField] private GameObject headPrefab;
     [SerializeField] private GameObject bodyPrefab;
 
@@ -34,12 +43,45 @@ public class PlayerDeathHandler : MonoBehaviour
     [SerializeField] private Collider2D[] collidersToDisable;
     [SerializeField] private SpriteRenderer[] spritesToHide;
 
+    public event Action OnSpectatorStarted;
+
+    private float originalGravityScale = 1f;
+    private RigidbodyConstraints2D originalConstraints;
+    private Rigidbody2D rb2d;
+    private Coroutine cleanupCoroutine;
+
+    // Dictionary to safely cache the original trigger states of your player's colliders
+    private Dictionary<Collider2D, bool> originalTriggerStates = new Dictionary<Collider2D, bool>();
+
     private void Awake()
     {
         if (animator == null)
         {
             animator = GetComponent<Animator>();
         }
+
+        rb2d = GetComponent<Rigidbody2D>();
+        if (rb2d != null)
+        {
+            originalGravityScale = rb2d.gravityScale;
+            originalConstraints = rb2d.constraints;
+        }
+
+        // Cache your colliders' original trigger states (keeps sensors/ground-checks intact)
+        Collider2D[] allColliders = GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in allColliders)
+        {
+            if (col != null)
+            {
+                originalTriggerStates[col] = col.isTrigger;
+            }
+        }
+    }
+
+    private void Start()
+    {
+        if (spectatorPromptPanel != null) spectatorPromptPanel.SetActive(false);
+        if (spectatorControlsPanel != null) spectatorControlsPanel.SetActive(false);
     }
 
     private void OnEnable()
@@ -47,6 +89,7 @@ public class PlayerDeathHandler : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.OnDeath += HandleDeath;
+            playerHealth.OnRespawn += HandleRespawn;
         }
     }
 
@@ -55,59 +98,151 @@ public class PlayerDeathHandler : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.OnDeath -= HandleDeath;
+            playerHealth.OnRespawn -= HandleRespawn;
         }
     }
 
-    private void HandleDeath()
+    private void HandleDeath(DeathType deathType)
     {
-        // 1. Disable inputs and physics instantly
-        DisableInputAndPhysics();
+        DisableInputAndPhysics(deathType);
 
-        // 2. Play the death animation on the main character instantly
+        if (deathType == DeathType.StandardGib)
+        {
+            if (animator != null)
+            {
+                animator.SetTrigger(deathTriggerName);
+            }
+
+            GameObject spawnedHead = InstantiateGib(headPrefab, headSpawnPoint.position);
+            GameObject spawnedBody = InstantiateGib(bodyPrefab, bodySpawnPoint.position);
+
+            AttachBlood(spawnedHead);
+            AttachBlood(spawnedBody);
+
+            Vector2 explosionOrigin = transform.position;
+            ApplyExplosionToGib(spawnedHead, explosionOrigin);
+            ApplyExplosionToGib(spawnedBody, explosionOrigin);
+
+            UpdateCameraTarget(spawnedHead.transform);
+
+            cleanupCoroutine = StartCoroutine(CleanUpMainPlayerCo());
+        }
+
+        if (spectatorPromptPanel != null)
+        {
+            spectatorPromptPanel.SetActive(true);
+        }
+    }
+
+    private void HandleRespawn()
+    {
+        if (cleanupCoroutine != null)
+        {
+            StopCoroutine(cleanupCoroutine);
+            cleanupCoroutine = null;
+        }
+
+        if (spectatorPromptPanel != null) spectatorPromptPanel.SetActive(false);
+        if (spectatorControlsPanel != null) spectatorControlsPanel.SetActive(false);
+
+        // Reset rotation back to upright (reverses the pitfall spin)
+        transform.rotation = Quaternion.identity;
+
+        // Re-enable player scripts
+        foreach (var script in scriptsToDisable)
+        {
+            if (script != null) script.enabled = true;
+        }
+
+        // Revert colliders back to their precise original trigger settings
+        Collider2D[] allColliders = GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in allColliders)
+        {
+            if (col != null)
+            {
+                if (originalTriggerStates.TryGetValue(col, out bool wasTrigger))
+                {
+                    col.isTrigger = wasTrigger;
+                }
+                else
+                {
+                    col.isTrigger = false;
+                }
+                col.enabled = true;
+            }
+        }
+
+        foreach (var sprite in spritesToHide)
+        {
+            if (sprite != null) sprite.enabled = true;
+        }
+
         if (animator != null)
         {
-            animator.SetTrigger(deathTriggerName);
+            animator.enabled = true;
+            animator.Play("Idle");
         }
 
-        // 3. Spawn flying pieces and blood instantly at the same time
-        GameObject spawnedHead = InstantiateGib(headPrefab, headSpawnPoint.position);
-        GameObject spawnedBody = InstantiateGib(bodyPrefab, bodySpawnPoint.position);
+        if (rb2d != null)
+        {
+            rb2d.simulated = true;
+            rb2d.linearVelocity = Vector2.zero;
+            rb2d.angularVelocity = 0f;
+            rb2d.gravityScale = originalGravityScale;
+            rb2d.constraints = originalConstraints; // Locks rotation back to normal
+        }
 
-        AttachBlood(spawnedHead);
-        AttachBlood(spawnedBody);
-
-        Vector2 explosionOrigin = transform.position;
-        ApplyExplosionToGib(spawnedHead, explosionOrigin);
-        ApplyExplosionToGib(spawnedBody, explosionOrigin);
-
-        // 4. Set the camera to follow the flying piece instantly
-        UpdateCameraTarget(spawnedHead.transform);
-
-        // 5. Clean up the main player object after the animation completes
-        StartCoroutine(CleanUpMainPlayerCo());
+        if (CameraTargetManager.Instance != null)
+        {
+            CameraTargetManager.Instance.ResetToPlayer();
+        }
+        else
+        {
+            UpdateCameraTarget(transform);
+        }
     }
 
-    private void DisableInputAndPhysics()
+    public void ConfirmSpectate()
     {
-        // Disable scripts (movement, input brokers)
+        if (spectatorPromptPanel != null) spectatorPromptPanel.SetActive(false);
+        EnableSpectatorMode();
+    }
+
+    private void EnableSpectatorMode()
+    {
+        if (spectatorControlsPanel != null) spectatorControlsPanel.SetActive(true);
+
+        OnSpectatorStarted?.Invoke();
+
+        if (CameraTargetManager.Instance != null)
+        {
+            CameraTargetManager.Instance.StartFollowingAlternate();
+        }
+    }
+
+    private void DisableInputAndPhysics(DeathType deathType)
+    {
         foreach (var script in scriptsToDisable)
         {
             if (script != null) script.enabled = false;
         }
 
-        // Disable standard colliders so they don't block other things
+        if (deathType == DeathType.Pitfall)
+        {
+            return;
+        }
+
         foreach (var col in collidersToDisable)
         {
             if (col != null) col.enabled = false;
         }
 
-        // Stop physics simulation on the main character
-        if (TryGetComponent<Rigidbody2D>(out var rb))
+        if (rb2d != null)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.gravityScale = 0f;
-            rb.simulated = false;
+            rb2d.linearVelocity = Vector2.zero;
+            rb2d.angularVelocity = 0f;
+            rb2d.gravityScale = 0f;
+            rb2d.simulated = false;
         }
     }
 
@@ -115,7 +250,6 @@ public class PlayerDeathHandler : MonoBehaviour
     {
         yield return new WaitForSeconds(timeBeforeDestroying);
 
-        // Hide main character sprites after the animation finishes
         foreach (var sprite in spritesToHide)
         {
             if (sprite != null) sprite.enabled = false;
@@ -156,7 +290,7 @@ public class PlayerDeathHandler : MonoBehaviour
 
             if (distance < 0.05f)
             {
-                forceDirection = new Vector2(Random.Range(-0.5f, 0.5f), 1f).normalized;
+                forceDirection = new Vector2(UnityEngine.Random.Range(-0.5f, 0.5f), 1f).normalized;
             }
             else
             {
@@ -165,7 +299,7 @@ public class PlayerDeathHandler : MonoBehaviour
 
             float forceStrength = Mathf.Lerp(explosionForce, 0f, distance / explosionRadius);
             rb.AddForce(forceDirection * forceStrength, ForceMode2D.Impulse);
-            rb.AddTorque(Random.Range(-torqueAmount, torqueAmount), ForceMode2D.Impulse);
+            rb.AddTorque(UnityEngine.Random.Range(-torqueAmount, torqueAmount), ForceMode2D.Impulse);
         }
     }
 

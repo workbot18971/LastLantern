@@ -1,46 +1,70 @@
+using System.Collections;
 using UnityEngine;
+
+// Removed the UnityEditor import to prevent build errors later
 
 public class PitfallTrigger : MonoBehaviour
 {
+    [Header("Player Pitfall Settings")]
+    [Tooltip("Time the player spins and falls before the Respawn/Spectate prompt appears.")]
+    [SerializeField] private float fallDuration = 1.2f;
+
+    [Tooltip("How fast the player spins while falling.")]
+    [SerializeField] private float spinSpeed = -250f;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Ignore the collision if the incoming collider is a trigger itself
         if (other.isTrigger) return;
 
-        // Find the main Rigidbody2D associated with the entering solid collider
         Rigidbody2D rb = other.attachedRigidbody;
+        if (rb == null || rb.bodyType == RigidbodyType2D.Static) return;
 
-        // Safety Check: Only affect objects with a Rigidbody, 
-        // and ignore static environment colliders (like floors/walls)
-        if (rb != null && rb.bodyType != RigidbodyType2D.Static)
+        // Search the parent hierarchy to ensure we find the script even if colliders are on child objects
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
+        bool isPlayer = playerHealth != null;
+
+        ApplyFallState(other.gameObject, rb, isPlayer);
+
+        if (isPlayer)
         {
-            ApplyFallState(rb.gameObject, rb);
+            StartCoroutine(PlayerPitfallSequenceCo(playerHealth, rb));
         }
     }
 
-    private void ApplyFallState(GameObject target, Rigidbody2D rb)
+    private void ApplyFallState(GameObject target, Rigidbody2D rb, bool isPlayer)
     {
-        // 1. Change all colliders to TRIGGERS instead of disabling them.
-        // This lets the object pass through solid walls/floors, but still register with the CollectionZone.
         Collider2D[] colliders = target.GetComponentsInChildren<Collider2D>();
         foreach (Collider2D col in colliders)
         {
             col.isTrigger = true;
         }
 
-        // 2. Adjust physics to lock horizontal movement
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 
-        // Freeze the X-axis and rotation so the object falls straight down
-        rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+        if (isPlayer)
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePositionX;
+            rb.angularVelocity = spinSpeed;
+        }
+        else
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+        }
+    }
 
-        // 3. Check if the object has a PlayerInputBroker and disable it
-        PlayerInputBroker inputBroker = target.GetComponent<PlayerInputBroker>();
+    private IEnumerator PlayerPitfallSequenceCo(PlayerHealth playerHealth, Rigidbody2D rb)
+    {
+        PlayerInputBroker inputBroker = playerHealth.GetComponent<PlayerInputBroker>();
         if (inputBroker != null)
         {
             inputBroker.enabled = false;
         }
 
-        Debug.Log($"[Pitfall] {target.name} colliders converted to triggers. Horizontal movement locked.");
+        Debug.Log($"[Pitfall] Player {playerHealth.gameObject.name} is spinning and falling.");
+
+        yield return new WaitForSeconds(fallDuration);
+
+        // This triggers the OnDeath event, freezing the player and opening the Respawn Screen
+        playerHealth.Die(DeathType.Pitfall);
     }
 }

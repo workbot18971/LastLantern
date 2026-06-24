@@ -543,7 +543,6 @@ GameObject:
   - component: {fileID: 8291159694134291820}
   - component: {fileID: 6051126358703945025}
   - component: {fileID: 2197839895147546444}
-  - component: {fileID: 4852070565459200055}
   m_Layer: 8
   m_Name: NewGodPlayer
   m_TagString: Player
@@ -1109,16 +1108,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   inputBroker: {fileID: 3663185115590580635}
   maxHealth: 100
-  healthImageSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  healthSprites:
-  - {fileID: -5798114360691745809, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
-  - {fileID: 6984611228891797878, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
-  - {fileID: 2987618450682511456, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
-  - {fileID: -924692302515863954, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
 --- !u!114 &6482531518778605091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1134,6 +1123,8 @@ MonoBehaviour:
   playerHealth: {fileID: 5917653908735041120}
   virtualCamera: {fileID: 0}
   animator: {fileID: 0}
+  spectatorPromptPanel: {fileID: 0}
+  spectatorControlsPanel: {fileID: 0}
   deathTriggerName: Die
   timeBeforeDestroying: 1.5
   headPrefab: {fileID: 3022168810720624807, guid: 105cbc04fe475be4a9e5095f95b60fa6, type: 3}
@@ -1335,20 +1326,6 @@ MonoBehaviour:
   torchLight: {fileID: 0}
   baseRadius: 3
   upgradedRadius: 6
---- !u!114 &4852070565459200055
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6193396598190581534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9717e9e60cf2c4847bf6ec913e8decd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  spawnWeight: 50
-  pointValue: 100
 --- !u!1 &7321894448447571011
 GameObject:
   m_ObjectHideFlags: 0
