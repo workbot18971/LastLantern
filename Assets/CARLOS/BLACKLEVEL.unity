@@ -5938,8 +5938,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5105221410452755909, guid: c73c975109c3d1748a0e41972ec2a0dc, type: 3}
+      propertyPath: playerTag
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105221410452755909, guid: c73c975109c3d1748a0e41972ec2a0dc, type: 3}
       propertyPath: nextSceneName
-      value: TanLevel
+      value: Level1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

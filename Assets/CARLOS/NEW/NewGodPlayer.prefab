@@ -543,6 +543,7 @@ GameObject:
   - component: {fileID: 8291159694134291820}
   - component: {fileID: 6051126358703945025}
   - component: {fileID: 2197839895147546444}
+  - component: {fileID: 4852070565459200055}
   m_Layer: 8
   m_Name: NewGodPlayer
   m_TagString: Player
@@ -1108,6 +1109,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   inputBroker: {fileID: 3663185115590580635}
   maxHealth: 100
+  healthImageSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  healthSprites:
+  - {fileID: -5798114360691745809, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
+  - {fileID: 6984611228891797878, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
+  - {fileID: 2987618450682511456, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
+  - {fileID: -924692302515863954, guid: 4dc168771c96b0d4e8b1f45f63f9b5a3, type: 3}
 --- !u!114 &6482531518778605091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1151,7 +1162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b605f04bd2e22734d8e2ecc0e4004ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerClass: 0
+  playerClass: 1
   hasExtendedTorch: 0
   damageMultiplier: 1
   maxHealthBonus: 0
@@ -1273,7 +1284,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6193396598190581534}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62fd4c148eb500e428cea8c89848362d, type: 3}
   m_Name: 
@@ -1309,7 +1320,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6193396598190581534}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bedef01ba230a864e98593beb3b66fc9, type: 3}
   m_Name: 
@@ -1324,6 +1335,20 @@ MonoBehaviour:
   torchLight: {fileID: 0}
   baseRadius: 3
   upgradedRadius: 6
+--- !u!114 &4852070565459200055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6193396598190581534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9717e9e60cf2c4847bf6ec913e8decd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  spawnWeight: 50
+  pointValue: 100
 --- !u!1 &7321894448447571011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1458,7 +1483,7 @@ Transform:
   m_GameObject: {fileID: 8344082649424279280}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.58, y: 0.35, z: 0}
+  m_LocalPosition: {x: 0.58, y: 0.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
