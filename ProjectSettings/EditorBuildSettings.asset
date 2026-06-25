@@ -32,5 +32,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/CARLOS/TanLevel.unity
     guid: ca8ae29711748b64186ea1dbea44949e
+  - enabled: 1
+    path: Assets/MAIN/Level0.unity
+    guid: 279c8b8d0e6f2904eaf14aaddb18a693
+  - enabled: 1
+    path: Assets/MAIN/Level2.unity
+    guid: cd0af1d7c15ebfb478964d6013ab6082
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

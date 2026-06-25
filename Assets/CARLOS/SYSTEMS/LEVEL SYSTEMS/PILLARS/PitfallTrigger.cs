@@ -1,16 +1,20 @@
 using System.Collections;
 using UnityEngine;
 
-// Removed the UnityEditor import to prevent build errors later
-
 public class PitfallTrigger : MonoBehaviour
 {
     [Header("Player Pitfall Settings")]
     [Tooltip("Time the player spins and falls before the Respawn/Spectate prompt appears.")]
     [SerializeField] private float fallDuration = 1.2f;
 
-    [Tooltip("How fast the player spins while falling.")]
-    [SerializeField] private float spinSpeed = -250f;
+    [Tooltip("The starting spin speed when the player first falls.")]
+    [SerializeField] private float initialSpinSpeed = -50f;
+
+    [Tooltip("The maximum spin speed reached at the end of the fall.")]
+    [SerializeField] private float maxSpinSpeed = -1000f;
+
+    [Tooltip("Higher numbers make the spin accelerate more aggressively near the end of the fall.")]
+    [SerializeField] private float spinCurveExponent = 3f;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -19,7 +23,6 @@ public class PitfallTrigger : MonoBehaviour
         Rigidbody2D rb = other.attachedRigidbody;
         if (rb == null || rb.bodyType == RigidbodyType2D.Static) return;
 
-        // Search the parent hierarchy to ensure we find the script even if colliders are on child objects
         PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
         bool isPlayer = playerHealth != null;
 
@@ -44,7 +47,7 @@ public class PitfallTrigger : MonoBehaviour
         if (isPlayer)
         {
             rb.constraints = RigidbodyConstraints2D.FreezePositionX;
-            rb.angularVelocity = spinSpeed;
+            rb.angularVelocity = initialSpinSpeed;
         }
         else
         {
@@ -60,11 +63,29 @@ public class PitfallTrigger : MonoBehaviour
             inputBroker.enabled = false;
         }
 
-        Debug.Log($"[Pitfall] Player {playerHealth.gameObject.name} is spinning and falling.");
+        // Disable tracking delay instantly so the camera stays locked on the fast-falling player
+        if (CameraTargetManager.Instance != null)
+        {
+            CameraTargetManager.Instance.DisableDamping();
+        }
 
-        yield return new WaitForSeconds(fallDuration);
+        Debug.Log($"[Pitfall] Player {playerHealth.gameObject.name} is spinning and accelerating.");
 
-        // This triggers the OnDeath event, freezing the player and opening the Respawn Screen
+        float elapsed = 0f;
+
+        while (elapsed < fallDuration)
+        {
+            if (rb == null) yield break;
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fallDuration);
+
+            float currentSpinSpeed = Mathf.Lerp(initialSpinSpeed, maxSpinSpeed, Mathf.Pow(t, spinCurveExponent));
+            rb.angularVelocity = currentSpinSpeed;
+
+            yield return null;
+        }
+
         playerHealth.Die(DeathType.Pitfall);
     }
 }

@@ -18,6 +18,11 @@ public class CameraTargetManager : MonoBehaviour
     private int currentTargetIndex = -1;
     private bool isFollowingAlternate = false;
 
+    // Cinemachine v3 variables to handle dynamic damping adjustments
+    private CinemachinePositionComposer positionComposer;
+    private Vector3 originalDamping;
+    private bool hasComposer = false;
+
     private void Awake()
     {
         if (Instance == null)
@@ -37,11 +42,44 @@ public class CameraTargetManager : MonoBehaviour
             virtualCamera = FindAnyObjectByType<CinemachineCamera>();
         }
 
+        // Initialize and cache your composer settings for damping
+        if (virtualCamera != null)
+        {
+            positionComposer = virtualCamera.GetComponent<CinemachinePositionComposer>();
+            if (positionComposer != null)
+            {
+                originalDamping = positionComposer.Damping;
+                hasComposer = true;
+            }
+        }
+
         GameObject player = GameObject.FindWithTag(playerTag);
         if (player != null)
         {
             playerTransform = player.transform;
             ResetToPlayer();
+        }
+    }
+
+    /// <summary>
+    /// Temporarily disables tracking delay (damping) so the camera stays instantly locked.
+    /// </summary>
+    public void DisableDamping()
+    {
+        if (hasComposer && positionComposer != null)
+        {
+            positionComposer.Damping = Vector3.zero;
+        }
+    }
+
+    /// <summary>
+    /// Restores your original camera damping settings.
+    /// </summary>
+    public void RestoreDamping()
+    {
+        if (hasComposer && positionComposer != null)
+        {
+            positionComposer.Damping = originalDamping;
         }
     }
 
@@ -90,12 +128,16 @@ public class CameraTargetManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Returns camera focus back to the player. Link this to your UI "Respawn" or "Retry" Button.
+    /// Returns camera focus back to the player and restores normal tracking delay.
     /// </summary>
     public void ResetToPlayer()
     {
         isFollowingAlternate = false;
         currentTargetIndex = -1;
+
+        // Automatically restore tracking delay on respawn
+        RestoreDamping();
+
         if (playerTransform != null)
         {
             SetCameraTarget(playerTransform);

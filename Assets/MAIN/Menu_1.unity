@@ -2949,9 +2949,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.008333333
+    width: 0.7583334
+    height: 0.3333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -3898,7 +3898,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dda4a0ca3638af4d8904b8564e82602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkManagerBootstrap_Multi
-  playerPrefab: {fileID: 8599344453793273324, guid: 1a08f3d9155baa642afc8d19e0d20976, type: 3}
+  playerPrefab: {fileID: 6193396598190581534, guid: 9bb97c57dc7129540bddd81d4c2d3662, type: 3}
 --- !u!114 &978754459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7314,7 +7314,7 @@ MonoBehaviour:
   playButton: {fileID: 1605083282}
   statusText: {fileID: 1092155103}
   playerCountText: {fileID: 2080756297}
-  gameSceneName: Level1
+  gameSceneName: Level0
   lobbyScreens:
   - {fileID: 1078281715}
   - {fileID: 1728229612}
