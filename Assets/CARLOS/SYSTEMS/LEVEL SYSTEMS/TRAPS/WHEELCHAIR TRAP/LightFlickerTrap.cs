@@ -187,7 +187,6 @@ public class LightFlickerTrap : MonoBehaviour
     //  PLAYER SWAP
     // -----------------------------------------------------------------------
 
-    // Returns true if at least one player was successfully swapped.
     private bool SwapPlayers()
     {
         if (replacementPrefab == null)
@@ -208,10 +207,6 @@ public class LightFlickerTrap : MonoBehaviour
                 : col.transform.root;
 
             // Disable the old PlayerInput BEFORE spawning the replacement.
-            // The Input System pairs devices greedily — if the old PlayerInput still
-            // holds the keyboard/gamepad when the new one spawns, it throws:
-            // "Cannot find matching control scheme — all control schemes already paired."
-            // Disabling it releases the device immediately so the new player can claim it.
             PlayerInput oldInput = root.GetComponentInChildren<PlayerInput>();
             if (oldInput != null)
                 oldInput.enabled = false;
@@ -226,9 +221,15 @@ public class LightFlickerTrap : MonoBehaviour
             if (child != null)
                 newTarget = child;
 
-            // Retarget Cinemachine before destroying the old player so there
-            // is never a frame where the camera's Follow reference is null.
-            RetargetCinemachine(root, newTarget);
+            // Update the Camera Target Manager if present, otherwise update cameras manually
+            if (CameraTargetManager.Instance != null)
+            {
+                CameraTargetManager.Instance.UpdatePlayerReference(newTarget);
+            }
+            else
+            {
+                RetargetCinemachine(root, newTarget);
+            }
 
             Destroy(root.gameObject);
             anyCaught = true;
@@ -239,7 +240,7 @@ public class LightFlickerTrap : MonoBehaviour
     }
 
     // -----------------------------------------------------------------------
-    //  CINEMACHINE RETARGETING (Cinemachine 3.x)
+    //  CINEMACHINE RETARGETING
     // -----------------------------------------------------------------------
 
     private void RetargetCinemachine(Transform oldTarget, Transform newTarget)

@@ -1283,7 +1283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   inputBroker: {fileID: 2110966250472235845}
-  maxHealth: 100
+  maxHealth: 50
 --- !u!114 &8532918285277611261
 MonoBehaviour:
   m_ObjectHideFlags: 0

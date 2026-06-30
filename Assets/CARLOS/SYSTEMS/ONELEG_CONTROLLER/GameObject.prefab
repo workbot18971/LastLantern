@@ -50,7 +50,7 @@ MonoBehaviour:
   speed: 10
   damageAmount: 50
   replacementPrefab: {fileID: 8822211434541292992, guid: cc483a721b167934e90ed852d582c027, type: 3}
-  spawnOffset: {x: 0, y: 0.25}
+  spawnOffset: {x: 0, y: 0.5}
   cameraTargetChildName: Player
 --- !u!50 &3022499428372212294
 Rigidbody2D:

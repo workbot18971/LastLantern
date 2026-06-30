@@ -11185,14 +11185,14 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: -0.37500003
+    width: 0
+    height: 0.75000006
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 3.375
+  orthographic size: 2.8125
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -107669,7 +107669,7 @@ Transform:
   m_GameObject: {fileID: 918136602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.4404297, y: 37.073982, z: 0}
+  m_LocalPosition: {x: -1.5595703, y: 38.073982, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -135994,6 +135994,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: CollectionZone
       objectReference: {fileID: 0}
+    - target: {fileID: 5297387013924414555, guid: 4c96bea8cac1ac0468ae49e018a5dbff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768937842604093016, guid: 4c96bea8cac1ac0468ae49e018a5dbff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6399887072739197852, guid: 4c96bea8cac1ac0468ae49e018a5dbff, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7303417472997583989, guid: 5a437303e0daf0442b2891f571fed818, type: 3}
     - target: {fileID: 7437369692895689183, guid: 4c96bea8cac1ac0468ae49e018a5dbff, type: 3}
       propertyPath: m_LocalPosition.x
       value: 29.5
@@ -136034,6 +136046,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7593708740471494695, guid: 4c96bea8cac1ac0468ae49e018a5dbff, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -229811200133007644, guid: 5a437303e0daf0442b2891f571fed818, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

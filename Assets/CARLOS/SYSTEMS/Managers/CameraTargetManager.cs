@@ -47,7 +47,7 @@ public class CameraTargetManager : MonoBehaviour
             virtualCamera = FindAnyObjectByType<CinemachineCamera>();
         }
 
-        // Initialize and cache your composer settings for damping
+        // Initialize and cache composer settings for damping
         if (virtualCamera != null)
         {
             positionComposer = virtualCamera.GetComponent<CinemachinePositionComposer>();
@@ -67,6 +67,20 @@ public class CameraTargetManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Updates the internal player reference when a player is swapped or respawned.
+    /// </summary>
+    public void UpdatePlayerReference(Transform newPlayerTransform)
+    {
+        playerTransform = newPlayerTransform;
+
+        // If we are actively following the player, retarget the camera immediately
+        if (!isFollowingAlternate)
+        {
+            SetCameraTarget(newPlayerTransform);
+        }
+    }
+
+    /// <summary>
     /// Temporarily disables tracking delay (damping) so the camera stays instantly locked.
     /// </summary>
     public void DisableDamping()
@@ -78,7 +92,7 @@ public class CameraTargetManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Restores your original camera damping settings.
+    /// Restores original camera damping settings.
     /// </summary>
     public void RestoreDamping()
     {

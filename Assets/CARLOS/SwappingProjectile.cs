@@ -1,7 +1,5 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Unity.Cinemachine; // Cinemachine 3.x
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class SwappingProjectile : MonoBehaviour
@@ -9,11 +7,9 @@ public class SwappingProjectile : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float speed = 10f;
 
-    [Header("Damage & Swap Settings")]
-    [SerializeField] private int damageAmount = 50;
+    [Header("Swap Settings")]
     [SerializeField] private GameObject replacementPrefab;
     [SerializeField] private Vector2 spawnOffset = new Vector2(0f, 0.25f);
-    [SerializeField] private string cameraTargetChildName = "CameraTarget";
 
     private Rigidbody2D rb;
     private bool hasTriggered = false;
@@ -25,7 +21,7 @@ public class SwappingProjectile : MonoBehaviour
 
     private void Start()
     {
-        // Fly forward along the local X axis
+        // Move forward along the local X axis
         rb.linearVelocity = transform.right * speed;
     }
 
@@ -37,12 +33,17 @@ public class SwappingProjectile : MonoBehaviour
         {
             hasTriggered = true;
 
-            // Stop the projectile immediately
+            // Neutralize projectile physics and collision immediately on impact
             rb.linearVelocity = Vector2.zero;
-            GetComponent<Collider2D>().enabled = false;
+            rb.bodyType = RigidbodyType2D.Kinematic;
 
-            // Execute the swap immediately in the same frame
-            ExecuteSwap(collision.gameObject);
+            if (TryGetComponent<Collider2D>(out var col))
+            {
+                col.enabled = false;
+            }
+
+            // Run the simple swap
+            ExecuteSimpleSwap(collision.gameObject);
 
             Destroy(gameObject);
         }
@@ -52,67 +53,28 @@ public class SwappingProjectile : MonoBehaviour
         }
     }
 
-    private void ExecuteSwap(GameObject oldPlayer)
+    private void ExecuteSimpleSwap(GameObject oldPlayer)
     {
         if (replacementPrefab == null) return;
 
-        // 1. Snapshot the player's current health state
-        PlayerHealth oldHealth = oldPlayer.GetComponent<PlayerHealth>();
-        int originalHealth = oldHealth != null ? oldHealth.CurrentHealth : 100;
-
-        // 2. Disable old PlayerInput to cleanly release control devices
+        // 1. Disable the old PlayerInput to release the controller/keyboard
         PlayerInput oldInput = oldPlayer.GetComponentInChildren<PlayerInput>();
         if (oldInput != null)
         {
             oldInput.enabled = false;
         }
 
-        // Save position/rotation before modifying the hierarchy
+        // 2. Spawn the new player prefab
         Vector3 spawnPos = oldPlayer.transform.position + (Vector3)spawnOffset;
-        Quaternion spawnRot = oldPlayer.transform.rotation;
-        Transform oldTransform = oldPlayer.transform;
+        GameObject spawned = Instantiate(replacementPrefab, spawnPos, oldPlayer.transform.rotation);
 
-        // 3. Spawn the replacement prefab immediately
-        GameObject spawned = Instantiate(replacementPrefab, spawnPos, spawnRot);
-
-        // 4. Resolve the camera follow target
-        Transform newTarget = spawned.transform;
-        Transform child = spawned.transform.Find(cameraTargetChildName);
-        if (child != null)
+        // 3. Update the Camera Target Manager reference
+        if (CameraTargetManager.Instance != null)
         {
-            newTarget = child;
+            CameraTargetManager.Instance.UpdatePlayerReference(spawned.transform);
         }
 
-        // 5. Retarget Cinemachine while the old reference is still valid
-        RetargetCinemachine(oldTransform, newTarget);
-
-        // 6. Apply the health state calculations
-        PlayerHealth newHealth = spawned.GetComponent<PlayerHealth>();
-        if (newHealth != null)
-        {
-            int targetHealth = originalHealth - damageAmount;
-            int damageToApply = newHealth.MaxHealth - targetHealth;
-
-            if (damageToApply > 0)
-            {
-                newHealth.TakeDamage(damageToApply);
-            }
-        }
-
-        // 7. Destroy the old player now that all references have been updated
+        // 4. Destroy the old player object
         Destroy(oldPlayer);
-    }
-
-    private void RetargetCinemachine(Transform oldTarget, Transform newTarget)
-    {
-        CinemachineCamera[] cams = FindObjectsByType<CinemachineCamera>(FindObjectsInactive.Include);
-        foreach (CinemachineCamera cam in cams)
-        {
-            if (cam.Follow == null || cam.Follow == oldTarget)
-                cam.Follow = newTarget;
-
-            if (cam.LookAt == null || cam.LookAt == oldTarget)
-                cam.LookAt = newTarget;
-        }
     }
 }
