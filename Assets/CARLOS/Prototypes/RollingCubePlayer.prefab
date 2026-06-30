@@ -100,7 +100,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1633645435292098044
 Transform:
   m_ObjectHideFlags: 0
@@ -182,9 +182,10 @@ GameObject:
   - component: {fileID: 6033377300740618978}
   - component: {fileID: 6477335279183904900}
   - component: {fileID: 3676843520539107995}
-  - component: {fileID: 8720033644620279586}
-  - component: {fileID: 3217150052110567704}
+  - component: {fileID: 3127074156451634133}
   - component: {fileID: 4218107188927602863}
+  - component: {fileID: 241430371047419364}
+  - component: {fileID: 1360753133703827691}
   m_Layer: 8
   m_Name: RollingCubePlayer
   m_TagString: Player
@@ -281,7 +282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 0
+  m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -294,17 +295,25 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3127074156451634133}
+        m_TargetAssemblyTypeName: PlayerInputBroker, Assembly-CSharp
+        m_MethodName: OnMoveInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
     m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
-    m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
@@ -385,6 +394,46 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 849dd835-347f-48a6-8da1-1adbd3506677
     m_ActionName: 'UI/ESCAPE[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b3aa7f25-8607-4b0f-8ac1-c22a164ba545
+    m_ActionName: 'Player/Smoke[/Mouse/middleButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 45d2f45a-7fd7-4705-9e59-8c526a2ee66b
+    m_ActionName: 'Player/Emote1[/Keyboard/z]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 231cad8b-cf4f-4fd8-aa65-7aeb3331bac9
+    m_ActionName: 'Player/Emote2[/Keyboard/x]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 2773dd59-4d8c-482c-be94-6435e1827b8c
+    m_ActionName: 'Player/Emote3[/Keyboard/c]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b01527b1-c369-4984-86e5-2ac20b4fd1f4
+    m_ActionName: 'Player/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 02d78021-5ffd-4b84-ae06-6a429bbd9401
+    m_ActionName: 'Player/Ability[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ef1f72ca-4312-47ac-a37e-87b147749cc2
+    m_ActionName: 'Player/Execute[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 22f99d65-4961-457a-9612-275b1f0f4026
+    m_ActionName: 'Player/Cast[/Keyboard/leftAlt]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c644f920-931b-4f59-9f58-0db78590c23b
+    m_ActionName: 'Player/Push[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 2e56dc25-c303-4779-bcf3-542d8980c025
+    m_ActionName: 'Player/Grab[/Mouse/rightButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -485,7 +534,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8720033644620279586
+--- !u!114 &3127074156451634133
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -494,45 +543,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5883351217863843277}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6438330699d495e4da0742b88d969f48, type: 3}
+  m_Script: {fileID: 11500000, guid: 296fd386d5d870a46b6031554a437987, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CigaretteFlicker
-  playerAnimator: {fileID: 3676843520539107995}
-  lightObject: {fileID: 5498771069336824191}
-  cigaretteUI: {fileID: 0}
-  emoteStateName: SMOKING
-  smokingWalkStateName: SMOKEWALK
-  maxCigaretteTime: 120
-  cigaretteSprites:
-  - {fileID: -5204700954273914869, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: 6607740574470993506, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: -2546348099546538788, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: -5498951522291174355, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: 2408011202379531450, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: 4486974016164483060, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: 1258519653953242066, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: -5378660088496808840, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  - {fileID: -6968188291950737875, guid: a81f9a35b6a4f064f99c024b4c807ec5, type: 3}
-  startMinIntensity: 0.5
-  startMaxIntensity: 2
-  startOuterRadius: 6
-  flickerSpeed: 10
-  endMinIntensity: 0.1
-  endMaxIntensity: 0.4
-  endOuterRadius: 0.5
---- !u!114 &3217150052110567704
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5883351217863843277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21f4ea027017c7748a1d1760fd448d1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 100
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputBroker
 --- !u!114 &4218107188927602863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -545,10 +558,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d923a85f42ae5147b4bf5485aee3f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  inputBroker: {fileID: 3127074156451634133}
   rollTorque: 1000
   maxRollSpeed: 100
-  jumpForce: 12
   brakingFriction: 5
-  vCam: {fileID: 0}
-  explosionPrefab: {fileID: 0}
+--- !u!114 &241430371047419364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5883351217863843277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f4ea027017c7748a1d1760fd448d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  inputBroker: {fileID: 3127074156451634133}
+  maxHealth: 100
+--- !u!114 &1360753133703827691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5883351217863843277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306b7ef87794662439eee3cbbf04e46f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathHandler
+  playerHealth: {fileID: 241430371047419364}
+  virtualCamera: {fileID: 0}
+  animator: {fileID: 3676843520539107995}
+  spectatorPromptPanel: {fileID: 0}
+  spectatorControlsPanel: {fileID: 0}
+  deathTriggerName: Die
+  timeBeforeDestroying: 1.5
+  headPrefab: {fileID: 0}
+  bodyPrefab: {fileID: 0}
+  headSpawnPoint: {fileID: 0}
+  bodySpawnPoint: {fileID: 0}
   explosionForce: 10
+  explosionRadius: 5
+  torqueAmount: 180
+  bloodParticlePrefab: {fileID: 0}
+  scriptsToDisable: []
+  collidersToDisable: []
+  spritesToHide: []

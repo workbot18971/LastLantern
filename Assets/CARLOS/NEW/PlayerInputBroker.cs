@@ -12,6 +12,7 @@ public class PlayerInputBroker : MonoBehaviour
     public bool IsCastHeld { get; private set; }
     public bool IsGrabHeld { get; private set; }
     public bool IsSmokeHeld { get; private set; }
+    public bool IsSuicideHeld { get; private set; } // Separate suicide hold state
 
     // ==========================================
     // EVENTS (One-Shot Notifications)
@@ -21,7 +22,9 @@ public class PlayerInputBroker : MonoBehaviour
     public event Action OnInteractPressed;
     public event Action OnAbilityPressed;
     public event Action OnHitPressed;
-    public event Action OnEmotePressed;
+    public event Action OnEmotePressed;            // Restored to original regular emote
+    public event Action OnSuicidePressed;          // Separate suicide events
+    public event Action OnSuicideReleased;
     public event Action OnExecutePressed;
     public event Action OnEscapePressed;
     public event Action OnCastPressed;
@@ -92,6 +95,20 @@ public class PlayerInputBroker : MonoBehaviour
         if (context.performed)
         {
             OnEmotePressed?.Invoke();
+        }
+    }
+
+    public void OnSuicideInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            IsSuicideHeld = true;
+            OnSuicidePressed?.Invoke();
+        }
+        else if (context.canceled)
+        {
+            IsSuicideHeld = false;
+            OnSuicideReleased?.Invoke();
         }
     }
 

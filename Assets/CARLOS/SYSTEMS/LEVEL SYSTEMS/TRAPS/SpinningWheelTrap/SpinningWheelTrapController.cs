@@ -7,7 +7,7 @@ using UnityEditor;
 #endif
 
 [RequireComponent(typeof(CircleCollider2D))]
-public class SpinningWheelTrapController : MonoBehaviour, IInteractable // <-- IMPLEMENTS INTERFACE
+public class SpinningWheelTrapController : MonoBehaviour, IInteractable
 {
     [Header("Wheel Settings")]
     [SerializeField] private Transform wheelTransform;
@@ -26,6 +26,9 @@ public class SpinningWheelTrapController : MonoBehaviour, IInteractable // <-- I
 
     [Header("Gizmo Debug Visuals")]
     [SerializeField] private float gizmoRadius = 2.5f;
+
+    // Event broadcasted when the wheel finishes spinning (uses explicit System.Action to avoid namespace conflict)
+    public event System.Action<int, string> OnSpinFinished;
 
     private float currentSpeed = 0f;
     private bool isSpinning = false;
@@ -99,6 +102,9 @@ public class SpinningWheelTrapController : MonoBehaviour, IInteractable // <-- I
 
         string winningOption = wheelOptions[winningIndex];
         Debug.Log($"[SpinningWheelTrapController] Landed on: {winningOption} (Index: {winningIndex})");
+
+        // Notify subscribers that the spin is complete
+        OnSpinFinished?.Invoke(winningIndex, winningOption);
     }
 
     private static float NormalizeAngle(float angle)

@@ -25,8 +25,17 @@ public class RandomPillarManager : MonoBehaviour
 
         if (allPillars.Count == 0) return;
 
+        // Ensure min and max values are capped by the actual number of pillars available
+        int actualMin = Mathf.Min(minPillars, allPillars.Count);
         int actualMax = Mathf.Min(maxPillars, allPillars.Count);
-        int numToActivate = Random.Range(minPillars, actualMax + 1);
+
+        // Safety check to ensure min does not exceed max
+        if (actualMin > actualMax)
+        {
+            actualMin = actualMax;
+        }
+
+        int numToActivate = Random.Range(actualMin, actualMax + 1);
 
         ShuffleList(allPillars);
 

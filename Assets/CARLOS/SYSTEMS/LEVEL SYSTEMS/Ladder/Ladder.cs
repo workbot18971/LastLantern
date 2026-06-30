@@ -34,11 +34,14 @@ public class Ladder : MonoBehaviour, IInteractable
 
     private void FixedUpdate()
     {
-        // Move strictly up and down when climbing. Horizontal velocity is locked.
         if (isClimbing && playerRb != null && currentPlayerBroker != null)
         {
+            // Move strictly up and down when climbing. Horizontal velocity is locked.
             Vector2 moveInput = currentPlayerBroker.MoveInput;
             playerRb.linearVelocity = new Vector2(0f, moveInput.y * climbSpeed);
+
+            // Dynamically toggle player collision based on whether they are in a safe zone
+            UpdateCollisionInZones();
         }
     }
 
@@ -90,14 +93,8 @@ public class Ladder : MonoBehaviour, IInteractable
             playerRb.transform.position.z
         );
 
-        // Disable physical collisions for all collected player colliders
-        for (int i = 0; i < playerColliders.Count; i++)
-        {
-            if (playerColliders[i] != null)
-            {
-                playerColliders[i].isTrigger = true;
-            }
-        }
+        // Standardize collision states at the start of the climb
+        UpdateCollisionInZones();
 
         // Disable standard horizontal player movement
         if (playerMovementScript != null)
@@ -116,6 +113,31 @@ public class Ladder : MonoBehaviour, IInteractable
         else
         {
             Debug.LogWarning("[Ladder] You cannot let go here. You are not in a designated exit zone.");
+        }
+    }
+
+    /// <summary>
+    /// Dynamically restores or disables collision depending on the player's position relative to the zones.
+    /// </summary>
+    private void UpdateCollisionInZones()
+    {
+        bool inSafeZone = IsPlayerInSafeZone();
+
+        for (int i = 0; i < playerColliders.Count; i++)
+        {
+            if (playerColliders[i] != null && i < originalTriggerStates.Count)
+            {
+                if (inSafeZone)
+                {
+                    // Restore original solid collision while inside a safe zone
+                    playerColliders[i].isTrigger = originalTriggerStates[i];
+                }
+                else
+                {
+                    // Keep as trigger when moving along the middle sections of the ladder
+                    playerColliders[i].isTrigger = true;
+                }
+            }
         }
     }
 

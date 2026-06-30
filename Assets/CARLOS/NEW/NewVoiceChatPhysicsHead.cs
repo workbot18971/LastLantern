@@ -18,7 +18,7 @@ public class NewVoiceChatPhysicsHead : MonoBehaviour
     private Rigidbody2D headRb;
 
     // Spring math variables
-    private float initialRotation;
+    private float initialLocalRotation;
     private float currentAngle = 0f;
     private float angularVelocity = 0f;
     private float targetAngle = 0f;
@@ -33,8 +33,8 @@ public class NewVoiceChatPhysicsHead : MonoBehaviour
         // 1. Force the Rigidbody to Kinematic so gravity and external bumps don't break it
         headRb.bodyType = RigidbodyType2D.Kinematic;
 
-        // 2. Store the resting rotation so we have a baseline to bounce from
-        initialRotation = headRb.rotation;
+        // 2. Store the resting local rotation so we have a baseline to bounce from
+        initialLocalRotation = transform.localEulerAngles.z;
 
         // 3. Store the exact starting position relative to the parent (the body)
         lockedLocalPosition = transform.localPosition;
@@ -80,11 +80,11 @@ public class NewVoiceChatPhysicsHead : MonoBehaviour
         angularVelocity += acceleration * Time.fixedDeltaTime;
         currentAngle += angularVelocity * Time.fixedDeltaTime;
 
-        // <-- NEW: Detect the scale direction. Returns 1f when facing right, -1f when facing left.
-        float scaleSign = Mathf.Sign(transform.lossyScale.x);
-
-        // 6. Apply the calculated angle to the Rigidbody (adjusted for current scale direction)
-        headRb.MoveRotation(initialRotation + (currentAngle * scaleSign));
+        // 6. Apply local rotation directly to the transform.
+        // Because local space is mirrored when the parent scale is negative,
+        // we no longer need 'scaleSign'—Unity handles the direction flip automatically.
+        float targetLocalZ = initialLocalRotation + currentAngle;
+        transform.localRotation = Quaternion.Euler(0, 0, targetLocalZ);
     }
 
     void LateUpdate()

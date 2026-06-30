@@ -8,23 +8,40 @@ public class ParallaxEffect : MonoBehaviour
     {
         public Transform layerTransform;
         public float multiplier;
-        // This stores the position so we can reference it later
         [HideInInspector] public Vector3 startPosition;
     }
 
     [SerializeField] private List<ParallaxLayer> layers;
-    private Transform cameraTransform;
+
+    // You can also assign the camera manually in the inspector if Camera.main is unreliable
+    [SerializeField] private Transform cameraTransform;
     private Vector3 cameraStartPosition;
 
     void Start()
     {
-        cameraTransform = Camera.main.transform;
+        // If not assigned in the inspector, try to find the Main Camera
+        if (cameraTransform == null)
+        {
+            if (Camera.main != null)
+            {
+                cameraTransform = Camera.main.transform;
+            }
+            else
+            {
+                Debug.LogError("ParallaxEffect: No Camera found! Please tag your main camera as 'MainCamera' or assign it in the inspector.", this);
+                enabled = false; // Disable script to prevent further errors
+                return;
+            }
+        }
+
         cameraStartPosition = cameraTransform.position;
+
+        if (layers == null) return;
 
         // Store the starting position of each layer inside our class
         foreach (var layer in layers)
         {
-            if (layer.layerTransform != null)
+            if (layer != null && layer.layerTransform != null)
             {
                 layer.startPosition = layer.layerTransform.position;
             }
@@ -33,15 +50,16 @@ public class ParallaxEffect : MonoBehaviour
 
     void LateUpdate()
     {
+        if (cameraTransform == null || layers == null) return;
+
         // Calculate the distance the camera has traveled from its start
         Vector3 deltaMovement = cameraTransform.position - cameraStartPosition;
 
         foreach (var layer in layers)
         {
-            if (layer.layerTransform != null)
+            // Added "layer != null" check to prevent errors from empty elements in the list
+            if (layer != null && layer.layerTransform != null)
             {
-                // We keep the startPosition exactly where it was in the editor
-                // and just add the parallax offset to that base position
                 Vector3 parallaxOffset = new Vector3(
                     deltaMovement.x * layer.multiplier,
                     deltaMovement.y * layer.multiplier,

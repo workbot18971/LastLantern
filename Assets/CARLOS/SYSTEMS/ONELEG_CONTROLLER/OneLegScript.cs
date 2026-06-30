@@ -1,60 +1,83 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class OneLegScript : MonoBehaviour
 {
+    [Header("Dependencies")]
+    [SerializeField] private PlayerInputBroker inputBroker;
+
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpForce = 12f;
 
     private Rigidbody2D rb;
-    private Vector2 moveInput;
     private bool isGrounded;
 
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if (inputBroker == null)
+        {
+            inputBroker = GetComponent<PlayerInputBroker>();
+        }
     }
 
-    // Update is called once per frame. Great for visual changes like flipping.
-    void Update()
+    private void OnEnable()
     {
+        if (inputBroker != null)
+        {
+            inputBroker.OnJumpPressed += HandleJump;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (inputBroker != null)
+        {
+            inputBroker.OnJumpPressed -= HandleJump;
+        }
+    }
+
+    private void Update()
+    {
+        if (inputBroker == null) return;
+
         FlipSprite();
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
+        if (inputBroker == null) return;
+
         // AIR CONTROL: If not grounded, allow horizontal movement
         if (!isGrounded)
         {
-            rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(inputBroker.MoveInput.x * moveSpeed, rb.linearVelocity.y);
         }
     }
 
-    private void FlipSprite()
-    {
-        // Only flip if there is horizontal input
-        if (moveInput.x > 0)
-        {
-            transform.localScale = new Vector3(1, 1, 1); // Facing Right
-        }
-        else if (moveInput.x < 0)
-        {
-            transform.localScale = new Vector3(-1, 1, 1); // Facing Left
-        }
-    }
-
-    private void OnMove(InputValue value)
-    {
-        moveInput = value.Get<Vector2>();
-    }
-
-    private void OnJump()
+    private void HandleJump()
     {
         // Only jump if grounded
         if (isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        }
+    }
+
+    private void FlipSprite()
+    {
+        float moveX = inputBroker.MoveInput.x;
+
+        // Only flip if there is horizontal input
+        if (moveX > 0.01f)
+        {
+            transform.localScale = new Vector3(1, 1, 1); // Facing Right
+        }
+        else if (moveX < -0.01f)
+        {
+            transform.localScale = new Vector3(-1, 1, 1); // Facing Left
         }
     }
 

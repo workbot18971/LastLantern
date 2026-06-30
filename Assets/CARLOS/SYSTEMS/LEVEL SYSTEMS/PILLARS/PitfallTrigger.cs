@@ -63,6 +63,13 @@ public class PitfallTrigger : MonoBehaviour
             inputBroker.enabled = false;
         }
 
+        // Disable slope alignment so it stops overriding the physics-based rotation
+        PlayerSlopeAlignment slopeAlignment = playerHealth.GetComponentInChildren<PlayerSlopeAlignment>();
+        if (slopeAlignment != null)
+        {
+            slopeAlignment.enabled = false;
+        }
+
         // Disable tracking delay instantly so the camera stays locked on the fast-falling player
         if (CameraTargetManager.Instance != null)
         {

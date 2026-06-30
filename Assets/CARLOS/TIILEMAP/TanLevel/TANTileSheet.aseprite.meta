@@ -418,7 +418,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 16, y: 8}
+      - {x: -16, y: 8}
+      - {x: -16, y: -16}
+      - {x: 16, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -439,7 +444,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -16, y: 8}
+      - {x: -16, y: -16}
+      - {x: 8, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -838,7 +848,13 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: -4}
+      - {x: 8, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -16}
+      - {x: -4, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -1342,7 +1358,14 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 16, y: 8}
+      - {x: 8, y: 8}
+      - {x: 8, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -16}
+      - {x: 16, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2098,7 +2121,13 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 16, y: 8}
+      - {x: -4, y: 8}
+      - {x: -16, y: 8}
+      - {x: -16, y: -16}
+      - {x: 16, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2119,7 +2148,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -16, y: 8}
+      - {x: -16, y: -16}
+      - {x: 8, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2350,7 +2384,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -16}
+      - {x: 8, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2413,7 +2452,14 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 16, y: 4}
+      - {x: 4, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -14}
+      - {x: -14, y: -16}
+      - {x: 16, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2455,7 +2501,15 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 16, y: -4}
+      - {x: -4, y: -4}
+      - {x: -4, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -14}
+      - {x: -14, y: -16}
+      - {x: 16, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -2560,7 +2614,13 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: -16}
+      - {x: 8, y: 16}
+      - {x: -16, y: 16}
+      - {x: -16, y: -16}
+      - {x: -4, y: -16}
     indices: 
     edges: []
     tessellationDetail: 0

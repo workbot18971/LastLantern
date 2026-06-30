@@ -16,28 +16,39 @@ public class DamageOnCollide : MonoBehaviour
     // --- FOR RIGIDBODY2D COLLIDERS (Solid Collisions) ---
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (!enabled) return;
+
         // Check layer masks first
         if (((1 << collision.gameObject.layer) & targetLayers) != 0)
         {
-            EvaluateDamage(collision.gameObject);
+            EvaluateDamage(collision.gameObject, collision.collider);
         }
     }
 
     // --- FOR TRIGGER COLLIDERS (Ghost/Overlap Hitboxes) ---
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Ignore other trigger colliders (such as the player's interaction detector trigger)
-        // to prevent the player from taking damage before the ball physically touches them.
-        if (collision.isTrigger) return;
+        if (!enabled) return;
 
+        // Check layer masks first
         if (((1 << collision.gameObject.layer) & targetLayers) != 0)
         {
-            EvaluateDamage(collision.gameObject);
+            EvaluateDamage(collision.gameObject, collision);
         }
     }
 
-    private void EvaluateDamage(GameObject target)
+    private void EvaluateDamage(GameObject target, Collider2D hitCollider)
     {
+        // Check if the specific collider we touched has our body part script
+        PlayerBodyPart bodyPart = hitCollider.GetComponent<PlayerBodyPart>();
+
+        // If it doesn't have the script, or is set to not be vulnerable, ignore it.
+        // This naturally filters out feet, sensors, and interaction triggers.
+        if (bodyPart == null || !bodyPart.IsVulnerable)
+        {
+            return;
+        }
+
         bool hitPlayer = false;
 
         // Use GetComponentInParent in case the collider that was hit is a child 

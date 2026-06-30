@@ -18,6 +18,11 @@ public class CameraTargetManager : MonoBehaviour
     private int currentTargetIndex = -1;
     private bool isFollowingAlternate = false;
 
+    /// <summary>
+    /// Returns true if the camera is currently tracking an alternate target instead of the player.
+    /// </summary>
+    public bool IsFollowingAlternate => isFollowingAlternate;
+
     // Cinemachine v3 variables to handle dynamic damping adjustments
     private CinemachinePositionComposer positionComposer;
     private Vector3 originalDamping;

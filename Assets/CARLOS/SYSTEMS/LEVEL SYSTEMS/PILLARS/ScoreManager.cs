@@ -22,6 +22,10 @@ public class ScoreManager : MonoBehaviour
             return;
         }
         Instance = this;
+
+        // Detach this GameObject from any parent so it becomes a root object
+        transform.SetParent(null);
+
         DontDestroyOnLoad(gameObject);
     }
 

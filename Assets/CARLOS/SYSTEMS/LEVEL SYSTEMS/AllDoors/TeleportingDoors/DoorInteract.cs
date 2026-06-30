@@ -14,6 +14,17 @@ public class DoorInteract : MonoBehaviour, IInteractable
     [Header("Door Configuration")]
     [SerializeField] private DoorType doorType = DoorType.LocalTeleport;
 
+    [Header("Class Restriction Settings")]
+    [Tooltip("If checked, only the selected class can interact with or pass through this door.")]
+    [SerializeField] private bool restrictToClass = false;
+    [SerializeField] private PlayerClass allowedClass;
+
+    [Header("Visual Settings")]
+    [Tooltip("The SpriteRenderer of the door to apply the color to.")]
+    [SerializeField] private SpriteRenderer doorSpriteRenderer;
+    [Tooltip("The color representing this door's restricted class.")]
+    [SerializeField] private Color doorColor = Color.white;
+
     [Header("Local Teleport Settings")]
     [SerializeField] private Transform destination;
 
@@ -45,13 +56,58 @@ public class DoorInteract : MonoBehaviour, IInteractable
         {
             doorAnimator = GetComponent<Animator>();
         }
+
+        if (doorSpriteRenderer == null)
+        {
+            doorSpriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        ApplyDoorColor();
+    }
+
+    private void OnValidate()
+    {
+        // Updates the color in the Unity Editor when values are changed
+        ApplyDoorColor();
+    }
+
+    private void ApplyDoorColor()
+    {
+        if (doorSpriteRenderer != null)
+        {
+            doorSpriteRenderer.color = doorColor;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(playerTag))
         {
-            playerInside = other.transform.root;
+            Transform rootTransform = other.transform.root;
+
+            if (restrictToClass)
+            {
+                if (rootTransform.TryGetComponent<PlayerInventory>(out var inventory))
+                {
+                    if (inventory.PlayerClass == allowedClass)
+                    {
+                        playerInside = rootTransform;
+                    }
+                    else
+                    {
+                        Debug.Log($"[Door] Access denied. Only {allowedClass} can enter, but player is {inventory.PlayerClass}.");
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning($"[Door] Object with tag '{playerTag}' is missing a PlayerInventory component.");
+                }
+            }
+            else
+            {
+                // No restriction, anyone can pass
+                playerInside = rootTransform;
+            }
         }
     }
 
@@ -59,13 +115,17 @@ public class DoorInteract : MonoBehaviour, IInteractable
     {
         if (other.CompareTag(playerTag))
         {
-            playerInside = null;
+            // Only clear playerInside if the object leaving is the one currently set
+            if (playerInside == other.transform.root)
+            {
+                playerInside = null;
+            }
         }
     }
 
     public void Interact()
     {
-        if (isTransitioning) return;
+        if (isTransitioning || playerInside == null) return;
 
         StartCoroutine(TransitionSequence());
     }
