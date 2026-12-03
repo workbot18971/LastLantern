@@ -43,7 +43,9 @@ ScriptedImporter:
     cubemapConvolution: 0
     seamlessCubemap: 0
     alphaIsTransparency: 1
+    spriteTessellationMethod: 0
     spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
     textureType: 8
     textureShape: 1
     singleChannelComponent: 0
@@ -101,9 +103,7 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
-  importFileNodeState: 1
   platformSettingsDirtyTick: 639159100565626996
-  textureAssetName: 
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -214,7 +214,7 @@ ScriptedImporter:
         y: 0
         width: 3
         height: 1
-      tileIndices: 030000000100000002000000
+      tileIndices: 030000000100000002000000u
     tileSetIndex: 0
     parentIndex: -1
   tileSets:
@@ -270,6 +270,5 @@ ScriptedImporter:
     androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  spritePackingTag: 
-  canvasSize: {x: 96, y: 32}
   previousTextureSize: {x: 64, y: 128}
+  canvasSize: {x: 96, y: 32}

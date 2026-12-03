@@ -1,12 +1,9 @@
 ManifestFileVersion: 0
-UnityVersion: 6000.4.2f1
-CRC: 1224352156
+UnityVersion: 6000.6.11f1
+CRC: 2517209602
 HashAppended: 0
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
-      Name: unifiedraytracing
-      Dependencies: {}
-    Info_1:
       Name: skeleton
       Dependencies: {}
